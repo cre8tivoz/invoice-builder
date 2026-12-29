@@ -101,6 +101,7 @@ h3 {
   --home-green-dark: #12133a;
   --home-acid: #d8e63c;
   --home-orange: #8355c4;
+  --home-on-accent: #ffffff;
   color: var(--home-ink);
   background: var(--home-white);
   font-family: 'DM Sans', 'Inter', sans-serif;
@@ -115,6 +116,7 @@ html[data-theme='dark'] .invoice-home {
   --home-green-dark: #c7a1fa;
   --home-acid: #d8e63c;
   --home-orange: #d6b4fc;
+  --home-on-accent: #17184b;
 }
 
 html[data-theme='dark'] .home-hero {
@@ -267,12 +269,12 @@ html[data-theme='dark'] .home-capability:hover {
 }
 
 .home-button--primary {
-  color: #fff;
+  color: var(--home-on-accent);
   background: var(--home-green);
 }
 
 .home-button--primary:hover {
-  color: #fff;
+  color: var(--home-on-accent);
   background: var(--home-green-dark);
 }
 
@@ -598,12 +600,12 @@ html[data-theme='dark'] .home-capability:hover {
 }
 
 .home-button--light {
-  color: #fff;
+  color: var(--home-on-accent);
   background: var(--home-green);
 }
 
 .home-button--light:hover {
-  color: #fff;
+  color: var(--home-on-accent);
   background: var(--home-green-dark);
 }
 
