@@ -338,17 +338,17 @@
   "databaseChooser": {
     "connect": "Připojit k databázi",
     "createNew": "Vytvořit novou databázi",
-    "description": "Vyberte stávající databázi nebo vytvořte novou. Často používané databáze si můžete zapamatovat pro rychlý přístup.",
+    "description": "Vyberte databázi, kterou jste už používali, nebo vytvořte novou. Často používané databáze zůstávají v tomto seznamu pro rychlý přístup.",
     "descriptionServer": "Nastavte připojení k databázi a vytvořte novou, nebo rychle otevřete stávající databázi ze seznamu nedávných pomocí uloženého nastavení připojení.",
-    "descriptionWeb": "Vytvořte novou databázi nebo otevřete stávající ze seznamu nedávno použitých pro rychly přístup.",
-    "local": "Lokální",
-    "localDesc": "Data jsou ukládána lokálně na vašem zařízení (SQLite). Není vyžadován internet.",
+    "descriptionWeb": "Pojmenujte nové místo pro faktury, nebo otevřete nedávno použité.",
+    "local": "Na tomto zařízení",
+    "localDesc": "Vše ukládá do souboru na tomto zařízení. Funguje i offline.",
     "openExisting": "Otevřít stávající databázi",
-    "server": "Server",
-    "serverDesc": "Data jsou ukládána na serveru (PostgreSQL). Pokud je server vzdálený, vyžaduje internetové připojení.",
+    "server": "Na serveru",
+    "serverDesc": "Připojí se k databázi PostgreSQL na serveru, který spravujete.",
     "title": "Otevřít nebo vytvořit databázi",
     "titleServer": "Nastavit připojení a vytvořit databázi",
-    "titleWeb": "Vytvořit databázi"
+    "titleWeb": "Kam má faktury ukládat?"
   },
   "error": {
     "connectionFailed": "Připojení selhalo",

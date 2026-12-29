@@ -338,17 +338,17 @@
   "databaseChooser": {
     "connect": "Mit Datenbank verbinden",
     "createNew": "Neue Datenbank erstellen",
-    "description": "Wählen Sie eine vorhandene Datenbank oder erstellen Sie eine neue. Sie können häufig verwendete Datenbanken für schnellen Zugriff speichern.",
+    "description": "Wählen Sie eine bisher genutzte Datenbank oder legen Sie eine neue an. Häufig genutzte Datenbanken bleiben in dieser Liste für schnellen Zugriff.",
     "descriptionServer": "Stellen Sie eine Verbindung zu einer Datenbank her und erstellen Sie eine neue, oder öffnen Sie schnell eine vorhandene Datenbank aus Ihrer letzten Liste unter Verwendung der gespeicherten Verbindungseinstellungen.",
-    "descriptionWeb": "Erstellen Sie eine neue Datenbank oder öffnen Sie eine aus Ihrer Liste der zuletzt verwendeten für einen schnellen Zugriff.",
-    "local": "Lokal",
-    "localDesc": "Daten werden lokal auf Ihrem Gerät gespeichert (SQLite). Keine Internetverbindung erforderlich.",
+    "descriptionWeb": "Benennen Sie einen neuen Ort für Ihre Rechnungen oder öffnen Sie einen kürzlich genutzten.",
+    "local": "Auf diesem Gerät",
+    "localDesc": "Speichert alles in einer Datei auf diesem Gerät. Funktioniert offline.",
     "openExisting": "Vorhandene Datenbank öffnen",
-    "server": "Server",
-    "serverDesc": "Daten werden auf einem Server gespeichert (PostgreSQL). Eine Internetverbindung ist erforderlich, wenn der Server remote ist.",
-    "title": "Datenbank öffnen oder erstellen",
+    "server": "Auf einem Server",
+    "serverDesc": "Verbindet sich mit einer PostgreSQL-Datenbank auf einem Server, den Sie verwalten.",
+    "title": "Datenbank öffnen oder neu anlegen",
     "titleServer": "Verbindung einrichten und Datenbank erstellen",
-    "titleWeb": "Datenbank erstellen"
+    "titleWeb": "Wo sollen Ihre Rechnungen liegen?"
   },
   "error": {
     "connectionFailed": "Verbindung fehlgeschlagen",
