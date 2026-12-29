@@ -1,6 +1,7 @@
 import { Box, ListItemButton, ListItemText, Typography } from '@mui/material';
 import { memo, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
+import { fieldButtonSx, FieldLabel } from './fieldStyles';
 
 interface Props {
   clientName?: string;
@@ -16,12 +17,8 @@ const ClientSelectorComponent: FC<Props> = ({ clientName, onEdit, isRequired = t
       <ListItemButton
         onClick={onEdit}
         sx={{
-          pt: 2,
-          pb: 2,
-          pl: 2,
-          pr: 2,
+          ...fieldButtonSx,
           width: '100%',
-          borderRadius: 1,
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'start',
@@ -29,15 +26,7 @@ const ClientSelectorComponent: FC<Props> = ({ clientName, onEdit, isRequired = t
         }}
       >
         <ListItemText
-          primary={
-            <Typography
-              component="div"
-              variant="body1"
-              sx={{ fontWeight: 600, color: 'primary.main', overflow: 'hidden', textOverflow: 'ellipsis' }}
-            >
-              {t('invoices.billTo').toUpperCase()} {isRequired ? '*' : ''}
-            </Typography>
-          }
+          primary={<FieldLabel isRequired={isRequired}>{t('invoices.billTo').toUpperCase()}</FieldLabel>}
           secondary={
             <Typography
               component="div"

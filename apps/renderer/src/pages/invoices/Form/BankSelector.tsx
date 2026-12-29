@@ -2,6 +2,7 @@ import ClearIcon from '@mui/icons-material/Clear';
 import { Box, IconButton, ListItemButton, ListItemText, Typography } from '@mui/material';
 import { memo, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
+import { FieldLabel } from './fieldStyles';
 
 interface Props {
   name?: string;
@@ -26,15 +27,7 @@ const BankSelectorComponent: FC<Props> = ({ name, onEdit, onClear }) => {
           }}
         >
           <ListItemText
-            primary={
-              <Typography
-                component="div"
-                variant="body1"
-                sx={{ fontWeight: 600, color: 'primary.main', overflow: 'hidden', textOverflow: 'ellipsis' }}
-              >
-                {t('common.bank').toUpperCase()}
-              </Typography>
-            }
+            primary={<FieldLabel isRequired={false}>{t('common.bank').toUpperCase()}</FieldLabel>}
             secondary={
               name && (
                 <Typography

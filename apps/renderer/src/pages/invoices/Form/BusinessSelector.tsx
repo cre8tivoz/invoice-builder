@@ -2,6 +2,7 @@ import { Box, ListItemButton, ListItemText, Typography, useTheme } from '@mui/ma
 import { memo, useEffect, useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toDataUrl } from '../../../shared/utils/dataUrlFunctions';
+import { fieldButtonSx, FieldLabel } from './fieldStyles';
 
 interface Props {
   data?: {
@@ -33,12 +34,8 @@ const BusinessSelectorComponent: FC<Props> = ({ data, onEdit, isRequired = true 
     <ListItemButton
       onClick={onEdit}
       sx={{
-        pt: 2,
-        pb: 2,
-        pl: 2,
-        pr: 2,
+        ...fieldButtonSx,
         width: '100%',
-        borderRadius: 1,
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'start',
@@ -56,15 +53,7 @@ const BusinessSelectorComponent: FC<Props> = ({ data, onEdit, isRequired = true 
         }}
       >
         <ListItemText
-          primary={
-            <Typography
-              component="div"
-              variant="body1"
-              sx={{ fontWeight: 600, color: 'primary.main', overflow: 'hidden', textOverflow: 'ellipsis' }}
-            >
-              {t('businesses.title').toUpperCase()} {isRequired ? '*' : ''}
-            </Typography>
-          }
+          primary={<FieldLabel isRequired={isRequired}>{t('businesses.title').toUpperCase()}</FieldLabel>}
           secondary={
             <Typography
               component="div"
