@@ -16,7 +16,12 @@ export const AppLayout: FC = () => {
           {t('app.skipToContent')}
         </a>
         <Sidebar />
-        <Box component="main" id="main-content" sx={{ flexGrow: 1, p: 2, overflow: 'auto' }}>
+        <Box
+          component="main"
+          id="main-content"
+          tabIndex={-1}
+          sx={{ flexGrow: 1, p: 2, overflow: 'auto', ':focus': { outline: 'none' } }}
+        >
           <Outlet />
         </Box>
       </Box>

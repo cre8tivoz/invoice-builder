@@ -58,9 +58,17 @@ const touchTargetComponents: NonNullable<ThemeOptions['components']> = {
     styleOverrides: {
       root: {
         ...focusRing,
+        padding: 10, // 24px default icon + 2x10 = 44px touch target
         '&.MuiIconButton-sizeSmall': {
           padding: 12 // 20px small icon + 2x12 = 44px touch target
         }
+      }
+    }
+  },
+  MuiAutocomplete: {
+    styleOverrides: {
+      popupIndicator: {
+        padding: 10 // 24px arrow + 2x10 = 44px touch target
       }
     }
   },
@@ -100,16 +108,17 @@ const skipLinkStyles = {
   top: 8,
   left: 8,
   zIndex: 2000,
-  padding: '8px 16px',
+  padding: '12px 16px',
   borderRadius: 8,
   fontWeight: 600,
   textDecoration: 'none',
   clipPath: 'inset(100%)',
   overflow: 'hidden',
-  whiteSpace: 'nowrap' as const,
-  '&:focus': {
-    clipPath: 'inset(0%)'
-  }
+  whiteSpace: 'nowrap' as const
+};
+
+const skipLinkFocusStyles = {
+  clipPath: 'inset(0%)'
 };
 
 const reducedMotionKillSwitch = {
@@ -126,7 +135,10 @@ export const lightTheme = createTheme({
   palette: {
     mode: 'light',
     primary: { main: '#8355c4', contrastText: '#ffffff' },
-    secondary: { main: '#c9d92e', contrastText: '#17184b' },
+    // Headings and chips share this token; lime cannot carry 4.5:1 text on white,
+    // so light mode follows Invio's light theme (navy type, bone on navy fills).
+    // Lime stays the dark-mode accent where it clears 12:1.
+    secondary: { main: '#202269', contrastText: '#f0eee9' },
     background: { default: '#f7f8fc', paper: '#ffffff' },
     text: { primary: '#202269', secondary: '#56568f' },
     divider: '#c8cddd',
@@ -168,6 +180,7 @@ export const lightTheme = createTheme({
           backgroundColor: '#ffffff',
           color: '#202269'
         },
+        'a.skip-link:focus': skipLinkFocusStyles,
         '@media (prefers-reduced-motion: reduce)': reducedMotionKillSwitch
       }
     }
@@ -221,6 +234,7 @@ export const darkTheme = createTheme({
           backgroundColor: '#d6b4fc',
           color: '#17184b'
         },
+        'a.skip-link:focus': skipLinkFocusStyles,
         '@media (prefers-reduced-motion: reduce)': reducedMotionKillSwitch
       }
     }
