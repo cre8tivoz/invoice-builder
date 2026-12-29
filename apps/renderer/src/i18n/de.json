@@ -690,6 +690,7 @@
     "lastYear": "Letztes Jahr",
     "noDueDate": "Ohne Fälligkeitsdatum",
     "noItems": "Für den ausgewählten Zeitraum wurden keine Rechnungen gefunden. Bitte erstellen Sie mindestens eine Rechnung, um den Bericht zu generieren.",
+    "notEnoughData": "Noch nicht genug Daten",
     "notYetDue": "Noch nicht fällig",
     "nothingOwed": "In {{currency}} ist nichts offen.",
     "outstanding": "Ausstehend",

@@ -690,6 +690,7 @@
     "lastYear": "Année dernière",
     "noDueDate": "Sans date d’échéance",
     "noItems": "Aucune facture trouvée pour la période sélectionnée. Veuillez créer au moins une facture pour générer le rapport.",
+    "notEnoughData": "Pas encore assez de données",
     "notYetDue": "Non échu",
     "nothingOwed": "Aucun montant dû en {{currency}}.",
     "outstanding": "En attente",
