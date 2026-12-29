@@ -59,7 +59,7 @@ export const ModalAppBar: FC<Props> = ({
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           {renderCustomButtons()}
           <Tooltip
-            title={!isFormValid && description ? description : ''}
+            title={!isFormValid ? (description ?? t('common.fillRequired')) : ''}
             disableHoverListener={isFormValid}
             disableFocusListener={isFormValid}
             disableTouchListener={isFormValid}

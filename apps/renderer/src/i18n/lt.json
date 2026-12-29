@@ -180,6 +180,7 @@
     "exported": "Eksportuota",
     "exportedTo": "Eksportuota į {{path}}",
     "fieldRequired": "Laukas yra privalomas",
+    "fillRequired": "Užpildykite privalomus laukus, kad išsaugotumėte",
     "fontFamilyStyle": "Šrifto šeima",
     "fontSizeStyle": "Šrifto dydis",
     "from": "Nuo",

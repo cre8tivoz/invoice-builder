@@ -180,6 +180,7 @@
     "exported": "Exportováno",
     "exportedTo": "Exportováno do {{path}}",
     "fieldRequired": "Pole je povinné",
+    "fillRequired": "Vyplňte povinná pole pro uložení",
     "fontFamilyStyle": "Rodina písma",
     "fontSizeStyle": "Velikost písma",
     "from": "Od",

@@ -180,6 +180,7 @@
     "exported": "Exported",
     "exportedTo": "Exported to {{path}}",
     "fieldRequired": "Field is required",
+    "fillRequired": "Fill in the required fields to save",
     "fontFamilyStyle": "Font family",
     "fontSizeStyle": "Font size",
     "from": "From",
