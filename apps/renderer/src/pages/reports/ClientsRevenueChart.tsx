@@ -54,34 +54,49 @@ const ClientsRevenueChartComponent: React.FC<Props> = ({ data }) => {
         </Typography>
       </Box>
 
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <Box sx={{ flex: '0 0 300px', height: 300 }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
-              <Pie
-                data={chartData}
-                dataKey="value"
-                nameKey="name"
-                cx="50%"
-                cy="50%"
-                innerRadius={40}
-                outerRadius={100}
-                paddingAngle={2}
-                labelLine={false}
-                label={renderPercentageLabel}
-              >
-                {chartData.map((entry, index) => (
-                  <Cell key={index} fill={entry.color} />
-                ))}
-              </Pie>
-            </PieChart>
-          </ResponsiveContainer>
+      {data.length < 2 ? (
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            height: 160,
+            border: `1px dashed ${theme.palette.divider}`,
+            borderRadius: 2
+          }}
+        >
+          <Typography color={theme.palette.text.secondary}>{t('reports.notEnoughData')}</Typography>
         </Box>
+      ) : (
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Box sx={{ flex: '0 0 300px', height: 300 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={chartData}
+                  dataKey="value"
+                  nameKey="name"
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={40}
+                  outerRadius={100}
+                  paddingAngle={2}
+                  labelLine={false}
+                  label={renderPercentageLabel}
+                >
+                  {chartData.map((entry, index) => (
+                    <Cell key={index} fill={entry.color} />
+                  ))}
+                </Pie>
+              </PieChart>
+            </ResponsiveContainer>
+          </Box>
 
-        <Box sx={{ ml: 3 }}>
-          <CustomLegend chartData={chartData} />
+          <Box sx={{ ml: 3 }}>
+            <CustomLegend chartData={chartData} />
+          </Box>
         </Box>
-      </Box>
+      )}
     </Box>
   );
 };
