@@ -1,6 +1,7 @@
-import { Box, ListItemButton, ListItemText, Typography, useTheme } from '@mui/material';
+import { Box, ListItemButton, ListItemText, Typography } from '@mui/material';
 import { memo, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
+import { fieldButtonSx, FieldLabel } from './fieldStyles';
 
 interface Props {
   name?: string;
@@ -9,21 +10,12 @@ interface Props {
 
 const StyleProfileSelectorComponent: FC<Props> = ({ name, onEdit }) => {
   const { t } = useTranslation();
-  const theme = useTheme();
 
   return (
     <Box sx={{ width: 'fit-content' }}>
-      <ListItemButton onClick={onEdit} sx={{ pt: 2, pb: 2, pl: 2, pr: 2, borderRadius: 1 }}>
+      <ListItemButton onClick={onEdit} sx={fieldButtonSx}>
         <ListItemText
-          primary={
-            <Typography
-              component="div"
-              variant="body1"
-              sx={{ fontWeight: 600, color: theme.palette.primary.main, overflow: 'hidden', textOverflow: 'ellipsis' }}
-            >
-              {t('styleProfiles.title').toUpperCase()}
-            </Typography>
-          }
+          primary={<FieldLabel isRequired={false}>{t('styleProfiles.title').toUpperCase()}</FieldLabel>}
           secondary={
             name && (
               <Typography

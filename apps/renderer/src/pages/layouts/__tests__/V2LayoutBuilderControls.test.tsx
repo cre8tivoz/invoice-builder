@@ -236,7 +236,9 @@ describe('V2 LayoutBuilder controls', () => {
     fireEvent.click(screen.getByText('50%'));
     view.rerender(latestSchema(view.onSchemaChange));
     fireEvent.mouseDown(
-      within(screen.getByText('layouts.node.row').closest('[role="treeitem"]') as HTMLElement).getAllByRole('combobox')[2]
+      within(screen.getByText('layouts.node.row').closest('[role="treeitem"]') as HTMLElement).getAllByRole(
+        'combobox'
+      )[2]
     );
     fireEvent.click(screen.getByText('10'));
 
