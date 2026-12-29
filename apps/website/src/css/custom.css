@@ -1,16 +1,16 @@
 :root {
-  --ifb-ink: #1e1e1e;
-  --ifb-secondary: #9c27b0;
+  --ifb-ink: #202269;
+  --ifb-secondary: #56568f;
   --ifb-paper: #ffffff;
-  --ifb-page: #f5f6fa;
+  --ifb-page: #f7f8fc;
   --ifb-border: #e0e0e0;
-  --ifm-color-primary: #1976d2;
-  --ifm-color-primary-dark: #176abd;
-  --ifm-color-primary-darker: #1664b2;
-  --ifm-color-primary-darkest: #125292;
-  --ifm-color-primary-light: #3588da;
-  --ifm-color-primary-lighter: #4b97e0;
-  --ifm-color-primary-lightest: #78b2ea;
+  --ifm-color-primary: #8355c4;
+  --ifm-color-primary-dark: #764bb3;
+  --ifm-color-primary-darker: #6f46aa;
+  --ifm-color-primary-darkest: #5b3a8c;
+  --ifm-color-primary-light: #9469cc;
+  --ifm-color-primary-lighter: #a079d2;
+  --ifm-color-primary-lightest: #b795df;
   --ifm-background-color: var(--ifb-page);
   --ifm-navbar-background-color: var(--ifb-paper);
   --ifm-font-family-base: 'Inter', 'Roboto', 'Helvetica', 'Arial', sans-serif;
@@ -20,22 +20,22 @@
 }
 
 html[data-theme='dark'] {
-  --ifb-ink: #ffffff;
-  --ifb-secondary: #ce93d8;
-  --ifb-paper: #1e1e1e;
-  --ifb-page: #121212;
-  --ifb-border: #333333;
-  --ifm-color-primary: #90caf9;
-  --ifm-color-primary-dark: #78c0f7;
-  --ifm-color-primary-darker: #6cbaf6;
-  --ifm-color-primary-darkest: #48aaf3;
-  --ifm-color-primary-light: #a8d4fb;
-  --ifm-color-primary-lighter: #b4dafb;
-  --ifm-color-primary-lightest: #d7ebfd;
+  --ifb-ink: #f0eee9;
+  --ifb-secondary: #a8b2c1;
+  --ifb-paper: #17184b;
+  --ifb-page: #12133a;
+  --ifb-border: #2c2d6b;
+  --ifm-color-primary: #d6b4fc;
+  --ifm-color-primary-dark: #c7a1fa;
+  --ifm-color-primary-darker: #bf96f9;
+  --ifm-color-primary-darkest: #ad7df6;
+  --ifm-color-primary-light: #dcc6fd;
+  --ifm-color-primary-lighter: #e2d0fd;
+  --ifm-color-primary-lightest: #eee2fe;
   --ifm-background-color: var(--ifb-page);
   --ifm-navbar-background-color: var(--ifb-paper);
   --ifm-font-color-base: var(--ifb-ink);
-  --ifm-font-color-secondary: #b0b0b0;
+  --ifm-font-color-secondary: var(--ifb-secondary);
 }
 
 .navbar__title,
