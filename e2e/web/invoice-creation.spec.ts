@@ -1,10 +1,10 @@
 import { expect, type APIResponse, test } from '@playwright/test';
 
 /**
- * Safety-net spec: invoice creation + numbering through the renderer UI.
+ * Safety-net spec: invoice creation + automatic numbering through the renderer UI.
  * The core money journey: create an invoice for a client with an item and
- * a layout, verify it lands in the database with invoice number 1, then
- * create a second invoice and verify the number sequence increments.
+ * a layout, verify it persists with number 1, then create a second invoice
+ * and verify the app auto-suggests and persists the incremented number 2.
  * Reference data (business, client, item) is seeded through the API first.
  */
 
@@ -60,13 +60,6 @@ test('invoice can be created through the UI with sequential numbering', async ({
   await page.getByText(databaseName, { exact: true }).last().click();
   await page.getByRole('button', { name: 'Close' }).first().click().catch(() => {});
 
-  // Start a new invoice: use the empty-state "Add invoice" button.
-  await page.getByRole('button', { name: 'Add invoice' }).click();
-  await page.getByText('Create new', { exact: true }).click();
-
-  // The invoice form opens with required top-row selectors.
-  // The required set (see Form.tsx checkFormValid): currency, business, client,
-  // item, layout, issuedAt, invoiceNumber, language.
   // MUI drawers animate open; row clicks fired mid-animation can get eaten,
   // so each selection retries: click the row, check the trigger shows the
   // value, and re-click the row if it didn't register.
@@ -91,51 +84,99 @@ test('invoice can be created through the UI with sequential numbering', async ({
     await expect(valueButton).toBeVisible({ timeout: 10_000 });
   };
 
-  await selectRow(/^CURRENCY \*/, 'United States Dollar', 'CURRENCY * USD / $');
-  await selectRow(/^BUSINESS \*/, 'Witch Daddy Labs', 'BUSINESS * Witch Daddy Labs');
-  await selectRow(/^BILL TO \*/, 'Carlos the Client', 'BILL TO * Carlos the Client');
+  /**
+   * Fill one invoice through the UI and save it.
+   * `invoiceNumber`: value to type into the Invoice number field, or undefined
+   * to leave it empty and wait `expectedSuggestion` for the auto-suggested
+   * number (InvoiceInformationDropdown fetches the next sequence for the
+   * business+client pair once history exists).
+   */
+  const createInvoice = async (
+    invoiceNumber: string | undefined,
+    expectedSuggestion: string
+  ): Promise<void> => {
+    // Start a new invoice from the list. With an empty list the empty-state
+    // "Add invoice" button is present; otherwise use the Add FAB.
+    const addButton = page.getByRole('button', { name: 'Add invoice' });
+    if (await addButton.isVisible().catch(() => false)) {
+      await addButton.click();
+    } else {
+      await page.getByRole('button', { name: 'Add', exact: true }).click();
+    }
+    await page.getByText('Create new', { exact: true }).click();
 
-  await page.getByRole('button', { name: 'ADD ITEM *' }).click();
-  await settle();
-  const itemRow = page.getByText('Design consultation').first();
-  await expect(itemRow).toBeVisible();
-  await itemRow.click();
-  // Selecting an item opens the Item Metadata Setter modal
-  // (Quantity/Amount prefilled) — confirm it with the modal's Save.
-  const itemModal = page.getByRole('dialog');
-  await itemModal.getByRole('button', { name: 'Save' }).click();
-  // The item must land in the invoice before continuing.
-  await expect(page.getByText('Design consultation').first()).toBeVisible();
+    // The required set (see Form.tsx checkFormValid): currency, business, client,
+    // item, layout, issuedAt, invoiceNumber, language.
+    await selectRow(/^CURRENCY \*/, 'United States Dollar', 'CURRENCY * USD / $');
+    await selectRow(/^BUSINESS \*/, 'Witch Daddy Labs', 'BUSINESS * Witch Daddy Labs');
+    await selectRow(/^BILL TO \*/, 'Carlos the Client', 'BILL TO * Carlos the Client');
 
-  // Invoice number (required): fill it in the Invoice Information panel.
-  // NB: after adding an item, the top-row buttons lose their accessible names;
-  // match the visible text instead (the click bubbles to the button).
-  await expect(page.getByText('INVOICE INFORMATION *')).toBeVisible();
-  await page.getByText('INVOICE INFORMATION *').click();
-  // Accessible name is "Invoice number" — the * is an aria-hidden marker.
-  await page.getByRole('textbox', { name: 'Invoice number', exact: true }).fill('1');
-  await page.getByRole('dialog').getByRole('button', { name: 'Save' }).click();
+    await page.getByRole('button', { name: 'ADD ITEM *' }).click();
+    await settle();
+    const itemRow = page.getByText('Design consultation').first();
+    await expect(itemRow).toBeVisible();
+    await itemRow.click();
+    // Selecting an item opens the Item Metadata Setter modal
+    // (Quantity/Amount prefilled) — confirm it with the modal's Save.
+    const itemModal = page.getByRole('dialog');
+    await itemModal.getByRole('button', { name: 'Save' }).click();
+    // The item must land in the invoice before continuing.
+    await expect(page.getByText('Design consultation').first()).toBeVisible();
 
-  // Layout (required): switch to Preview, open Customize, pick Classic, switch back.
-  await page.getByRole('button', { name: 'Preview' }).click();
-  await page.getByRole('button', { name: 'Customize' }).click();
-  await page.getByRole('combobox', { name: 'Layout' }).fill('Cl');
-  await page.getByRole('option', { name: 'Classic' }).click();
-  await page.getByRole('button', { name: 'Return back' }).click();
-  await page.getByRole('button', { name: 'Edit' }).click();
+    // Invoice number (required). NB: after adding an item, the top-row
+    // buttons lose their accessible names; match the visible text instead
+    // (the click bubbles to the button).
+    await expect(page.getByText('INVOICE INFORMATION *')).toBeVisible();
+    await page.getByText('INVOICE INFORMATION *').click();
+    // Accessible name is "Invoice number" — the * is an aria-hidden marker.
+    const numberField = page.getByRole('textbox', { name: 'Invoice number', exact: true });
+    await expect(numberField).toBeVisible();
+    if (invoiceNumber !== undefined) {
+      // First invoice: no history yet, so nothing is suggested — set the
+      // starting number manually.
+      await numberField.fill(invoiceNumber);
+    } else {
+      // Later invoices: the app auto-suggests the next sequence. Wait for the
+      // async sequence fetch to fill the field (this is the numbering logic
+      // a regression would break).
+      await expect(numberField).toHaveValue(expectedSuggestion, { timeout: 15_000 });
+    }
+    await page.getByRole('dialog').getByRole('button', { name: 'Save' }).click();
 
-  // Save the invoice: the main Save button in the header must now be enabled.
-  const saveButton = page.locator('main').getByRole('button', { name: 'Save' });
-  await expect(saveButton).toBeEnabled();
-  // Capture the save POST's own response — the authoritative persistence signal.
-  const saveResponsePromise = page.waitForResponse(
-    response => response.url().includes('/api/invoices') && response.request().method() === 'POST'
-  );
-  await saveButton.click();
-  const saveResponse = await saveResponsePromise;
-  expect(saveResponse.ok(), `Save failed: ${await saveResponse.text()}`).toBe(true);
-  const saved = await saveResponse.json();
-  expect(saved.success, `API rejected invoice: ${JSON.stringify(saved)}`).toBe(true);
+    // Layout (required): switch to Preview, open Customize, pick Classic, switch back.
+    await page.getByRole('button', { name: 'Preview' }).click();
+    await page.getByRole('button', { name: 'Customize' }).click();
+    await page.getByRole('combobox', { name: 'Layout' }).fill('Cl');
+    await page.getByRole('option', { name: 'Classic' }).click();
+    await page.getByRole('button', { name: 'Return back' }).click();
+    await page.getByRole('button', { name: 'Edit' }).click();
+
+    // Save the invoice: the main Save button in the header must now be enabled.
+    const saveButton = page.locator('main').getByRole('button', { name: 'Save' });
+    await expect(saveButton).toBeEnabled();
+    // Capture the save POST's own response — the authoritative persistence signal.
+    const saveResponsePromise = page.waitForResponse(
+      response => response.url().includes('/api/invoices') && response.request().method() === 'POST'
+    );
+    await saveButton.click();
+    const saveResponse = await saveResponsePromise;
+    expect(saveResponse.ok(), `Save failed: ${await saveResponse.text()}`).toBe(true);
+    const saved = await saveResponse.json();
+    expect(saved.success, `API rejected invoice: ${JSON.stringify(saved)}`).toBe(true);
+  };
+
+  // First invoice: manual starting number 1 (no history to suggest from).
+  await createInvoice('1', '');
+
+  // Second invoice: the suggested-number logic must propose and persist 2.
+  await createInvoice(undefined, '2');
+
+  // Verify both invoices persisted with sequential numbers through the API.
+  const listResponse = await request.get(`${apiBaseUrl}/api/invoices?type=invoice`, { headers });
+  const listBody = await expectSuccess(listResponse);
+  // The list is newest-first; sort for the assertion.
+  const numbers = listBody.data.map((i: { invoiceNumber: string }) => i.invoiceNumber).sort();
+  expect(numbers).toEqual(['1', '2']);
 
   // No application error anywhere in the journey.
   await expect(page.locator('body')).not.toContainText('Application error');
