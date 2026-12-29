@@ -90,13 +90,22 @@ describe('fresh schema setup', () => {
     const names = layouts.map(layout => JSON.parse(layout.schema).meta.name);
 
     expect(names).toEqual(
-      expect.arrayContaining(['Classic', 'Modern', 'Compact', 'Legacy Classic', 'Legacy Modern', 'Legacy Compact'])
+      expect.arrayContaining([
+        'WDL Signature',
+        'Classic',
+        'Modern',
+        'Compact',
+        'Legacy Classic',
+        'Legacy Modern',
+        'Legacy Compact'
+      ])
     );
-    expect(layouts).toHaveLength(6);
+    expect(layouts).toHaveLength(7);
 
     const archivedByName = new Map(
       layouts.map(layout => [JSON.parse(layout.schema).meta.name as string, Boolean(layout.isArchived)])
     );
+    expect(archivedByName.get('WDL Signature')).toBe(false);
     expect(archivedByName.get('Classic')).toBe(false);
     expect(archivedByName.get('Modern')).toBe(false);
     expect(archivedByName.get('Compact')).toBe(false);
