@@ -1,12 +1,4 @@
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  Divider,
-  Typography,
-  useMediaQuery,
-  useTheme
-} from '@mui/material';
+import { Accordion, AccordionDetails, AccordionSummary, Typography, useMediaQuery, useTheme } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { type FC, type ReactNode } from 'react';
 
@@ -17,15 +9,20 @@ interface Props {
 }
 
 /**
- * On desktop the form renders unchanged (fragment + dividers). Below md the
- * rows collapse into titled accordion groups, so the invoice form reads as
- * three sections instead of a wall of fields.
+ * On desktop the form renders as a plain fragment. Below md the same children
+ * mount inside titled accordion groups, so the invoice form reads as three
+ * sections instead of a wall of fields.
+ *
+ * The children render exactly once in both layouts: React reconciles by
+ * position across the breakpoint switch, so resizing (rotating a tablet)
+ * keeps unsaved input state alive instead of remounting the subtree.
  */
 export const FormSection: FC<Props> = ({ title, defaultExpanded = false, children }) => {
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up('md'));
+  const content = <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>{children}</div>;
 
-  if (isDesktop) return <>{children}</>;
+  if (isDesktop) return <>{content}</>;
 
   return (
     <Accordion defaultExpanded={defaultExpanded} disableGutters square elevation={0}>
@@ -34,15 +31,7 @@ export const FormSection: FC<Props> = ({ title, defaultExpanded = false, childre
           {title}
         </Typography>
       </AccordionSummary>
-      <AccordionDetails sx={{ display: 'flex', flexDirection: 'column', gap: 2, px: 0 }}>{children}</AccordionDetails>
+      <AccordionDetails sx={{ px: 0, py: 0 }}>{content}</AccordionDetails>
     </Accordion>
   );
-};
-
-/** Desktop-only divider, so mobile accordions get their separation from the accordion chrome. */
-export const FormSectionDivider: FC = () => {
-  const theme = useTheme();
-  const isDesktop = useMediaQuery(theme.breakpoints.up('md'));
-  if (!isDesktop) return null;
-  return <Divider flexItem />;
 };
