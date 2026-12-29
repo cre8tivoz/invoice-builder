@@ -103,9 +103,7 @@ const InvoiceListItemComponent: FC<Props> = ({ item, isSelected, onEdit }) => {
         variant="outlined"
         sx={{
           position: 'relative',
-          borderLeft: '3px solid',
           boxShadow: 1,
-          borderLeftColor: getColor(),
           bgcolor: isSelected
             ? theme.palette.mode === Themes.dark
               ? darken(theme.palette.primary.main, 0.9)
