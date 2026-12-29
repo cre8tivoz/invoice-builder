@@ -500,7 +500,12 @@
     "taxLabel": "Steuer",
     "termsConditions": "Allgemeine Geschäftsbedingungen",
     "thankNote": "Dankesnotiz",
-    "type": "Typ"
+    "type": "Typ",
+    "form": {
+      "detailsSection": "Details",
+      "itemsSection": "Positionen und Summen",
+      "notesSection": "Notizen und Anhänge"
+    }
   },
   "items": {
     "add": "Artikel hinzufügen",
