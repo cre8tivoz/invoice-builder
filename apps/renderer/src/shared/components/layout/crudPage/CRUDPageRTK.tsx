@@ -168,6 +168,31 @@ export const CRUDPageRTK = <T, TAdd, TUpdate>(props: Props<T, TAdd, TUpdate>) =>
     componentId
   );
   const [persistentSearch, setPersistentSearch] = usePersistentSearch('', componentId);
+  // Non-"all" filters, for rendering the active-filter chips.
+  const activeFilters = useMemo(
+    () => persistentFilters.filter(filterItem => filterItem.value !== FilterType.all),
+    [persistentFilters]
+  );
+  // Has the user changed the filters from the app's initial defaults?
+  // (The list may be server-filtered, so an "empty" list under a
+  // user-chosen filter is reported differently from a virgin list.)
+  const initialFilterSignature = useMemo(
+    () =>
+      filters
+        .filter(item => item.initial)
+        .map(item => `${item.type}:${item.value}`)
+        .sort()
+        .join('|'),
+    [filters]
+  );
+  const filtersChangedFromInitial = useMemo(
+    () =>
+      persistentFilters
+        .map(item => `${item.type}:${item.value}`)
+        .sort()
+        .join('|') !== initialFilterSignature,
+    [persistentFilters, initialFilterSignature]
+  );
   const [persistentSort, setPersistentSort] = usePersistentSort<keyof T, T>(
     {
       activeSort: SortType.DEFAULT,
@@ -589,28 +614,26 @@ export const CRUDPageRTK = <T, TAdd, TUpdate>(props: Props<T, TAdd, TUpdate>) =>
                 alignItems: 'center'
               }}
             >
-              {persistentFilters
-                .filter(filterItem => filterItem.value !== FilterType.all)
-                .map(filterItem => {
-                  return (
-                    <Chip
-                      key={filterItem.type}
-                      label={filterItem.label}
-                      color="primary"
-                      onDelete={() => {
-                        const newFilter = persistentFilters.filter(
-                          newFilterItem => newFilterItem.value !== filterItem.value
-                        );
-                        const allFilter = filters.find(fi => fi.value === FilterType.all);
-                        if (!newFilter.some(f => f.isGroup) && allFilter) {
-                          newFilter.push(allFilter);
-                        }
+              {activeFilters.map(filterItem => {
+                return (
+                  <Chip
+                    key={filterItem.type}
+                    label={filterItem.label}
+                    color="primary"
+                    onDelete={() => {
+                      const newFilter = persistentFilters.filter(
+                        newFilterItem => newFilterItem.value !== filterItem.value
+                      );
+                      const allFilter = filters.find(fi => fi.value === FilterType.all);
+                      if (!newFilter.some(f => f.isGroup) && allFilter) {
+                        newFilter.push(allFilter);
+                      }
 
-                        onFilter(newFilter);
-                      }}
-                    />
-                  );
-                })}
+                      onFilter(newFilter);
+                    }}
+                  />
+                );
+              })}
             </Box>
           )}
         </Box>
@@ -618,9 +641,11 @@ export const CRUDPageRTK = <T, TAdd, TUpdate>(props: Props<T, TAdd, TUpdate>) =>
         {filteredItems.length <= 0 && (
           <NoItem
             text={
-              persistentSearch !== '' || typeof persistentFilters !== 'undefined'
+              persistentSearch !== ''
                 ? t('common.noData')
-                : t('common.noDataYet')
+                : filtersChangedFromInitial
+                  ? t('common.noDataFiltered')
+                  : t('common.noDataYet')
             }
             icon={<SearchOffIcon color="action" fontSize="large" />}
           />
