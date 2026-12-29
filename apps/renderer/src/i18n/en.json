@@ -500,7 +500,12 @@
     "taxLabel": "Tax",
     "termsConditions": "Terms & conditions",
     "thankNote": "Thank you note",
-    "type": "Type"
+    "type": "Type",
+    "form": {
+      "detailsSection": "Details",
+      "itemsSection": "Items and totals",
+      "notesSection": "Notes and extras"
+    }
   },
   "items": {
     "add": "Add item",

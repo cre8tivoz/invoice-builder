@@ -500,7 +500,12 @@
     "taxLabel": "TVA",
     "termsConditions": "Termes et conditions",
     "thankNote": "Note de remerciement",
-    "type": "Type"
+    "type": "Type",
+    "form": {
+      "detailsSection": "Détails",
+      "itemsSection": "Lignes et totaux",
+      "notesSection": "Notes et annexes"
+    }
   },
   "items": {
     "add": "Ajouter un article",

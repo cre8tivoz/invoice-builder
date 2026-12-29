@@ -500,7 +500,12 @@
     "taxLabel": "Mokestis",
     "termsConditions": "Sąlygos ir nuostatos",
     "thankNote": "Padėkos pastaba",
-    "type": "Tipas"
+    "type": "Tipas",
+    "form": {
+      "detailsSection": "Išsami informacija",
+      "itemsSection": "Eilutės ir sumos",
+      "notesSection": "Pastabos ir priedai"
+    }
   },
   "items": {
     "add": "Pridėti prekę",

@@ -500,7 +500,12 @@
     "taxLabel": "Imposto",
     "termsConditions": "Termos e condições",
     "thankNote": "Agradecimento",
-    "type": "Tipo"
+    "type": "Tipo",
+    "form": {
+      "detailsSection": "Detalhes",
+      "itemsSection": "Itens e totais",
+      "notesSection": "Notas e anexos"
+    }
   },
   "items": {
     "add": "Adicionar produto",

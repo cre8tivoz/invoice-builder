@@ -499,7 +499,12 @@
     "taxLabel": "Daň",
     "termsConditions": "Obchodní podmínky",
     "thankNote": "Poděkování",
-    "type": "Typ"
+    "type": "Typ",
+    "form": {
+      "detailsSection": "Detaily",
+      "itemsSection": "Položky a součty",
+      "notesSection": "Poznámky a přílohy"
+    }
   },
   "items": {
     "add": "Přidat položku",

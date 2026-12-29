@@ -877,6 +877,13 @@ describe('InvoiceForm branching behaviors', () => {
     } as InvoiceFromData;
     render(<InvoiceFormHarness initial={initial} />, { wrapper });
 
+    // The form collapses into accordion sections below md. The first two
+    // sections mount expanded; open the rest before interacting with them.
+    for (const section of ['Notes and extras']) {
+      const summary = await screen.findByRole('button', { name: new RegExp(section) });
+      if (summary.getAttribute('aria-expanded') !== 'true') await user.click(summary);
+    }
+
     for (const name of [
       'set-shipping',
       'set-discount',

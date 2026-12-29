@@ -11,7 +11,7 @@ import type {
 } from '@invoice-builder/contracts';
 import { EInvoice, InvoiceStatus, InvoiceType } from '@invoice-builder/contracts';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
-import { Box, Divider, Fab, Tooltip } from '@mui/material';
+import { Box, Fab, Tooltip } from '@mui/material';
 import { memo, useCallback, useEffect, useMemo, useState, useTransition, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../i18n';
@@ -52,6 +52,7 @@ import { LanguageDropdown } from './Dropdowns/LanguageDropdown';
 import { MoreActionDropdown } from './Dropdowns/MoreActionDropdown';
 import { StyleProfilesDropdown } from './Dropdowns/StyleProfilesDropdown';
 import { FinancialInfo } from './FinancialInfo';
+import { FormSection } from './FormSection';
 import { ItemSelector } from './ItemSelector';
 import { ItemsList } from './ItemsList';
 import { ItemMetadataSetter } from './Modals/ItemMetadataSetter';
@@ -882,64 +883,64 @@ const InvoiceFormComponent: FC<Props> = ({
         gap: 2
       }}
     >
-      <Divider flexItem />
-      <TopRow
-        onEditBank={() => handleOnOpen(setIsDropdownOpenBanks)}
-        onEditCurrency={() => handleOnOpen(setIsDropdownOpenCurrencies)}
-        onEditLanguage={() => handleOnOpen(setIsDropdownOpenLanguages)}
-        onEditStyleProfile={() => handleOnOpen(setIsDropdownOpenStyleProfile)}
-        onClearBank={handleClearBank}
-        invoiceForm={invoiceForm}
-      />
-      <Divider flexItem />
-      <BusinessSelector onEdit={() => handleOnOpen(setIsDropdownOpenBusinesses)} data={businessFormData} />
-      <Divider flexItem />
-      <ClientInvoiceRow
-        onEditClients={() => handleOnOpen(setIsDropdownOpenClients)}
-        onEditInvoiceInfo={() => handleOnOpen(setIsDropdownOpenInvoiceInfo)}
-        invoiceForm={invoiceForm}
-        type={type}
-      />
+      <FormSection title={t('invoices.form.detailsSection')} defaultExpanded>
+        <TopRow
+          onEditBank={() => handleOnOpen(setIsDropdownOpenBanks)}
+          onEditCurrency={() => handleOnOpen(setIsDropdownOpenCurrencies)}
+          onEditLanguage={() => handleOnOpen(setIsDropdownOpenLanguages)}
+          onEditStyleProfile={() => handleOnOpen(setIsDropdownOpenStyleProfile)}
+          onClearBank={handleClearBank}
+          invoiceForm={invoiceForm}
+        />
+        <BusinessSelector onEdit={() => handleOnOpen(setIsDropdownOpenBusinesses)} data={businessFormData} />
+        <ClientInvoiceRow
+          onEditClients={() => handleOnOpen(setIsDropdownOpenClients)}
+          onEditInvoiceInfo={() => handleOnOpen(setIsDropdownOpenInvoiceInfo)}
+          invoiceForm={invoiceForm}
+          type={type}
+        />
+      </FormSection>
 
-      <Divider flexItem />
+      <FormSection title={t('invoices.form.itemsSection')} defaultExpanded>
+        <ItemsList
+          invoiceForm={invoiceForm}
+          setInvoiceForm={setInvoiceForm}
+          onEdit={handleEditItem}
+          onDelete={handleDeleteItem}
+        />
 
-      <ItemsList
-        invoiceForm={invoiceForm}
-        setInvoiceForm={setInvoiceForm}
-        onEdit={handleEditItem}
-        onDelete={handleDeleteItem}
-      />
+        <ItemSelector onEdit={() => handleOnOpen(setIsDropdownOpenItems)} />
 
-      {invoiceForm?.invoiceItems && invoiceForm?.invoiceItems?.length > 0 && <Divider flexItem />}
-
-      <ItemSelector onEdit={() => handleOnOpen(setIsDropdownOpenItems)} />
+        {invoiceForm?.invoiceItems && invoiceForm?.invoiceItems?.length > 0 && (
+          <>
+            <FinancialInfo
+              invoiceForm={invoiceForm}
+              onShippingFeesClick={handleOnClickShippingFees}
+              onDiscountClick={handleOnClickDiscount}
+              onTaxesClick={handleOnClickTax}
+              onSurchargeClick={handleOnClickSurcharge}
+              onAddPaymentClicked={handleOnClickAddPayment}
+              onRemovePaymentClicked={handleOnClickRemovePayment}
+            />
+            <StatusSelector
+              invoiceForm={invoiceForm}
+              onArchivedChanged={value => {
+                startTransition(() => {
+                  setInvoiceForm(prev => ({ ...prev, isArchived: value }));
+                });
+              }}
+              onStatusChanged={value => {
+                startTransition(() => {
+                  setInvoiceForm(prev => ({ ...prev, status: value }));
+                });
+              }}
+            />
+          </>
+        )}
+      </FormSection>
 
       {invoiceForm?.invoiceItems && invoiceForm?.invoiceItems?.length > 0 && (
-        <>
-          <FinancialInfo
-            invoiceForm={invoiceForm}
-            onShippingFeesClick={handleOnClickShippingFees}
-            onDiscountClick={handleOnClickDiscount}
-            onTaxesClick={handleOnClickTax}
-            onSurchargeClick={handleOnClickSurcharge}
-            onAddPaymentClicked={handleOnClickAddPayment}
-            onRemovePaymentClicked={handleOnClickRemovePayment}
-          />
-          <Divider flexItem />
-          <StatusSelector
-            invoiceForm={invoiceForm}
-            onArchivedChanged={value => {
-              startTransition(() => {
-                setInvoiceForm(prev => ({ ...prev, isArchived: value }));
-              });
-            }}
-            onStatusChanged={value => {
-              startTransition(() => {
-                setInvoiceForm(prev => ({ ...prev, status: value }));
-              });
-            }}
-          />
-          <Divider flexItem />
+        <FormSection title={t('invoices.form.notesSection')}>
           <NotesSelector
             data={notesFormData}
             onCustomerNotesChanged={value => {
@@ -959,11 +960,8 @@ const InvoiceFormComponent: FC<Props> = ({
             }}
           />
           <SignatureSelector data={signatureFormData} onEdit={handleSignature} />
-
-          <Divider flexItem />
-
           <AttachmentsList invoiceForm={invoiceForm} onAttach={handleAttachments} onClear={handleRemoveAttachment} />
-        </>
+        </FormSection>
       )}
 
       <LanguageDropdown
