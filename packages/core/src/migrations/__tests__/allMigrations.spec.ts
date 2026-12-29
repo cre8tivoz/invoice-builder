@@ -114,13 +114,13 @@ describe('fresh schema setup', () => {
     expect(archivedByName.get('Legacy Compact')).toBe(true);
 
     for (const layout of layouts) {
-      expect(JSON.parse(layout.schema)).toMatchObject({ schemaVersion: 1, meta: { name: expect.any(String) } });
+      expect(JSON.parse(layout.schema)).toMatchObject({ schemaVersion: 2, meta: { name: expect.any(String) } });
     }
 
     const classic = layouts.find(layout => JSON.parse(layout.schema).meta.name === 'Classic');
-    const classicHeader = JSON.parse(classic?.schema ?? '{}').sections.find(
-      (section: { type: string }) => section.type === 'header'
-    );
+    const classicHeader = JSON.parse(classic?.schema ?? '{}')
+      .regions[0].children.map((child: { section: { type: string } }) => child.section)
+      .find((section: { type: string }) => section.type === 'header');
 
     expect(classicHeader.blocks[0].children).toEqual([
       expect.objectContaining({ type: 'column', width: '50%' }),
@@ -128,7 +128,11 @@ describe('fresh schema setup', () => {
     ]);
     expect(classicHeader.blocks[0].children[0].children[0]).toMatchObject({ type: 'row', gap: 5 });
     expect(classicHeader.blocks[1]).toMatchObject({ type: 'row', paddingTop: 20 });
-    expect(JSON.parse(classic?.schema ?? '{}').sections.map((section: { type: string }) => section.type)).toEqual([
+    expect(
+      JSON.parse(classic?.schema ?? '{}').regions[0].children.map(
+        (child: { section: { type: string } }) => child.section.type
+      )
+    ).toEqual([
       'watermark',
       'header',
       'itemsTable',
@@ -140,9 +144,9 @@ describe('fresh schema setup', () => {
     ]);
 
     const legacyClassic = layouts.find(layout => JSON.parse(layout.schema).meta.name === 'Legacy Classic');
-    const legacyHeader = JSON.parse(legacyClassic?.schema ?? '{}').sections.find(
-      (section: { type: string }) => section.type === 'header'
-    );
+    const legacyHeader = JSON.parse(legacyClassic?.schema ?? '{}')
+      .regions[0].children.map((child: { section: { type: string } }) => child.section)
+      .find((section: { type: string }) => section.type === 'header');
     expect(legacyHeader.blocks[0].children[0].children[0]).toMatchObject({ type: 'row', gap: 5 });
     expect(legacyHeader.blocks[1].children[1]).toMatchObject({ type: 'column', width: '50%', align: 'end' });
     expect(legacyHeader.blocks[1].children[1].children[0]).toMatchObject({

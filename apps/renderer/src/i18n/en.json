@@ -565,6 +565,7 @@
     },
     "gap": "Gap",
     "hidden": "Hidden",
+    "invalidSchema": "This layout schema could not be read",
     "jsonTab": "JSON",
     "justify": "Justification",
     "limitsReached": "Layout limits reached. Remove nodes or reduce nesting before adding or moving nodes.",

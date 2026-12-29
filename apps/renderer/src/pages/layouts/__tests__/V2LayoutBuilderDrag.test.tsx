@@ -140,6 +140,7 @@ describe('V2 LayoutBuilder drag and drop', () => {
     const logo = draggableByText('layouts.node.logo');
     const businessInfo = draggableByText('layouts.node.businessInfo');
     const dataTransfer = createDataTransfer();
+    onSchemaChange.mockClear();
 
     fireEvent.dragStart(logo, { dataTransfer });
     fireEvent.dragOver(businessInfo, { dataTransfer });
@@ -175,6 +176,7 @@ describe('V2 LayoutBuilder drag and drop', () => {
     const itemsTable = draggableByText('layouts.node.itemsTable');
     const targetRow = draggableByText('layouts.node.row');
     const dataTransfer = createDataTransfer();
+    onSchemaChange.mockClear();
 
     fireEvent.dragStart(itemsTable, { dataTransfer });
     fireEvent.dragOver(targetRow, { dataTransfer });

@@ -149,7 +149,13 @@ const declarativeSchema = (name: string, includePaymentInfo = false) => {
     { type: 'pageCounter', visible: true }
   ];
 
-  return JSON.stringify({ schemaVersion: 1, meta: { name, description: layoutDescription(name) }, sections });
+  return JSON.stringify({
+    schemaVersion: 2,
+    meta: { name, description: layoutDescription(name) },
+    regions: [
+      { id: 'main', width: '100%', direction: 'column', children: sections.map(s => ({ type: 'section', section: s })) }
+    ]
+  });
 };
 
 const seed = async (db: DatabaseAdapter, schema: string, isArchived: boolean, previousSchema?: string) => {

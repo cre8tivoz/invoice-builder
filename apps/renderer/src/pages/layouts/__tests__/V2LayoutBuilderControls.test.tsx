@@ -122,56 +122,44 @@ describe('V2 LayoutBuilder controls', () => {
     expect(schema?.regions[0].gap).toBe(10);
   });
 
-  it('upgrades a V1 layout and shows the upgrade notice', () => {
+  it('upgrades a V1 layout on open and shows the upgrade notice', () => {
     const view = renderBuilder({
       schemaVersion: 1,
       meta: { name: 'Legacy layout' },
       sections: [{ type: 'header', visible: true }]
     });
 
-    fireEvent.mouseDown(screen.getAllByRole('combobox')[0]);
-    fireEvent.click(screen.getByText('landscape'));
-
     const schema = latestSchema(view.onSchemaChange);
     expect(schema?.schemaVersion).toBe(2);
-    expect(schema?.orientation).toBe('landscape');
     expect(schema?.regions).toHaveLength(1);
     expect(screen.getByRole('alert')).toHaveTextContent('layouts.upgradedToV2');
     expect(screen.getByRole('alert')).toHaveTextContent('layouts.upgradedToV2Details');
   });
 
-  it('upgrades V1 when selecting Add region from the V2 feature menu', () => {
+  it('upgrades V1 then adds a region through the toolbar', () => {
     const view = renderBuilder({
       schemaVersion: 1,
       meta: { name: 'V2 capability upgrade' },
       sections: [{ type: 'header', visible: true }]
     });
+    view.rerender(latestSchema(view.onSchemaChange));
 
-    fireEvent.mouseDown(screen.getAllByRole('combobox')[1]);
-    fireEvent.click(screen.getByText('layouts.addRegion'));
+    fireEvent.click(screen.getByRole('button', { name: 'layouts.addRegion' }));
     const withRegion = latestSchema(view.onSchemaChange);
     expect(withRegion?.schemaVersion).toBe(2);
     expect(withRegion?.regions).toHaveLength(2);
   });
 
-  it('dismisses the upgrade notice after four seconds', () => {
-    vi.useFakeTimers();
-    try {
-      renderBuilder({
-        schemaVersion: 1,
-        meta: { name: 'Temporary notice' },
-        sections: [{ type: 'header', visible: true }]
-      });
+  it('dismisses the upgrade notice on close', () => {
+    renderBuilder({
+      schemaVersion: 1,
+      meta: { name: 'Temporary notice' },
+      sections: [{ type: 'header', visible: true }]
+    });
 
-      fireEvent.mouseDown(screen.getAllByRole('combobox')[0]);
-      fireEvent.click(screen.getByText('landscape'));
-      expect(screen.getByRole('alert')).toBeTruthy();
-
-      act(() => vi.advanceTimersByTime(4000));
-      expect(screen.queryByRole('alert')).toBeNull();
-    } finally {
-      vi.useRealTimers();
-    }
+    expect(screen.getByRole('alert')).toBeTruthy();
+    fireEvent.click(within(screen.getByRole('alert')).getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
   it('updates justify and block display properties through the controls', () => {
@@ -302,16 +290,12 @@ describe('V2 LayoutBuilder controls', () => {
       meta: { name: 'Upgrade then add section' },
       sections: [{ type: 'header', visible: true }]
     });
-
-    fireEvent.mouseDown(screen.getAllByRole('combobox')[0]);
-    fireEvent.click(screen.getByText('landscape'));
     view.rerender(latestSchema(view.onSchemaChange));
 
     fireEvent.mouseDown(screen.getAllByRole('combobox').at(-1)!);
     fireEvent.click(screen.getByText('itemsTable'));
 
     expect(latestSchema(view.onSchemaChange)?.schemaVersion).toBe(2);
-    expect(screen.getByText('V2')).toBeTruthy();
   });
 
   it('shows and uses Add node for imported flat V2 regions', () => {
