@@ -75,8 +75,8 @@ describe('V2 LayoutBuilder drag and drop', () => {
 
   it('reparents a V2 block into a row through pointer drag events', () => {
     const onSchemaChange = renderBuilder();
-    const logo = draggableByText('logo');
-    const rows = screen.getAllByText('row');
+    const logo = draggableByText('layouts.node.logo');
+    const rows = screen.getAllByText('layouts.node.row');
     const targetRow = rows[1].closest('[draggable="true"]') as HTMLElement;
     const dataTransfer = createDataTransfer();
 
@@ -116,8 +116,8 @@ describe('V2 LayoutBuilder drag and drop', () => {
       ]
     };
     const onSchemaChange = renderBuilder(headerLayout);
-    const businessInfo = draggableByText('businessInfo');
-    const targetRow = screen.getByText('row').closest('[draggable="true"]') as HTMLElement;
+    const businessInfo = draggableByText('layouts.node.businessInfo');
+    const targetRow = screen.getByText('layouts.node.row').closest('[draggable="true"]') as HTMLElement;
     const dataTransfer = createDataTransfer();
 
     fireEvent.dragStart(businessInfo, { dataTransfer });
@@ -137,8 +137,8 @@ describe('V2 LayoutBuilder drag and drop', () => {
 
   it('rejects a V2 block drop onto a leaf in another region', () => {
     const onSchemaChange = renderBuilder();
-    const logo = draggableByText('logo');
-    const businessInfo = draggableByText('businessInfo');
+    const logo = draggableByText('layouts.node.logo');
+    const businessInfo = draggableByText('layouts.node.businessInfo');
     const dataTransfer = createDataTransfer();
 
     fireEvent.dragStart(logo, { dataTransfer });
@@ -172,8 +172,8 @@ describe('V2 LayoutBuilder drag and drop', () => {
       ]
     };
     const onSchemaChange = renderBuilder(headerLayout);
-    const itemsTable = draggableByText('itemsTable');
-    const targetRow = draggableByText('row');
+    const itemsTable = draggableByText('layouts.node.itemsTable');
+    const targetRow = draggableByText('layouts.node.row');
     const dataTransfer = createDataTransfer();
 
     fireEvent.dragStart(itemsTable, { dataTransfer });
@@ -185,12 +185,12 @@ describe('V2 LayoutBuilder drag and drop', () => {
 
   it('reparents a V2 node through the Move into menu', () => {
     const onSchemaChange = renderBuilder();
-    const logoNode = screen.getByText('logo').closest('[role="treeitem"]') as HTMLElement;
-    const targetRow = screen.getAllByText('row')[1].closest('[role="treeitem"]') as HTMLElement;
+    const logoNode = screen.getByText('layouts.node.logo').closest('[role="treeitem"]') as HTMLElement;
+    const targetRow = screen.getAllByText('layouts.node.row')[1].closest('[role="treeitem"]') as HTMLElement;
     const moveInto = within(logoNode).getByRole('combobox');
 
     fireEvent.mouseDown(moveInto);
-    fireEvent.click(screen.getByText('right > row'));
+    fireEvent.click(screen.getByText('right > layouts.node.row'));
 
     const schema = lastSchema(onSchemaChange);
     expect(schema?.regions[1].children?.[0].type).toBe('row');

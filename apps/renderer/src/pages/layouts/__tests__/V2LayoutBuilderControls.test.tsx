@@ -53,7 +53,7 @@ describe('V2 LayoutBuilder controls', () => {
         }
       ]
     });
-    const businessInfo = screen.getByText('businessInfo').closest('[role="treeitem"]') as HTMLElement;
+    const businessInfo = screen.getByText('layouts.node.businessInfo').closest('[role="treeitem"]') as HTMLElement;
 
     fireEvent.keyDown(businessInfo, { key: 'ArrowUp' });
     expect(
@@ -63,7 +63,7 @@ describe('V2 LayoutBuilder controls', () => {
     ).toEqual(['businessInfo', 'logo']);
 
     view.rerender(latestSchema(view.onSchemaChange));
-    const businessAfterMove = screen.getByText('businessInfo').closest('[role="treeitem"]') as HTMLElement;
+    const businessAfterMove = screen.getByText('layouts.node.businessInfo').closest('[role="treeitem"]') as HTMLElement;
     fireEvent.keyDown(businessAfterMove, { key: 'Delete' });
     expect(latestSchema(view.onSchemaChange)?.regions[0].children).toHaveLength(1);
   });
@@ -191,7 +191,7 @@ describe('V2 LayoutBuilder controls', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'layouts.properties' })[0]);
 
     const choose = (index: number, option: string) => {
-      const blockNode = screen.getByText('logo').closest('[role="treeitem"]') as HTMLElement;
+      const blockNode = screen.getByText('layouts.node.logo').closest('[role="treeitem"]') as HTMLElement;
       fireEvent.mouseDown(within(blockNode).getAllByRole('combobox')[index - 1]);
       const options = screen.getAllByText(option);
       fireEvent.click(options[options.length - 1]);
@@ -228,7 +228,7 @@ describe('V2 LayoutBuilder controls', () => {
         }
       ]
     });
-    const row = screen.getByText('row').closest('[role="treeitem"]') as HTMLElement;
+    const row = screen.getByText('layouts.node.row').closest('[role="treeitem"]') as HTMLElement;
     fireEvent.click(within(row).getAllByRole('button', { name: 'layouts.properties' })[0]);
     const controls = within(row).getAllByRole('combobox');
 
@@ -236,7 +236,7 @@ describe('V2 LayoutBuilder controls', () => {
     fireEvent.click(screen.getByText('50%'));
     view.rerender(latestSchema(view.onSchemaChange));
     fireEvent.mouseDown(
-      within(screen.getByText('row').closest('[role="treeitem"]') as HTMLElement).getAllByRole('combobox')[2]
+      within(screen.getByText('layouts.node.row').closest('[role="treeitem"]') as HTMLElement).getAllByRole('combobox')[2]
     );
     fireEvent.click(screen.getByText('10'));
 
@@ -282,7 +282,7 @@ describe('V2 LayoutBuilder controls', () => {
       meta: { name: 'Add V2 section' },
       regions: [{ id: 'main', width: '100%', direction: 'column', children: [{ type: 'row', children: [] }] }]
     });
-    const rowNode = screen.getByText('row').closest('[role="treeitem"]') as HTMLElement;
+    const rowNode = screen.getByText('layouts.node.row').closest('[role="treeitem"]') as HTMLElement;
     fireEvent.mouseDown(within(rowNode).getAllByRole('combobox').at(-1)!);
     fireEvent.click(screen.getByText('itemsTable'));
 
@@ -417,7 +417,7 @@ describe('V2 header text alignment controls', () => {
     fireEvent.click(screen.getByRole('button', { name: 'layouts.properties' }));
 
     const choose = (currentLabel: string, option: string) => {
-      const blockNode = screen.getByText(type).closest('[role="treeitem"]') as HTMLElement;
+      const blockNode = screen.getByText(`layouts.node.${type}`).closest('[role="treeitem"]') as HTMLElement;
       const select = within(blockNode).getByText(currentLabel).closest('[role="combobox"]');
 
       expect(select).not.toBeNull();
@@ -451,7 +451,7 @@ describe('V2 header text alignment controls', () => {
       block: { type, width: '50%', align: 'end' }
     });
 
-    const blockNode = screen.getByText(type).closest('[role="treeitem"]') as HTMLElement;
+    const blockNode = screen.getByText(`layouts.node.${type}`).closest('[role="treeitem"]') as HTMLElement;
     expect(within(blockNode).getByText('layouts.textAlign')).toBeInTheDocument();
   });
 
