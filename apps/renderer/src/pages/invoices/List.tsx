@@ -109,7 +109,7 @@ const InvoiceListItemComponent: FC<Props> = ({ item, isSelected, onEdit }) => {
               ? darken(theme.palette.primary.main, 0.9)
               : lighten(theme.palette.primary.main, 0.9)
             : theme.palette.background.paper,
-          transition: '0.25s',
+          transition: 'background-color 150ms ease',
           overflow: 'unset'
         }}
       >

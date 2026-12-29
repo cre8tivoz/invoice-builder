@@ -80,7 +80,7 @@ export const UploadImage: React.FC<UploadSquareProps> = ({
           justifyContent: 'center',
           overflow: 'hidden',
           cursor: 'pointer',
-          transition: 'all 0.2s ease-in-out',
+          transition: 'border-color 150ms ease, background-color 150ms ease',
           backgroundColor: croppedImageUrl ? theme.palette.common.white : undefined,
           '&:hover': {
             borderColor: theme.palette.primary.main,

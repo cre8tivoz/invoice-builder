@@ -76,7 +76,7 @@ const LanguageDropdownComponent: FC<Props> = ({ isOpen, onClose, onOpen, onClick
                 borderRadius: 1,
                 bgcolor: theme.palette.background.paper,
                 color: theme.palette.text.primary,
-                transition: 'all 0.2s ease-in-out',
+                transition: 'background-color 150ms ease',
                 minWidth: '250px'
               }}
             >

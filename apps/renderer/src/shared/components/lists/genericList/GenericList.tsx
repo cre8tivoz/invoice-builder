@@ -78,7 +78,7 @@ export const GenericList = <T extends { id: number }>({
               : lighten(theme.palette.primary.main, 0.9)
             : theme.palette.background.paper,
         color: theme.palette.text.primary,
-        transition: 'all 0.2s ease-in-out',
+        transition: 'background-color 150ms ease',
         minWidth: '250px'
       }}
     >

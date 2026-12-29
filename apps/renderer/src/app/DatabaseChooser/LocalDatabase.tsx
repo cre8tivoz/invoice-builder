@@ -230,7 +230,7 @@ export const LocalDatabase: FC<Props> = ({ onDatabaseRead }) => {
                 borderRadius: 1,
                 bgcolor: theme.palette.background.paper,
                 color: theme.palette.text.primary,
-                transition: 'all 0.2s ease-in-out',
+                transition: 'background-color 150ms ease',
                 width: '300px',
                 height: '100%',
                 display: 'flex',

@@ -24,7 +24,7 @@ export const Toast: FC<ToastProps> = React.memo(
       <Snackbar
         sx={{
           transform: vertical === 'top' ? `translateY(${offset}px)` : `translateY(-${offset}px)`,
-          transition: 'transform 0.3s ease'
+          transition: 'transform 400ms ease'
         }}
         open={open}
         autoHideDuration={autoHideDuration}
