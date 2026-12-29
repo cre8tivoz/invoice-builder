@@ -89,6 +89,26 @@ const labelFor = (node: LayoutBuilderV2Node) =>
       ? node.node.block.type
       : node.node.type;
 
+// Friendly names for builder nodes: schema jargon (itemsTable,
+// financialTotals) reads as a config file, not a label.
+const friendlyLabelKeys: Record<string, string> = {
+  watermark: 'layouts.node.watermark',
+  header: 'layouts.node.header',
+  itemsTable: 'layouts.node.itemsTable',
+  financialTotals: 'layouts.node.financialTotals',
+  paymentInfo: 'layouts.node.paymentInfo',
+  notes: 'layouts.node.notes',
+  signature: 'layouts.node.signature',
+  pageCounter: 'layouts.node.pageCounter',
+  title: 'layouts.node.title',
+  logo: 'layouts.node.logo',
+  businessInfo: 'layouts.node.businessInfo',
+  clientInfo: 'layouts.node.clientInfo',
+  invoiceMeta: 'layouts.node.invoiceMeta',
+  row: 'layouts.node.row',
+  column: 'layouts.node.column'
+};
+
 const isContainer = (node: LayoutBuilderV2Node) =>
   validV2ContainerNodeTypes.includes(node.node.type as never) ||
   (node.node.type === 'section' && node.node.section.type === 'header') ||
@@ -436,7 +456,7 @@ export const V2LayoutBuilder = ({
     const targets: Array<{ value: string; label: string }> = [];
     const collect = (nodes: LayoutBuilderV2Node[], path: string[]) =>
       nodes.forEach(child => {
-        const childPath = [...path, labelFor(child)];
+        const childPath = [...path, t(friendlyLabelKeys[labelFor(child)] ?? labelFor(child))];
         if (isContainer(child)) {
           targets.push({ value: `node:${child.id}`, label: childPath.join(' > ') });
           collect(child.children, childPath);
@@ -505,7 +525,7 @@ export const V2LayoutBuilder = ({
             <DragIndicatorIcon fontSize="small" />
           </Tooltip>
           <Typography variant="body2" sx={{ minWidth: 90, fontWeight: 500 }}>
-            {labelFor(node)}
+            {t(friendlyLabelKeys[labelFor(node)] ?? labelFor(node))}
           </Typography>
           {icon(
             t('layouts.moveUp'),
