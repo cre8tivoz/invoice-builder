@@ -1,6 +1,7 @@
 {
   "app": {
     "noItems": "Vyberte položku pro zobrazení podrobností",
+    "skipToContent": "Přejít na hlavní obsah",
     "title": "Invoice Builder",
     "version": "Verze"
   },

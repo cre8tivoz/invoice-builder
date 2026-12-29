@@ -1,6 +1,7 @@
 {
   "app": {
     "noItems": "Pasirinkite elementą, kad peržiūrėtumėte informaciją",
+    "skipToContent": "Pereiti prie pagrindinio turinio",
     "title": "Sąskaitų Kūrėjas",
     "version": "Version"
   },

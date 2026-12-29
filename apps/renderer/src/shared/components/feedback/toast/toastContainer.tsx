@@ -15,6 +15,8 @@ export const ToastContainer: FC<Props> = React.memo(({ toasts, onClose = () => {
   return (
     <>
       <Box
+        role="status"
+        aria-live="polite"
         sx={{
           position: 'fixed',
           top: 16,
