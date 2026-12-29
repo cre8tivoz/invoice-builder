@@ -2,10 +2,11 @@ import { Box, Typography, useTheme } from '@mui/material';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { formatDate, formatAmount } from '@invoice-builder/pdf/formatFunctions';
+import { formatDate } from '@invoice-builder/pdf/formatFunctions';
 import { useAppSelector } from '../../state/configureStore';
 import { selectSettings } from '../../state/pageSlice';
 import { CustomTooltip } from './CustomTooltip';
+import { formatAxisAmount } from './chartPalette';
 
 interface Props {
   data: { date: string; total: number }[];
@@ -60,7 +61,10 @@ const TrendChartComponent: React.FC<Props> = ({ data }) => {
           <YAxis
             stroke={theme.palette.text.secondary}
             tick={{ fill: theme.palette.text.secondary }}
-            tickFormatter={value => (storeSettings ? formatAmount(value, storeSettings.amountFormat) : String(value))}
+            width={72}
+            tickFormatter={value =>
+              storeSettings ? formatAxisAmount(value, storeSettings.amountFormat) : String(value)
+            }
           />
           <Tooltip content={props => <CustomTooltip {...props} />} />
           <Line type="monotone" dataKey="total" stroke={theme.palette.primary.main} strokeWidth={3} dot={false} />
