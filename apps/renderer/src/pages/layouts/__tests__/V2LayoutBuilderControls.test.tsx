@@ -380,6 +380,34 @@ describe('V2 LayoutBuilder controls', () => {
     expect(latestSchema(view.onSchemaChange)?.regions[0].id).toBe('content');
   });
 });
+it('keeps section property editing after upgrading a V1 layout', () => {
+  const view = renderBuilder({
+    schemaVersion: 1,
+    meta: { name: 'Legacy watermark layout' },
+    sections: [{ type: 'watermark', visible: 'auto', watermarkOrder: 'paidFirst' }]
+  });
+  view.rerender(latestSchema(view.onSchemaChange));
+
+  // open the watermark section's property panel
+  const row = screen.getByText('layouts.node.watermark').closest('[role="treeitem"]') as HTMLElement;
+  fireEvent.click(within(row).getAllByRole('button', { name: 'layouts.properties' })[0]);
+
+  const orderControl = within(row)
+    .getAllByRole('combobox')
+    .find(control => control.textContent?.includes('paidFirst')) as HTMLElement;
+  fireEvent.mouseDown(orderControl);
+  fireEvent.click(screen.getByText('default'));
+
+  const schema = latestSchema(view.onSchemaChange);
+  expect(schema?.schemaVersion).toBe(2);
+  if (schema?.schemaVersion === 2) {
+    expect(schema.regions[0].children[0]).toMatchObject({
+      type: 'section',
+      section: { type: 'watermark', watermarkOrder: 'default', visible: 'auto' }
+    });
+  }
+});
+
 describe('V2 header text alignment controls', () => {
   it.each(['businessInfo', 'invoiceMeta'])('updates and clears textAlign on %s', type => {
     const view = renderBuilder({
