@@ -50,7 +50,18 @@ const touchTargetComponents: NonNullable<ThemeOptions['components']> = {
       root: {
         ...focusRing,
         minHeight: 44,
-        borderRadius: 8
+        borderRadius: 8,
+        // The disabled state stays legible and tells you it's deliberate:
+        // 45% opacity + not-allowed cursor, fading in over 150ms so a
+        // validity flicker reads as feedback instead of a glitch.
+        transition: 'opacity 150ms ease, background-color 150ms ease',
+        '&.Mui-disabled': {
+          opacity: 0.45,
+          cursor: 'not-allowed',
+          // Tooltips (the "why is this disabled" reason) need pointer
+          // events; a natively disabled button still swallows clicks.
+          pointerEvents: 'auto'
+        }
       }
     }
   },

@@ -57,7 +57,7 @@ export const PageHeader: FC<Props> = ({
 
       {showSave && (
         <Tooltip
-          title={!isFormValid && description ? description : ''}
+          title={!isFormValid ? (description ?? t('common.fillRequired')) : ''}
           disableHoverListener={isFormValid}
           disableFocusListener={isFormValid}
           disableTouchListener={isFormValid}
