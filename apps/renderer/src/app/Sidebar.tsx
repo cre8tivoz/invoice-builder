@@ -317,7 +317,7 @@ export const Sidebar: FC = () => {
           color: theme.palette.text.primary,
           borderRight: `1px solid ${theme.palette.divider}`,
           overflowX: 'hidden',
-          transition: 'width 0.3s',
+          transition: theme.transitions.create('width', { duration: 240 }),
           borderRadius: 0,
           display: 'flex',
           flexDirection: 'column'

@@ -121,12 +121,16 @@ const skipLinkFocusStyles = {
   clipPath: 'inset(0%)'
 };
 
-const reducedMotionKillSwitch = {
+const reducedMotion = {
+  // Fewer and gentler, not zero (WCAG 2.3.3): movement is dropped,
+  // state feedback (colour, opacity) keeps a short fade so the app
+  // doesn't read as frozen for reduced-motion users.
   '*, *::before, *::after': {
-    transitionDuration: '0.01ms !important',
     animationDuration: '0.01ms !important',
     animationIterationCount: '1 !important',
-    scrollBehavior: 'auto !important'
+    scrollBehavior: 'auto !important',
+    transitionProperty: 'background-color, color, border-color, opacity !important',
+    transitionDuration: '150ms !important'
   }
 };
 
@@ -181,7 +185,7 @@ export const lightTheme = createTheme({
           color: '#202269'
         },
         'a.skip-link:focus': skipLinkFocusStyles,
-        '@media (prefers-reduced-motion: reduce)': reducedMotionKillSwitch
+        '@media (prefers-reduced-motion: reduce)': reducedMotion
       }
     }
   }
@@ -235,7 +239,7 @@ export const darkTheme = createTheme({
           color: '#17184b'
         },
         'a.skip-link:focus': skipLinkFocusStyles,
-        '@media (prefers-reduced-motion: reduce)': reducedMotionKillSwitch
+        '@media (prefers-reduced-motion: reduce)': reducedMotion
       }
     }
   }
