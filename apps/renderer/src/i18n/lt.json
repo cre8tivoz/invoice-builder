@@ -338,17 +338,17 @@
   "databaseChooser": {
     "connect": "Prisijungti prie duomenų bazės",
     "createNew": "Sukurti duomenų bazę",
-    "description": "Pasirinkite esamą duomenų bazę arba sukurkite naują. Galite išsaugoti dažnai naudojamas duomenų bazes greitam priėjimui.",
+    "description": "Pasirinkite anksčiau naudotą duomenų bazę arba sukurkite naują. Dažnai naudojamos bazės lieka šiame sąraše greitai prieigai.",
     "descriptionServer": "Sukurkite ryšį su duomenų baze ir sukurkite naują duomenų bazę, arba greitai atidarykite esamą duomenų bazę iš neseniai naudotų sąrašo.",
-    "descriptionWeb": "Sukurkite naują duomenų bazę arba greitai atverkite jau naudotą iš neseniai naudotų sąrašo.",
-    "local": "Vietinis",
-    "localDesc": "Duomenys saugomi jūsų įrenginyje (SQLite). Internetas nereikalingas.",
+    "descriptionWeb": "Pavadinkite naują vietą sąskaitoms arba atidarykite neseniai naudotą.",
+    "local": "Šiame įrenginyje",
+    "localDesc": "Viską saugo faile šiame įrenginyje. Veikia be interneto.",
     "openExisting": "Atidaryti duomenų bazę",
-    "server": "Serveris",
-    "serverDesc": "Duomenys saugomi serveryje (PostgreSQL). Reikalingas interneto ryšys, jei serveris yra nuotolinis.",
+    "server": "Serveryje",
+    "serverDesc": "Prisijungia prie PostgreSQL duomenų bazės serveryje, kurį valdote.",
     "title": "Atidaryti arba sukurti duomenų bazę",
     "titleServer": "Sukurkite ryšį ir duomenų bazę",
-    "titleWeb": "Sukurti duomenų bazę"
+    "titleWeb": "Kur laikyti sąskaitas?"
   },
   "error": {
     "connectionFailed": "Nepavyko prisijungti",

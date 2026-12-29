@@ -338,17 +338,17 @@
   "databaseChooser": {
     "connect": "Connect to Database",
     "createNew": "Create new database",
-    "description": "Choose an existing database or create a new one. You can remember frequently used databases for quick access.",
+    "description": "Pick a database you have used before, or start a new one. The ones you use often stay on this list for quick access.",
     "descriptionServer": "Set up a connection to a database and create a new one, or quickly open an existing database from your recent list using saved connection settings.",
-    "descriptionWeb": "Create a new database, or open an existing one from your recently used list for quick access.",
-    "local": "Local",
-    "localDesc": "Data is stored locally on your device (SQLite). No internet required.",
+    "descriptionWeb": "Name a new place to keep your invoices, or open one you have used recently.",
+    "local": "On this device",
+    "localDesc": "Keeps everything in a file on this device. Works offline.",
     "openExisting": "Open existing database",
-    "server": "Server",
-    "serverDesc": "Data is stored on a server (PostgreSQL). Requires an internet connection if the server is remote.",
-    "title": "Open or create a database",
+    "server": "On a server",
+    "serverDesc": "Connects to a PostgreSQL database on a server you control.",
+    "title": "Open or start a database",
     "titleServer": "Set up connection and create a database",
-    "titleWeb": "Create a database"
+    "titleWeb": "Where should your invoices live?"
   },
   "error": {
     "connectionFailed": "Connection failed",
