@@ -3,6 +3,7 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Cell, Pie, PieChart, ResponsiveContainer, type PieLabelRenderProps } from 'recharts';
 import type { ItemSales } from '../../shared/types/itemSales';
+import { useChartPalette } from './chartPalette';
 import { CustomLegend } from './CustomLegend';
 
 interface Props {
@@ -12,22 +13,18 @@ interface Props {
 const ItemsSalesChartComponent: React.FC<Props> = ({ data }) => {
   const theme = useTheme();
   const { t } = useTranslation();
-
-  const getRandomColor = () => {
-    const hue = Math.floor(Math.random() * 360);
-    return `hsl(${hue}, 70%, 50%)`;
-  };
+  const colorAt = useChartPalette();
 
   const chartData = useMemo(() => {
-    return data.map(client => ({
+    return data.map((client, index) => ({
       name: t('reports.itemsCount', {
         name: client.name,
         count: client.quantity
       }),
       value: client.amount,
-      color: getRandomColor()
+      color: colorAt(index)
     }));
-  }, [data, t]);
+  }, [data, t, colorAt]);
 
   const renderPercentageLabel = ({
     cx,

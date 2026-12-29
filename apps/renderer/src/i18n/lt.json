@@ -690,6 +690,7 @@
     "lastYear": "Praėję metai",
     "noDueDate": "Be apmokėjimo termino",
     "noItems": "Pasirinktam laikotarpiui sąskaitų nerasta. Sukurkite bent vieną sąskaitą, kad galėtumėte sugeneruoti ataskaitą.",
+    "notEnoughData": "Dar per mažai duomenų",
     "notYetDue": "Terminas dar nesuėjo",
     "nothingOwed": "{{currency}} valiuta skolų nėra.",
     "outstanding": "Neapmokėta",

@@ -5,7 +5,7 @@ Phases 7-8 (invoice template, icon) gated on Billy's approval.
 
 ## Phases
 
-1. [done] Save-button + validation feedback (PR #5)
+1. [done] Save-button + validation feedback (PR #5, merged aabce4f)
 2. [todo] Reports polish
 3. [todo] Onboarding + DB chooser plain language
 4. [todo] Layout-builder rework + V1 removal

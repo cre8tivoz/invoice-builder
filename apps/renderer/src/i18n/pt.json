@@ -690,6 +690,7 @@
     "lastYear": "Ano passado",
     "noDueDate": "Sem data de vencimento",
     "noItems": "Nenhuma fatura foi encontrada no período selecionado. Crie pelo menos uma fatura para gerar o relatório.",
+    "notEnoughData": "Ainda não há dados suficientes",
     "notYetDue": "A vencer",
     "nothingOwed": "Nada a receber em {{currency}}.",
     "outstanding": "Em aberto",

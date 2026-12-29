@@ -689,6 +689,7 @@
     "lastYear": "Minulý rok",
     "noDueDate": "Bez data splatnosti",
     "noItems": "Pro vybrané období nebyly nalezeny žádné faktury. Pro vygenerování přehledu vytvořte alespoň jednu fakturu.",
+    "notEnoughData": "Zatím není dost dat",
     "notYetDue": "Před splatností",
     "nothingOwed": "V měně {{currency}} není nic k úhradě.",
     "outstanding": "Nevyplaceno",

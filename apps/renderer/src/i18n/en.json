@@ -690,6 +690,7 @@
     "lastYear": "Last year",
     "noDueDate": "No due date",
     "noItems": "No invoices were found for the selected period. Please create at least one invoice to generate the report.",
+    "notEnoughData": "Not enough data yet",
     "notYetDue": "Not yet due",
     "nothingOwed": "Nothing is owed in {{currency}}.",
     "outstanding": "Outstanding",
