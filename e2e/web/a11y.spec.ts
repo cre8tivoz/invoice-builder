@@ -52,7 +52,7 @@ test.describe('accessibility floor', () => {
   });
 
   test('interactive targets clear the 44px touch floor on the invoices screen', async ({ page }) => {
-    await expect(page.getByText('No data based on search criteria')).toBeVisible();
+    await expect(page.getByText('No data yet. Start adding...')).toBeVisible();
 
     const boxes = await page.locator('button').evaluateAll(els =>
       els
