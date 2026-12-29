@@ -16,9 +16,11 @@ import { LayoutBuilderPreview } from './LayoutBuilderPreview';
 loader.config({ monaco });
 
 const createEmptyLayoutSchema = (): LayoutSchemaAny => ({
-  schemaVersion: 1,
+  // New layouts start on the V2 builder; the legacy V1 editor stays
+  // available for editing existing schemaVersion-1 layouts only.
+  schemaVersion: 2,
   meta: { name: 'New layout' },
-  sections: []
+  regions: [{ id: 'main', width: '100%', direction: 'column', children: [] }]
 });
 
 const formatSchema = (schema?: Layout['schema']) => JSON.stringify(schema ?? createEmptyLayoutSchema(), null, 2);
@@ -76,7 +78,7 @@ export const Form = ({
       layout: {
         ...(item?.id !== undefined ? { id: item.id } : {}),
         isArchived: form.isArchived,
-        schema: (result.schema as LayoutSchemaAny | undefined) ?? { schemaVersion: 1, meta: { name: '' } }
+        schema: (result.schema as LayoutSchemaAny | undefined) ?? createEmptyLayoutSchema()
       },
       isFormValid: valid && builderValid,
       description:
