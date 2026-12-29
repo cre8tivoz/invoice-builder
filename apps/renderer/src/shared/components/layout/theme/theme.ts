@@ -9,133 +9,220 @@ declare module '@mui/material/styles' {
   }
 }
 
-const commonSettings: ThemeOptions = {
-  typography: {
-    fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
-    h1: { fontWeight: 700, fontSize: '2rem' },
-    h2: { fontWeight: 600, fontSize: '1.75rem' },
-    button: { textTransform: 'none', fontWeight: 600 }
+/**
+ * WDL rework — Invio-inspired token set (navy / lavender / lime).
+ * All text roles verified >= 4.5:1 WCAG AA against their surface:
+ *  - dark:  bone #f0eee9 on #12133a/#17184b (14.3-15.4:1), secondary #a8b2c1 (7.7:1),
+ *           primary #d6b4fc (9.3:1), secondary #d8e63c (12.1:1), filled accents use
+ *           navy #17184b text (9.3-12.1:1)
+ *  - light: primary text #202269 on #f7f8fc/#fff (13.2-14.1:1), secondary #56568f (>=5.6:1),
+ *           primary #8355c4 (>=4.6:1 on every light surface), status shades chosen so both
+ *           text-on-white and white-on-fill clear 4.5:1
+ */
+
+const FONT_FAMILY = [
+  '"Space Grotesk Variable"',
+  '"Space Grotesk"',
+  'system-ui',
+  '-apple-system',
+  '"Segoe UI"',
+  'Roboto',
+  'sans-serif'
+].join(',');
+
+const focusRing = {
+  // Keyboard focus stays visible on every surface, including filled buttons
+  // (currentColor resolves to the button's own contrast text).
+  '&.Mui-focusVisible': {
+    outline: '2px solid currentColor',
+    outlineOffset: 2
+  }
+};
+
+const touchTargetComponents: NonNullable<ThemeOptions['components']> = {
+  MuiButtonBase: {
+    styleOverrides: {
+      root: focusRing
+    }
   },
-  shape: { borderRadius: 12 },
-  components: {
-    MuiButton: {
-      styleOverrides: {
-        root: {
-          borderRadius: 12
+  MuiButton: {
+    styleOverrides: {
+      root: {
+        ...focusRing,
+        minHeight: 44,
+        borderRadius: 8
+      }
+    }
+  },
+  MuiIconButton: {
+    styleOverrides: {
+      root: {
+        ...focusRing,
+        '&.MuiIconButton-sizeSmall': {
+          padding: 12 // 20px small icon + 2x12 = 44px touch target
         }
       }
-    },
-    MuiPaper: {
-      styleOverrides: {
-        root: {
-          borderRadius: 12
-        }
+    }
+  },
+  MuiPaper: {
+    styleOverrides: {
+      root: {
+        backgroundImage: 'none'
       }
-    },
-    MuiCssBaseline: {
-      styleOverrides: {
-        body: {
-          '&::-webkit-scrollbar': {
-            width: '10px',
-            height: '10px'
-          },
-          '&::-webkit-scrollbar-track': {
-            borderRadius: '5px'
-          },
-          '&::-webkit-scrollbar-thumb': {
-            borderRadius: '5px'
-          },
-          scrollbarWidth: 'thin'
-        }
+    }
+  },
+  MuiTableCell: {
+    styleOverrides: {
+      root: {
+        fontVariantNumeric: 'tabular-nums'
       }
     }
   }
 };
 
+const baseSettings: ThemeOptions = {
+  typography: {
+    fontFamily: FONT_FAMILY,
+    h1: { fontWeight: 700, fontSize: '1.75rem', letterSpacing: '-0.02em' },
+    h2: { fontWeight: 600, fontSize: '1.5rem', letterSpacing: '-0.01em' },
+    h3: { fontWeight: 600, fontSize: '1.25rem' },
+    h4: { fontWeight: 600, fontSize: '1.125rem' },
+    h5: { fontWeight: 600, fontSize: '1rem' },
+    h6: { fontWeight: 600, fontSize: '0.875rem' },
+    button: { textTransform: 'none', fontWeight: 600 },
+    body2: { fontSize: '0.875rem', lineHeight: 1.5 }
+  },
+  shape: { borderRadius: 8 }
+};
+
+const skipLinkStyles = {
+  position: 'fixed' as const,
+  top: 8,
+  left: 8,
+  zIndex: 2000,
+  padding: '8px 16px',
+  borderRadius: 8,
+  fontWeight: 600,
+  textDecoration: 'none',
+  clipPath: 'inset(100%)',
+  overflow: 'hidden',
+  whiteSpace: 'nowrap' as const,
+  '&:focus': {
+    clipPath: 'inset(0%)'
+  }
+};
+
+const reducedMotionKillSwitch = {
+  '*, *::before, *::after': {
+    transitionDuration: '0.01ms !important',
+    animationDuration: '0.01ms !important',
+    animationIterationCount: '1 !important',
+    scrollBehavior: 'auto !important'
+  }
+};
+
 export const lightTheme = createTheme({
-  ...commonSettings,
+  ...baseSettings,
+  palette: {
+    mode: 'light',
+    primary: { main: '#8355c4', contrastText: '#ffffff' },
+    secondary: { main: '#c9d92e', contrastText: '#17184b' },
+    background: { default: '#f7f8fc', paper: '#ffffff' },
+    text: { primary: '#202269', secondary: '#56568f' },
+    divider: '#c8cddd',
+    error: { main: '#b94b5c' },
+    success: { main: '#217a54' },
+    warning: { main: '#8a6d1a' },
+    info: { main: '#3a6a96' },
+    customBorder: '#c8cddd'
+  },
   components: {
+    ...touchTargetComponents,
     MuiCssBaseline: {
       styleOverrides: {
         body: {
-          '&::-webkit-scrollbar-track': {
-            background: '#e5e5e5'
-          },
+          '&::-webkit-scrollbar': { width: '10px', height: '10px' },
+          '&::-webkit-scrollbar-track': { background: '#eef1f9' },
           '&::-webkit-scrollbar-thumb': {
-            backgroundColor: '#1976d2',
-            border: '2px solid #e5e5e5'
+            backgroundColor: '#a8b2c1',
+            borderRadius: '5px',
+            border: '2px solid #eef1f9'
           },
-          scrollbarColor: '#1976d2 #e5e5e5'
+          scrollbarColor: '#a8b2c1 #eef1f9',
+          scrollbarWidth: 'thin'
         },
         '*': {
-          '&::-webkit-scrollbar-track': {
-            background: '#e5e5e5'
-          },
+          '&::-webkit-scrollbar-track': { background: '#eef1f9' },
           '&::-webkit-scrollbar-thumb': {
-            backgroundColor: '#1976d2',
-            border: '2px solid #e5e5e5'
+            backgroundColor: '#a8b2c1',
+            borderRadius: '5px',
+            border: '2px solid #eef1f9'
           },
-          scrollbarColor: '#1976d2 #e5e5e5'
-        }
+          scrollbarColor: '#a8b2c1 #eef1f9'
+        },
+        a: {
+          color: '#8355c4'
+        },
+        'a.skip-link': {
+          ...skipLinkStyles,
+          backgroundColor: '#ffffff',
+          color: '#202269'
+        },
+        '@media (prefers-reduced-motion: reduce)': reducedMotionKillSwitch
       }
     }
-  },
-  palette: {
-    mode: 'light',
-    primary: { main: '#1976d2' },
-    secondary: { main: '#9c27b0' },
-    background: {
-      default: '#f5f6fa',
-      paper: '#ffffff'
-    },
-    text: {
-      primary: '#1e1e1e',
-      secondary: '#555'
-    },
-    customBorder: '#e0e0e0'
   }
 });
 
 export const darkTheme = createTheme({
-  ...commonSettings,
+  ...baseSettings,
+  palette: {
+    mode: 'dark',
+    primary: { main: '#d6b4fc', contrastText: '#17184b' },
+    secondary: { main: '#d8e63c', contrastText: '#17184b' },
+    background: { default: '#12133a', paper: '#17184b' },
+    text: { primary: '#f0eee9', secondary: '#a8b2c1' },
+    divider: '#2c2d6b',
+    error: { main: '#e08ba0' },
+    success: { main: '#6fd3a3' },
+    warning: { main: '#d4b63d' },
+    info: { main: '#6fa8dc' },
+    customBorder: '#2c2d6b'
+  },
   components: {
+    ...touchTargetComponents,
     MuiCssBaseline: {
       styleOverrides: {
         body: {
-          '&::-webkit-scrollbar-track': {
-            background: '#2c2c2c'
-          },
+          '&::-webkit-scrollbar': { width: '10px', height: '10px' },
+          '&::-webkit-scrollbar-track': { background: '#12133a' },
           '&::-webkit-scrollbar-thumb': {
-            backgroundColor: '#1976d2',
-            border: '2px solid #2c2c2c'
+            backgroundColor: '#5857a8',
+            borderRadius: '5px',
+            border: '2px solid #12133a'
           },
-          scrollbarColor: '#1976d2 #2c2c2c'
+          scrollbarColor: '#5857a8 #12133a',
+          scrollbarWidth: 'thin'
         },
         '*': {
-          '&::-webkit-scrollbar-track': {
-            background: '#2c2c2c'
-          },
+          '&::-webkit-scrollbar-track': { background: '#12133a' },
           '&::-webkit-scrollbar-thumb': {
-            backgroundColor: '#1976d2',
-            border: '2px solid #2c2c2c'
+            backgroundColor: '#5857a8',
+            borderRadius: '5px',
+            border: '2px solid #12133a'
           },
-          scrollbarColor: '#1976d2 #2c2c2c'
-        }
+          scrollbarColor: '#5857a8 #12133a'
+        },
+        a: {
+          color: '#d6b4fc'
+        },
+        'a.skip-link': {
+          ...skipLinkStyles,
+          backgroundColor: '#d6b4fc',
+          color: '#17184b'
+        },
+        '@media (prefers-reduced-motion: reduce)': reducedMotionKillSwitch
       }
     }
-  },
-  palette: {
-    mode: 'dark',
-    primary: { main: '#90caf9' },
-    secondary: { main: '#ce93d8' },
-    background: {
-      default: '#121212',
-      paper: '#1e1e1e'
-    },
-    text: {
-      primary: '#ffffff',
-      secondary: '#b0b0b0'
-    },
-    customBorder: '#333'
   }
 });

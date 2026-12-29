@@ -1,16 +1,22 @@
 import { Box } from '@mui/material';
 import type { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Updater } from './Updater';
 
 export const AppLayout: FC = () => {
+  const { t } = useTranslation();
+
   return (
     <>
       <Updater />
       <Box sx={{ display: 'flex', height: '100vh' }}>
+        <a className="skip-link" href="#main-content">
+          {t('app.skipToContent')}
+        </a>
         <Sidebar />
-        <Box component="main" sx={{ flexGrow: 1, p: 2, overflow: 'auto' }}>
+        <Box component="main" id="main-content" sx={{ flexGrow: 1, p: 2, overflow: 'auto' }}>
           <Outlet />
         </Box>
       </Box>

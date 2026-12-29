@@ -24,7 +24,11 @@ test('client can be created, listed, and edited through the UI', async ({ page, 
   await page.getByText(databaseName, { exact: true }).last().click();
 
   // First-visit announcement dialog (survey/Pro notice) overlays the app — dismiss it.
-  await page.getByRole('button', { name: 'Close' }).first().click().catch(() => {});
+  await page
+    .getByRole('button', { name: 'Close' })
+    .first()
+    .click()
+    .catch(() => {});
 
   // Empty state first.
   await expect(page.getByText('Selected a client to view details.')).toBeVisible();

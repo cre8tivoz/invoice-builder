@@ -1,6 +1,7 @@
 {
   "app": {
     "noItems": "Element auswählen, um Details anzuzeigen",
+    "skipToContent": "Zum Hauptinhalt springen",
     "title": "Rechnungsersteller",
     "version": "Version"
   },

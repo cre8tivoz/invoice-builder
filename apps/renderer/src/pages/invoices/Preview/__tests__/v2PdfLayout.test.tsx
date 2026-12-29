@@ -557,17 +557,30 @@ describe('item descriptions in generated PDFs', () => {
           invoiceItemSnapshot: {
             ...item.invoiceItemSnapshot,
             itemDescription: Array.from(
-              { length: index === 0 ? 90 : 30 },
+              { length: index === 0 ? 50 : 18 },
               (_, line) => `Description line ${line + 1}`
             ).join('\n')
           }
         }));
 
-        // Each row fits on a page by itself.
-        for (const item of invoiceItems) {
+        // Each row fits on a page by itself. Line counts are calibrated to the
+        // 9px minimum table text (see FONT_SIZES in packages/pdf): a single row
+        // with this description must fit one page, and both rows together must
+        // overflow so the second row moves intact to the next page.
+        for (const lineCount of [50, 18]) {
           const singleRowDocument = await renderPdf(layoutSchema, {
             invoiceType,
-            invoiceItems: [item],
+            invoiceItems: [
+              {
+                ...items[0],
+                invoiceItemSnapshot: {
+                  ...items[0].invoiceItemSnapshot,
+                  itemDescription: Array.from({ length: lineCount }, (_, line) => `Description line ${line + 1}`).join(
+                    '\n'
+                  )
+                }
+              }
+            ],
             invoiceCustomization
           });
 

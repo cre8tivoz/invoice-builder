@@ -1,6 +1,7 @@
 {
   "app": {
     "noItems": "Selecione um item para ver os detalhes",
+    "skipToContent": "Ir para o conteúdo principal",
     "title": "Invoice Builder",
     "version": "Versão"
   },

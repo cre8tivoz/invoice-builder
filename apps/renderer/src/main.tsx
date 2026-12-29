@@ -29,6 +29,7 @@ import { InvoiceType } from '@invoice-builder/contracts';
 import { store } from './state/configureStore';
 import { getEditionContribution } from './edition';
 import { mergeEditionRoutes } from './edition/routes';
+import '@fontsource-variable/space-grotesk';
 
 const createRouter = () => {
   const children = [

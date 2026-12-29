@@ -58,7 +58,11 @@ test('invoice can be created through the UI with sequential numbering', async ({
   await page.evaluate(database => localStorage.setItem('databases', JSON.stringify([database])), databaseName);
   await page.reload();
   await page.getByText(databaseName, { exact: true }).last().click();
-  await page.getByRole('button', { name: 'Close' }).first().click().catch(() => {});
+  await page
+    .getByRole('button', { name: 'Close' })
+    .first()
+    .click()
+    .catch(() => {});
 
   // MUI drawers animate open; row clicks fired mid-animation can get eaten,
   // so each selection retries: click the row, check the trigger shows the
@@ -72,8 +76,13 @@ test('invoice can be created through the UI with sequential numbering', async ({
     for (let attempt = 0; attempt < 3; attempt++) {
       // Entity names also appear in the form tiles, so always open the drawer
       // explicitly and scope the row lookup to the drawer itself.
-      await page.getByRole('button', { name: triggerName }).click({ timeout: 5_000 }).catch(() => {});
-      await expect(drawer).toBeVisible({ timeout: 5_000 }).catch(() => {});
+      await page
+        .getByRole('button', { name: triggerName })
+        .click({ timeout: 5_000 })
+        .catch(() => {});
+      await expect(drawer)
+        .toBeVisible({ timeout: 5_000 })
+        .catch(() => {});
       await settle();
       const row = drawer.getByText(rowText).first();
       // Bound each row click: a mid-animation click can hang on an element
@@ -91,10 +100,7 @@ test('invoice can be created through the UI with sequential numbering', async ({
    * number (InvoiceInformationDropdown fetches the next sequence for the
    * business+client pair once history exists).
    */
-  const createInvoice = async (
-    invoiceNumber: string | undefined,
-    expectedSuggestion: string
-  ): Promise<void> => {
+  const createInvoice = async (invoiceNumber: string | undefined, expectedSuggestion: string): Promise<void> => {
     // Start a new invoice from the list. With an empty list the empty-state
     // "Add invoice" button is present; otherwise use the Add FAB.
     const addButton = page.getByRole('button', { name: 'Add invoice' });

@@ -1,6 +1,12 @@
 import { SizeType } from '@invoice-builder/contracts';
 import { StyleSheet } from '@react-pdf/renderer';
 
+/**
+ * Metadata grey for print: #595959 on white is 7.0:1 — clears the 4.5:1 WCAG AA
+ * body-text floor (the previous #808080 was 3.95:1).
+ */
+const METADATA_TEXT = '#595959';
+
 export const createCustomFontStyles = (fontFamily?: string) =>
   StyleSheet.create({
     customFont: {
@@ -48,14 +54,14 @@ export const FONT_SIZES = {
   small: {
     page: 10,
     business: 12,
-    businessText: 8,
+    businessText: 9,
     title: 16,
-    regular: 8,
-    regularBold: 8,
-    tableCellHeader: 8,
-    tableCell: 7,
-    tableCellSubtle: 6,
-    pageCounter: 8
+    regular: 9,
+    regularBold: 9,
+    tableCellHeader: 9,
+    tableCell: 9,
+    tableCellSubtle: 9,
+    pageCounter: 9
   },
   medium: {
     page: 12,
@@ -66,7 +72,7 @@ export const FONT_SIZES = {
     regularBold: 10,
     tableCellHeader: 10,
     tableCell: 9,
-    tableCellSubtle: 8,
+    tableCellSubtle: 9,
     pageCounter: 10
   },
   large: {
@@ -127,7 +133,7 @@ export const PDF_STYLES = StyleSheet.create({
   alignCenter: { alignItems: 'center' },
   alignEnd: { alignItems: 'flex-end' },
   business: { fontWeight: 500 },
-  businessText: { fontWeight: 400, color: '#808080' },
+  businessText: { fontWeight: 400, color: METADATA_TEXT },
   title: { fontWeight: 700 },
   regular: { fontWeight: 400 },
   regularBold: { fontWeight: 600, color: '#333333' },
@@ -146,7 +152,7 @@ export const PDF_STYLES = StyleSheet.create({
     fontWeight: 'bold'
   },
   tableCellSubtle: {
-    color: '#808080'
+    color: METADATA_TEXT
   },
   attachment: { width: '100%', height: '90%', objectFit: 'contain' },
   signature: {
@@ -175,6 +181,6 @@ export const PDF_STYLES = StyleSheet.create({
     position: 'absolute',
     bottom: 20,
     right: 40,
-    color: '#808080'
+    color: METADATA_TEXT
   }
 });
