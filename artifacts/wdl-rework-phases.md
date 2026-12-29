@@ -11,9 +11,8 @@ Phases 7-8 (invoice template, icon) gated on Billy's approval.
 4. [done] Layout-builder: new layouts start on V2 + friendly node labels (PR #8, merged bead526)
 5. [done] Mobile form: grouped accordion sections (PR #9, merged 3a1281d)
 6. [done] Field styles: shared tokens for the form's selector rows (PR #10, merged 7c30ed8)
-7. [blocked: Billy] Default invoice template (WDL-designed)
-8. [blocked: Billy] App icon + docs theme
+7. [done] WDL Signature default invoice layout, seeded (PR #11, merged cfdc492)
+8. [done] WDL app icon (5KB flat, all touchpoints) + docs theme (PR #12, merged 07730ac)
 
-Conventions held: unit suite (869) + e2e suite (5/5) green before every merge; Codex review
-comments resolved before merging (three P2 review findings addressed across phases 2, 5);
-strip-ban and em-dash ban respected throughout.
+Conventions held: unit suite and e2e suite green before every merge (final: 1188 unit, 5/5 e2e);
+Codex review comments resolved before merging; strip-ban and em-dash ban respected throughout.
