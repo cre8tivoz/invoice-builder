@@ -5,7 +5,9 @@ const legacySchema = (name: string) => JSON.stringify({ schemaVersion: 1, meta: 
 const layoutDescription = (name: string) =>
   name.startsWith('Legacy')
     ? 'Pre-created legacy layout preserved for existing documents that use business payment information. Do not use for new invoices or quotes.'
-    : 'Pre-created layout using bank payment information for new invoices and quotes.';
+    : name === 'WDL Signature'
+      ? 'WDL-designed default: display title over business details on the left, invoice summary boxed on the right, client block below.'
+      : 'Pre-created layout using bank payment information for new invoices and quotes.';
 
 const headerBlocks = (name: string) => {
   const title = { type: 'title' };
@@ -86,6 +88,22 @@ const headerBlocks = (name: string) => {
           { gap: 10 }
         )
       ];
+    case 'WDL Signature':
+      return [
+        row(
+          [
+            {
+              type: 'column',
+              width: '60%',
+              gap: 10,
+              children: [title, { ...business, width: '50%' }]
+            },
+            { type: 'column', width: '40%', align: 'end', children: [meta({ boxed: true, showInvoiceLabel: true })] }
+          ],
+          { gap: 10 }
+        ),
+        row([client], { paddingTop: 20 })
+      ];
     case 'Classic':
       return [
         row([
@@ -152,6 +170,9 @@ const seed = async (db: DatabaseAdapter, schema: string, isArchived: boolean, pr
 };
 
 export const seedDefaultLayouts = async (db: DatabaseAdapter): Promise<void> => {
+  const wdlSchema = declarativeSchema('WDL Signature', true);
+  await seed(db, wdlSchema, false);
+
   const currentClassicSchema = declarativeSchema('Classic');
   const classicSchema = declarativeSchema('Classic', true);
   const legacyClassicSchema = declarativeSchema('Legacy Classic', false);
