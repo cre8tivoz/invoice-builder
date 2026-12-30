@@ -380,8 +380,108 @@ export const V2LayoutBuilder = ({
         </Box>
       );
     }
+    if (node.node.type === 'section') {
+      const section = node.node.section;
+      return (
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, max-content))',
+            gap: 0.5,
+            width: '100%',
+            mt: 0.75,
+            pt: 0.75,
+            borderTop: '1px solid',
+            borderColor: 'divider'
+          }}
+        >
+          <Select
+            size="small"
+            value={String(section.visible)}
+            onChange={event =>
+              update(current =>
+                current.type === 'section'
+                  ? {
+                      ...current,
+                      section: {
+                        ...current.section,
+                        visible: event.target.value === 'auto' ? 'auto' : event.target.value === 'true'
+                      }
+                    }
+                  : current
+              )
+            }
+          >
+            <MenuItem value="true">{t('layouts.visible')}</MenuItem>
+            <MenuItem value="false">{t('layouts.hidden')}</MenuItem>
+            <MenuItem value="auto">auto</MenuItem>
+          </Select>
+          <Select
+            size="small"
+            displayEmpty
+            value={section.align ?? ''}
+            onChange={event =>
+              update(current =>
+                current.type === 'section'
+                  ? {
+                      ...current,
+                      section: {
+                        ...current.section,
+                        align: event.target.value ? (event.target.value as 'start' | 'center' | 'end') : undefined
+                      }
+                    }
+                  : current
+              )
+            }
+          >
+            <MenuItem value="">{t('layouts.align')}</MenuItem>
+            <MenuItem value="start">start</MenuItem>
+            <MenuItem value="center">center</MenuItem>
+            <MenuItem value="end">end</MenuItem>
+          </Select>
+          <Select
+            size="small"
+            displayEmpty
+            value={section.watermarkOrder ?? ''}
+            onChange={event =>
+              update(current =>
+                current.type === 'section'
+                  ? {
+                      ...current,
+                      section: {
+                        ...current.section,
+                        watermarkOrder: event.target.value || undefined
+                      }
+                    }
+                  : current
+              )
+            }
+          >
+            <MenuItem value="">{t('layouts.defaultValue')}</MenuItem>
+            <MenuItem value="default">default</MenuItem>
+            <MenuItem value="paidFirst">paidFirst</MenuItem>
+          </Select>
+          <Select
+            size="small"
+            displayEmpty
+            value={section.columnSizing ?? ''}
+            onChange={event =>
+              update(current =>
+                current.type === 'section'
+                  ? { ...current, section: { ...current.section, columnSizing: event.target.value || undefined } }
+                  : current
+              )
+            }
+          >
+            <MenuItem value="">{t('layouts.tableDefault')}</MenuItem>
+            <MenuItem value="fixedFlex">fixedFlex</MenuItem>
+            <MenuItem value="proportional">proportional</MenuItem>
+          </Select>
+        </Box>
+      );
+    }
     const isStructural = node.node.type === 'row' || node.node.type === 'column' || node.node.type === 'grid';
-    if (node.node.type !== 'section' && !isStructural) return null;
+    if (!isStructural) return null;
     return (
       <Box
         sx={{

@@ -565,6 +565,7 @@
     },
     "gap": "Tarpas",
     "hidden": "Paslėpta",
+    "invalidSchema": "Nepavyko perskaityti šio maketo schemos",
     "jsonTab": "JSON",
     "justify": "Lygiavimas",
     "limitsReached": "Pasiektos maketuotės ribos. Pašalinkite mazgų arba sumažinkite įdėtinumą.",

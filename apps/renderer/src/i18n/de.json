@@ -565,6 +565,7 @@
     },
     "gap": "Abstand",
     "hidden": "Ausgeblendet",
+    "invalidSchema": "Dieses Layout-Schema konnte nicht gelesen werden",
     "jsonTab": "JSON",
     "justify": "Ausrichtung",
     "limitsReached": "Layoutgrenzen erreicht. Entfernen Sie Knoten oder verringern Sie die Verschachtelung.",

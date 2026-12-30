@@ -565,6 +565,7 @@
     },
     "gap": "Espacement",
     "hidden": "Masqué",
+    "invalidSchema": "Impossible de lire le schéma de cette mise en page",
     "jsonTab": "JSON",
     "justify": "Justification",
     "limitsReached": "Limites de mise en page atteintes. Supprimez des nœuds ou réduisez l'imbrication.",

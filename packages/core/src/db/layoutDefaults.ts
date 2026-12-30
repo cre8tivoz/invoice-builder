@@ -124,7 +124,15 @@ const headerBlocks = (name: string) => {
   }
 };
 
-const declarativeSchema = (name: string, includePaymentInfo = false) => {
+const v2FromSections = (name: string, sections: object[]) =>
+  JSON.stringify({
+    schemaVersion: 2,
+    meta: { name, description: layoutDescription(name) },
+    regions: [
+      { id: 'main', width: '100%', direction: 'column', children: sections.map(s => ({ type: 'section', section: s })) }
+    ]
+  });
+const v1DeclarativeSchema = (name: string, includePaymentInfo = false) => {
   const legacyCompactTotals = {
     type: 'totalsRow',
     visible: true,
@@ -152,44 +160,71 @@ const declarativeSchema = (name: string, includePaymentInfo = false) => {
   return JSON.stringify({ schemaVersion: 1, meta: { name, description: layoutDescription(name) }, sections });
 };
 
-const seed = async (db: DatabaseAdapter, schema: string, isArchived: boolean, previousSchema?: string) => {
-  if (previousSchema) {
-    await db.run('UPDATE layouts SET "schema" = ?, "isArchived" = ? WHERE "schema" = ?', [
-      schema,
-      isArchived,
-      previousSchema
-    ]);
+const declarativeSchema = (name: string, includePaymentInfo = false) => {
+  const v1 = JSON.parse(v1DeclarativeSchema(name, includePaymentInfo)) as { sections: object[] };
+  return v2FromSections(name, v1.sections);
+};
+/**
+ * Install-or-migrate one preset row: if the target schema already exists just
+ * refresh its archived flag; otherwise convert the first matching historical
+ * row in place; only insert when no history matched. This keeps existing
+ * installations at one row per preset instead of growing duplicates.
+ */
+const seed = async (db: DatabaseAdapter, schema: string, isArchived: boolean, previousSchemas: string[] = []) => {
+  const existing = await db.get<{ id: number }>('SELECT "id" FROM layouts WHERE "schema" = ? LIMIT 1', [schema]);
+  if (existing) {
+    await db.run('UPDATE layouts SET "isArchived" = ? WHERE "schema" = ?', [isArchived, schema]);
+    return;
   }
-
-  await db.run(
-    'INSERT INTO layouts ("schema", "isArchived") SELECT ?, ? WHERE NOT EXISTS (SELECT 1 FROM layouts WHERE "schema" = ?)',
-    [schema, isArchived, schema]
-  );
-
-  await db.run('UPDATE layouts SET "isArchived" = ? WHERE "schema" = ?', [isArchived, schema]);
+  for (const previous of previousSchemas) {
+    const previousRow = await db.get<{ id: number }>('SELECT "id" FROM layouts WHERE "schema" = ? LIMIT 1', [previous]);
+    if (previousRow) {
+      await db.run('UPDATE layouts SET "schema" = ?, "isArchived" = ? WHERE "id" = ?', [
+        schema,
+        isArchived,
+        previousRow.id
+      ]);
+      return;
+    }
+  }
+  await db.run('INSERT INTO layouts ("schema", "isArchived") VALUES (?, ?)', [schema, isArchived]);
 };
 
+/** The v1 preset strings a previous release seeded; used for tests. */
+export const v1PresetSchemas = (): string[] => [
+  v1DeclarativeSchema('WDL Signature', true),
+  v1DeclarativeSchema('Classic', true),
+  v1DeclarativeSchema('Modern', true),
+  v1DeclarativeSchema('Compact'),
+  v1DeclarativeSchema('Legacy Classic', false),
+  v1DeclarativeSchema('Legacy Modern', false),
+  v1DeclarativeSchema('Legacy Compact', false)
+];
+
 export const seedDefaultLayouts = async (db: DatabaseAdapter): Promise<void> => {
-  const wdlSchema = declarativeSchema('WDL Signature', true);
-  await seed(db, wdlSchema, false);
+  // Historical v1 preset strings are passed as migration inputs so
+  // existing installations convert to the v2 presets in place instead of
+  // growing duplicate rows.
+  const v1 = (name: string, includePaymentInfo = false) => v1DeclarativeSchema(name, includePaymentInfo);
 
-  const currentClassicSchema = declarativeSchema('Classic');
-  const classicSchema = declarativeSchema('Classic', true);
-  const legacyClassicSchema = declarativeSchema('Legacy Classic', false);
+  await seed(db, declarativeSchema('WDL Signature', true), false, [v1('WDL Signature', true)]);
 
-  await seed(db, classicSchema, false, legacySchema('Classic'));
-  await seed(db, classicSchema, false, currentClassicSchema);
-  await seed(db, legacyClassicSchema, true, legacySchema('Legacy Classic'));
+  await seed(db, declarativeSchema('Classic', true), false, [
+    legacySchema('Classic'),
+    v1('Classic'),
+    v1('Classic', true)
+  ]);
+  await seed(db, declarativeSchema('Legacy Classic', false), true, [
+    legacySchema('Legacy Classic'),
+    v1('Legacy Classic')
+  ]);
 
-  const currentModernSchema = declarativeSchema('Modern');
-  const modernSchema = declarativeSchema('Modern', true);
-  const legacyModernSchema = declarativeSchema('Legacy Modern', false);
-  await seed(db, modernSchema, false, legacySchema('Modern'));
-  await seed(db, modernSchema, false, currentModernSchema);
-  await seed(db, legacyModernSchema, true, legacySchema('Legacy Modern'));
+  await seed(db, declarativeSchema('Modern', true), false, [legacySchema('Modern'), v1('Modern'), v1('Modern', true)]);
+  await seed(db, declarativeSchema('Legacy Modern', false), true, [legacySchema('Legacy Modern'), v1('Legacy Modern')]);
 
-  const currentCompactSchema = declarativeSchema('Compact');
-  const legacyCompactSchema = declarativeSchema('Legacy Compact', false);
-  await seed(db, currentCompactSchema, false, legacySchema('Compact'));
-  await seed(db, legacyCompactSchema, true, legacySchema('Legacy Compact'));
+  await seed(db, declarativeSchema('Compact'), false, [legacySchema('Compact'), v1('Compact')]);
+  await seed(db, declarativeSchema('Legacy Compact', false), true, [
+    legacySchema('Legacy Compact'),
+    v1('Legacy Compact')
+  ]);
 };

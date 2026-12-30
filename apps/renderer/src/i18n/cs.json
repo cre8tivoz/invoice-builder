@@ -564,6 +564,7 @@
     },
     "gap": "Mezera",
     "hidden": "Skryté",
+    "invalidSchema": "Schéma tohoto rozvržení nelze přečíst",
     "jsonTab": "JSON",
     "justify": "Zarovnání do bloku",
     "limitsReached": "Bylo dosaženo limitů vzhledu. Před přidáním nebo přesunem uzlů odstraňte uzly nebo snižte úroveň zanoření.",

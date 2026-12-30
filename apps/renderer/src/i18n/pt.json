@@ -565,6 +565,7 @@
     },
     "gap": "Espaçamento",
     "hidden": "Oculto",
+    "invalidSchema": "Não foi possível ler o esquema deste layout",
     "jsonTab": "JSON",
     "justify": "Justificação",
     "limitsReached": "Limites do layout atingidos. Remova nós ou reduza o aninhamento.",

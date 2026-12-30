@@ -11,6 +11,7 @@ import { parseLayoutSchema } from '@invoice-builder/contracts';
 
 import '../../shared/utils/monacoEnvironment';
 import { LayoutBuilder } from './LayoutBuilder';
+import { upgradeLayoutToV2 } from '../../shared/utils/visualBuilderV2';
 import { LayoutBuilderPreview } from './LayoutBuilderPreview';
 
 loader.config({ monaco });
@@ -24,6 +25,15 @@ const createEmptyLayoutSchema = (): LayoutSchemaAny => ({
 });
 
 const formatSchema = (schema?: Layout['schema']) => JSON.stringify(schema ?? createEmptyLayoutSchema(), null, 2);
+
+// Legacy v1 layouts are upgraded the moment they enter the form, so the
+// builder only ever sees v2. The upgrade preserves every section in order.
+const upgradeIfLegacy = (schema: string): string => {
+  if (schema.trim() === '') return schema;
+  const { schema: parsed } = parseLayoutSchema(schema);
+  if (!parsed || parsed.schemaVersion !== 1) return schema;
+  return JSON.stringify(upgradeLayoutToV2(parsed), null, 2);
+};
 
 export const Form = ({
   item,
@@ -47,7 +57,7 @@ export const Form = ({
   const [editor, setEditor] = useState<monaco.editor.IStandaloneCodeEditor>();
   const { form, setForm, update } = useForm<LayoutFormData>({
     id: item?.id,
-    schema: formatSchema(item?.schema),
+    schema: upgradeIfLegacy(formatSchema(item?.schema)),
     isArchived: item?.isArchived ?? false
   });
   const schemaResult = parseLayoutSchema(form.schema);
@@ -63,7 +73,7 @@ export const Form = ({
   useEffect(() => {
     const initial = {
       id: item?.id,
-      schema: formatSchema(item?.schema),
+      schema: upgradeIfLegacy(formatSchema(item?.schema)),
       isArchived: item?.isArchived ?? false
     };
     initialFormRef.current = initial;

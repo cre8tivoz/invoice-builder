@@ -171,4 +171,36 @@ describe('Layout Form S4 integration', () => {
     fireEvent.change(upload, { target: { files: [] } });
     expect(upload.value).toBe('');
   });
+
+  it('upgrades a legacy v1 layout before it reaches the builder', async () => {
+    const item: Layout = {
+      id: 7,
+      isArchived: false,
+      schema: {
+        schemaVersion: 1,
+        meta: { name: 'Legacy form layout' },
+        sections: [
+          { type: 'header', visible: true, blocks: [] },
+          { type: 'financialTotals', visible: true }
+        ]
+      },
+      invoiceCount: 0,
+      quotesCount: 0,
+      createdAt: '',
+      updatedAt: ''
+    };
+    render(
+      <Provider store={store}>
+        <I18nextProvider i18n={i18n}>
+          <Form item={item} handleChange={vi.fn()} />
+        </I18nextProvider>
+      </Provider>
+    );
+
+    // the builder is handed v2 immediately: no v1 round trip to race form init
+    await waitFor(() => expect(screen.getByTestId('builder-schema')).toHaveTextContent('"schemaVersion": 2'));
+    expect(screen.getByTestId('builder-schema')).toHaveTextContent('"main"');
+    // dirty check baseline is also the upgraded schema, so upgrading is not "a change"
+    expect((screen.getByRole('tab', { name: 'JSON' }) as HTMLButtonElement).disabled).toBe(false);
+  });
 });
