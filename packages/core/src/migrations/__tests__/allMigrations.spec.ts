@@ -158,6 +158,32 @@ describe('fresh schema setup', () => {
     expect(JSON.parse(legacyClassic?.schema ?? '{}').meta.description).toContain('Do not use for new invoices');
   });
 
+  it('migrates previously seeded v1 presets to v2 in place without duplicates', async () => {
+    // simulate an existing installation seeded by the previous release
+    await db.run('DELETE FROM layouts');
+    const { v1PresetSchemas, seedDefaultLayouts } = await import('../../db/layoutDefaults');
+    for (const schema of v1PresetSchemas()) {
+      await db.run('INSERT INTO layouts ("schema", "isArchived") VALUES (?, ?)', [schema, 0]);
+    }
+    await db.run('UPDATE layouts SET "isArchived" = 1 WHERE "schema" LIKE ?', ['%Legacy%']);
+    const before = await db.all<LayoutRow>('SELECT "id", "schema" FROM layouts');
+    expect(before).toHaveLength(7);
+
+    await seedDefaultLayouts(db);
+    await seedDefaultLayouts(db);
+
+    const layouts = await db.all<LayoutRow>('SELECT "id", "schema", "isArchived" FROM layouts');
+    expect(layouts).toHaveLength(7);
+    const schemaVersions = layouts.map(layout => JSON.parse(layout.schema).schemaVersion);
+    expect(schemaVersions).toEqual([2, 2, 2, 2, 2, 2, 2]);
+    const archived = new Map(
+      layouts.map(layout => [JSON.parse(layout.schema).meta.name as string, Boolean(layout.isArchived)])
+    );
+    expect(archived.get('WDL Signature')).toBe(false);
+    expect(archived.get('Classic')).toBe(false);
+    expect(archived.get('Legacy Compact')).toBe(true);
+  });
+
   it('keeps existing invoice and quote snapshots isolated from layout edits', async () => {
     const originalSchema = JSON.stringify({ schemaVersion: 1, meta: { name: 'Snapshot source' }, sections: [] });
     const editedSchema = JSON.stringify({

@@ -10,7 +10,13 @@ const memoryDb = () => {
     const exists = inserts.some(entry => entry.schema === schema);
     if (!exists) inserts.push({ schema, isArchived });
   });
-  return { run, inserts };
+  const get = vi.fn(async (sql: string, params?: unknown[]) => {
+    if (!params || params.length < 1) return undefined;
+    const [schema] = params as [string];
+    const hit = inserts.find(entry => entry.schema === schema);
+    return hit ? { id: inserts.indexOf(hit) + 1 } : undefined;
+  });
+  return { run, get, inserts };
 };
 
 describe('seedDefaultLayouts', () => {
