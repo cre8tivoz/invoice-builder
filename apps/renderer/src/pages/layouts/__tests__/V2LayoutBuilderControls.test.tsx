@@ -37,6 +37,82 @@ const latestSchema = (onSchemaChange: ReturnType<typeof vi.fn>) => {
 };
 
 describe('V2 LayoutBuilder controls', () => {
+  it('adds, moves, removes, and updates totals-row blocks', () => {
+    const view = renderBuilder({
+      schemaVersion: 2,
+      meta: { name: 'Totals row controls' },
+      regions: [
+        {
+          id: 'main',
+          width: '100%',
+          direction: 'column',
+          children: [
+            {
+              type: 'section',
+              section: {
+                type: 'totalsRow',
+                visible: true,
+                totalsBlocks: [{ type: 'paymentInfo', paymentSource: 'legacyBusiness' }, { type: 'spacer' }]
+              }
+            }
+          ]
+        }
+      ]
+    });
+    const totalsSection = screen.getByText('layouts.node.totalsRow').closest('[role="treeitem"]') as HTMLElement;
+    fireEvent.click(within(totalsSection).getByRole('button', { name: 'layouts.properties' }));
+    expect(within(totalsSection).getByRole('combobox', { name: 'layouts.paymentSource' })).toHaveTextContent(
+      'legacyBusiness'
+    );
+
+    fireEvent.mouseDown(within(totalsSection).getByRole('combobox', { name: 'layouts.addTotalsBlock' }));
+    fireEvent.click(screen.getByRole('option', { name: 'layouts.node.financialTotals' }));
+
+    let schema = latestSchema(view.onSchemaChange);
+    expect(schema?.regions[0].children?.[0]).toMatchObject({
+      type: 'section',
+      section: {
+        totalsBlocks: [
+          { type: 'paymentInfo', paymentSource: 'legacyBusiness' },
+          { type: 'spacer' },
+          { type: 'financialTotals' }
+        ]
+      }
+    });
+
+    view.rerender(schema);
+    const movedTotalsSection = screen.getByText('layouts.node.totalsRow').closest('[role="treeitem"]') as HTMLElement;
+    const moveDownButtons = within(movedTotalsSection).getAllByRole('button', { name: 'layouts.moveDown' });
+    fireEvent.click(moveDownButtons.filter(button => !button.hasAttribute('disabled')).at(-1) as HTMLElement);
+
+    schema = latestSchema(view.onSchemaChange);
+    expect(schema?.regions[0].children?.[0]).toMatchObject({
+      type: 'section',
+      section: {
+        totalsBlocks: [
+          { type: 'paymentInfo', paymentSource: 'legacyBusiness' },
+          { type: 'financialTotals' },
+          { type: 'spacer' }
+        ]
+      }
+    });
+
+    view.rerender(schema);
+    const removableTotalsSection = screen
+      .getByText('layouts.node.totalsRow')
+      .closest('[role="treeitem"]') as HTMLElement;
+    const removeButtons = within(removableTotalsSection).getAllByRole('button', { name: 'layouts.remove' });
+    fireEvent.click(removeButtons[removeButtons.length - 1]);
+
+    schema = latestSchema(view.onSchemaChange);
+    expect(schema?.regions[0].children?.[0]).toMatchObject({
+      type: 'section',
+      section: {
+        totalsBlocks: [{ type: 'paymentInfo', paymentSource: 'legacyBusiness' }, { type: 'financialTotals' }]
+      }
+    });
+  });
+
   it('supports keyboard move and delete actions for V2 nodes', () => {
     const view = renderBuilder({
       schemaVersion: 2,

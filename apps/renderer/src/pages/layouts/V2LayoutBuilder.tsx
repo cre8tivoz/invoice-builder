@@ -1,7 +1,15 @@
-import type { HeaderBlock, LayoutNode, LayoutSchemaV2, LayoutSectionType } from '@invoice-builder/contracts';
+import type {
+  HeaderBlock,
+  LayoutNode,
+  LayoutSchemaV2,
+  LayoutSectionType,
+  TotalsRowBlock,
+  TotalsRowBlockType
+} from '@invoice-builder/contracts';
 import {
   MAX_LAYOUT_NESTING_DEPTH,
   MAX_LAYOUT_NODE_COUNT,
+  validTotalsRowBlockTypes,
   validHeaderBlockTextAlignments,
   validHeaderBooleanProperties,
   validV2ContainerNodeTypes
@@ -100,6 +108,8 @@ const friendlyLabelKeys: Record<string, string> = {
   notes: 'layouts.node.notes',
   signature: 'layouts.node.signature',
   pageCounter: 'layouts.node.pageCounter',
+  totalsRow: 'layouts.node.totalsRow',
+  spacer: 'layouts.node.spacer',
   title: 'layouts.node.title',
   logo: 'layouts.node.logo',
   businessInfo: 'layouts.node.businessInfo',
@@ -382,6 +392,45 @@ export const V2LayoutBuilder = ({
     }
     if (node.node.type === 'section') {
       const section = node.node.section;
+      const totalsBlocks = section.totalsBlocks ?? [];
+      const updateTotalsBlock = (index: number, update: (block: TotalsRowBlock) => TotalsRowBlock) => {
+        update(current =>
+          current.type === 'section'
+            ? {
+                ...current,
+                section: {
+                  ...current.section,
+                  totalsBlocks: (current.section.totalsBlocks ?? []).map((block, blockIndex) =>
+                    blockIndex === index ? update(block) : block
+                  )
+                }
+              }
+            : current
+        );
+      };
+      const moveTotalsBlock = (fromIndex: number, toIndex: number) => {
+        update(current => {
+          if (current.type !== 'section' || current.section.type !== 'totalsRow') return current;
+          const blocks = [...(current.section.totalsBlocks ?? [])];
+          if (toIndex < 0 || toIndex >= blocks.length) return current;
+          const [moved] = blocks.splice(fromIndex, 1);
+          blocks.splice(toIndex, 0, moved);
+          return { ...current, section: { ...current.section, totalsBlocks: blocks } };
+        });
+      };
+      const removeTotalsBlock = (index: number) => {
+        update(current =>
+          current.type === 'section'
+            ? {
+                ...current,
+                section: {
+                  ...current.section,
+                  totalsBlocks: (current.section.totalsBlocks ?? []).filter((_, blockIndex) => blockIndex !== index)
+                }
+              }
+            : current
+        );
+      };
       return (
         <Box
           sx={{
@@ -477,6 +526,77 @@ export const V2LayoutBuilder = ({
             <MenuItem value="fixedFlex">fixedFlex</MenuItem>
             <MenuItem value="proportional">proportional</MenuItem>
           </Select>
+          {section.type === 'totalsRow' && (
+            <Box sx={{ gridColumn: '1 / -1', display: 'grid', gap: 0.75, mt: 0.5 }}>
+              {totalsBlocks.map((block, index) => (
+                <Stack key={`${block.type}-${index}`} direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
+                  <Typography variant="body2" sx={{ minWidth: 100 }}>
+                    {t(friendlyLabelKeys[block.type] ?? block.type)}
+                  </Typography>
+                  {block.type === 'paymentInfo' && (
+                    <Select
+                      size="small"
+                      displayEmpty
+                      value={block.paymentSource ?? ''}
+                      inputProps={{ 'aria-label': t('layouts.paymentSource') }}
+                      onChange={event =>
+                        updateTotalsBlock(index, current => ({
+                          ...current,
+                          paymentSource: event.target.value as TotalsRowBlock['paymentSource']
+                        }))
+                      }
+                    >
+                      <MenuItem value="">{t('layouts.paymentSource')}</MenuItem>
+                      <MenuItem value="bank">bank</MenuItem>
+                      <MenuItem value="legacyBusiness">legacyBusiness</MenuItem>
+                    </Select>
+                  )}
+                  {icon(
+                    t('layouts.moveUp'),
+                    () => moveTotalsBlock(index, index - 1),
+                    index === 0,
+                    <KeyboardArrowUpIcon fontSize="small" />
+                  )}
+                  {icon(
+                    t('layouts.moveDown'),
+                    () => moveTotalsBlock(index, index + 1),
+                    index === totalsBlocks.length - 1,
+                    <KeyboardArrowDownIcon fontSize="small" />
+                  )}
+                  {icon(t('layouts.remove'), () => removeTotalsBlock(index), false, <DeleteIcon fontSize="small" />)}
+                </Stack>
+              ))}
+              <Select
+                size="small"
+                displayEmpty
+                value=""
+                inputProps={{ 'aria-label': t('layouts.addTotalsBlock') }}
+                onChange={event => {
+                  const type = event.target.value as TotalsRowBlockType;
+                  update(current =>
+                    current.type === 'section' && current.section.type === 'totalsRow'
+                      ? {
+                          ...current,
+                          section: {
+                            ...current.section,
+                            totalsBlocks: [...(current.section.totalsBlocks ?? []), { type }]
+                          }
+                        }
+                      : current
+                  );
+                }}
+              >
+                <MenuItem value="" disabled>
+                  {t('layouts.addTotalsBlock')}
+                </MenuItem>
+                {validTotalsRowBlockTypes.map(type => (
+                  <MenuItem key={type} value={type}>
+                    {t(friendlyLabelKeys[type] ?? type)}
+                  </MenuItem>
+                ))}
+              </Select>
+            </Box>
+          )}
         </Box>
       );
     }
