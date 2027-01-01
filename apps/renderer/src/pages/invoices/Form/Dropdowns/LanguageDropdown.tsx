@@ -15,6 +15,12 @@ import type { Language } from '@invoice-builder/contracts';
 import { usePersistentSearch } from '../../../../shared/hooks/persistent/usePersistentSearch';
 import { filterAndSortArray } from '../../../../shared/utils/filterSortFunctions';
 import { LANGUAGE_ITEMS_ARRAY } from '../../../../state/constant';
+import {
+  menuActionRowSx,
+  noMarginSx,
+  noPaddingSx,
+  semiboldEllipsisSx
+} from '../../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   isOpen: boolean;
@@ -80,30 +86,16 @@ const LanguageDropdownComponent: FC<Props> = ({ isOpen, onClose, onOpen, onClick
                 minWidth: '250px'
               }}
             >
-              <ListItemButton
-                onClick={() => onClick?.(option.value)}
-                sx={{
-                  width: '100%',
-                  borderRadius: 1,
-                  display: 'flex',
-                  justifyContent: 'start',
-                  alignItems: 'start',
-                  flexDirection: 'column'
-                }}
-              >
-                <ListItem sx={{ p: 0 }}>
+              <ListItemButton onClick={() => onClick?.(option.value)} sx={menuActionRowSx}>
+                <ListItem sx={noPaddingSx}>
                   <ListItemText
                     primary={
-                      <Typography
-                        component="div"
-                        variant="body1"
-                        sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                      >
+                      <Typography component="div" variant="body1" sx={semiboldEllipsisSx}>
                         {option.label}
                       </Typography>
                     }
                     disableTypography
-                    sx={{ m: 0 }}
+                    sx={noMarginSx}
                     slotProps={{ primary: { sx: { fontWeight: 600, m: 0 } } }}
                   />
                 </ListItem>

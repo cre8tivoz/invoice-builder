@@ -6,6 +6,7 @@ import { UploadButton } from '../../../../shared/components/controls/uploadButto
 import { PageHeader } from '../../../../shared/components/layout/pageHeader/PageHeader';
 import type { SignatureForm } from '../../../../shared/types/invoice';
 import { toDataUrl, toUint8Array } from '../../../../shared/utils/dataUrlFunctions';
+import { dialogFieldSx } from '../../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   isOpen: boolean;
@@ -161,7 +162,7 @@ const SignatureDropdownComponent: FC<Props> = ({ isOpen, form, onClose, onOpen, 
           }
         }}
       >
-        <Box sx={{ mb: 2 }}>
+        <Box sx={dialogFieldSx}>
           <PageHeader
             title={t('invoices.addSignature')}
             showBack={false}

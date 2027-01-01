@@ -30,6 +30,7 @@ import {
 import { CustomizeInvoice } from './content/CustomizeInvoice';
 import { LanguageFormat } from './content/LanguageFormat';
 import { Menu } from './menu/Menu';
+import { fullHeightPageSx } from '../../shared/components/layout/theme/styleTokens';
 
 export const SettingsPage = () => {
   const theme = useTheme();
@@ -260,12 +261,7 @@ export const SettingsPage = () => {
   );
 
   return (
-    <Grid
-      container
-      component="div"
-      spacing={2}
-      sx={{ height: '100%', justifyContent: 'center', alignItems: 'stretch' }}
-    >
+    <Grid container component="div" spacing={2} sx={fullHeightPageSx}>
       <Confirmation
         onCancel={handleCancelImport}
         onConfirm={handleConfirmImport}

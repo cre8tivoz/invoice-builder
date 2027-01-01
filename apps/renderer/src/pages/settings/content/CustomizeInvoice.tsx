@@ -5,6 +5,7 @@ import { PageHeader } from '../../../shared/components/layout/pageHeader/PageHea
 import { validateOnlyNumbersLetters } from '../../../shared/utils/validatorFunctions';
 import { useAppSelector } from '../../../state/configureStore';
 import { selectSettings } from '../../../state/pageSlice';
+import { settingsSectionSx } from '../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   showBack: boolean;
@@ -88,7 +89,7 @@ export const CustomizeInvoice: FC<Props> = ({ showBack, onCustomizedInvoice = ()
   }, [prefix, suffix, includeMonth, includeYear, includeBusinessName, onCustomizedInvoice]);
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+    <Box sx={settingsSectionSx}>
       <PageHeader title={t('settingsMenuItems.titles.customizeInvoice')} showBack={showBack} onBack={onBack} />
 
       <Grid container spacing={2}>

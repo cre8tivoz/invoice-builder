@@ -2,6 +2,7 @@ import { Box, Grid, SwipeableDrawer, TextField, useMediaQuery, useTheme } from '
 import { memo, useEffect, useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PageHeader } from '../../../../shared/components/layout/pageHeader/PageHeader';
+import { dialogFieldSx } from '../../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   isOpen: boolean;
@@ -46,7 +47,7 @@ const NoteDropdownComponent: FC<Props> = ({ isOpen, title, currentNote, onClose,
           }
         }}
       >
-        <Box sx={{ mb: 2 }}>
+        <Box sx={dialogFieldSx}>
           <PageHeader
             title={t('invoices.addNote')}
             showBack={false}

@@ -14,11 +14,20 @@ import {
   useMediaQuery,
   useTheme
 } from '@mui/material';
-import { darken, lighten } from '@mui/material/styles';
 import { useTranslation } from 'react-i18next';
 import { useAppSelector } from '../../../../state/configureStore';
 import { selectSettings } from '../../../../state/pageSlice';
 import { Themes } from '../../../enums/themes';
+import {
+  archivedChipColours,
+  ellipsisSx,
+  fieldRowColumnSx,
+  flexGrowSx,
+  listItemBackground,
+  listItemTransition,
+  noMarginSx,
+  semiboldEllipsisSx
+} from '../../layout/theme/styleTokens';
 
 interface GenericListProps<T extends { id: number }> {
   item: T;
@@ -71,32 +80,13 @@ export const GenericList = <T extends { id: number }>({
       elevation={2}
       sx={{
         borderRadius: 1,
-        bgcolor:
-          item.id === selectedItem?.id
-            ? theme.palette.mode === Themes.dark
-              ? darken(theme.palette.primary.main, 0.9)
-              : lighten(theme.palette.primary.main, 0.9)
-            : theme.palette.background.paper,
+        bgcolor: listItemBackground(theme, item.id === selectedItem?.id),
         color: theme.palette.text.primary,
-        transition: 'background-color 150ms ease',
+        transition: listItemTransition,
         minWidth: '250px'
       }}
     >
-      <ListItemButton
-        onClick={() => onEdit(item)}
-        sx={{
-          pt: 2,
-          pb: 2,
-          pl: 2,
-          pr: 2,
-          width: '100%',
-          borderRadius: 1,
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'start',
-          flexDirection: 'column'
-        }}
-      >
+      <ListItemButton onClick={() => onEdit(item)} sx={fieldRowColumnSx}>
         <Box
           sx={{
             display: 'flex',
@@ -116,7 +106,7 @@ export const GenericList = <T extends { id: number }>({
               sx={{
                 pointerEvents: 'none',
                 width: '100%',
-                bgcolor: theme.palette.mode === Themes.dark ? theme.palette.grey[700] : theme.palette.grey[200],
+                bgcolor: archivedChipColours(theme).bgcolor,
                 '.MuiChip-icon': {
                   marginLeft: '4px'
                 }
@@ -156,11 +146,7 @@ export const GenericList = <T extends { id: number }>({
 
             <ListItemText
               primary={
-                <Typography
-                  component="div"
-                  variant="body1"
-                  sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                >
+                <Typography component="div" variant="body1" sx={semiboldEllipsisSx}>
                   {name}
                 </Typography>
               }
@@ -168,53 +154,38 @@ export const GenericList = <T extends { id: number }>({
               secondary={
                 <>
                   {additional && (
-                    <Typography
-                      component="div"
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                    >
+                    <Typography component="div" variant="body2" color="text.secondary" sx={semiboldEllipsisSx}>
                       {additional}
                     </Typography>
                   )}
                   {email && (
-                    <Typography
-                      component="div"
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                    >
+                    <Typography component="div" variant="body2" color="text.secondary" sx={semiboldEllipsisSx}>
                       {email}
                     </Typography>
                   )}
                   {phone && (
-                    <Typography
-                      component="div"
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                    >
+                    <Typography component="div" variant="body2" color="text.secondary" sx={semiboldEllipsisSx}>
                       {phone}
                     </Typography>
                   )}
                 </>
               }
-              sx={{ m: 0 }}
+              sx={noMarginSx}
               slotProps={{ primary: { sx: { fontWeight: 600, m: 0 } } }}
             />
 
-            <Box sx={{ flexGrow: 1 }} />
+            <Box sx={flexGrowSx} />
 
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, ml: 2 }}>
               {!isMobile && (invoiceCount !== undefined || (storeSettings?.quotesON && quotesCount !== undefined)) && (
                 <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', whiteSpace: 'nowrap' }}>
                   {invoiceCount !== undefined && (
-                    <Typography variant="body2" sx={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <Typography variant="body2" sx={ellipsisSx}>
                       {invoiceCount} {invoiceCount > 1 ? t('common.invoices') : t('common.invoice')}
                     </Typography>
                   )}
                   {storeSettings?.quotesON && quotesCount !== undefined && (
-                    <Typography variant="body2" sx={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <Typography variant="body2" sx={ellipsisSx}>
                       {quotesCount} {quotesCount > 1 ? t('common.quotes') : t('common.quote')}
                     </Typography>
                   )}
@@ -262,16 +233,16 @@ export const GenericList = <T extends { id: number }>({
         {isMobile && (invoiceCount !== undefined || (storeSettings?.quotesON && quotesCount !== undefined)) && (
           <Box sx={{ display: 'flex', flexDirection: 'row', gap: 0.5, whiteSpace: 'nowrap', mt: 2 }}>
             {invoiceCount !== undefined && (
-              <Typography variant="body2" sx={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <Typography variant="body2" sx={ellipsisSx}>
                 {invoiceCount} {invoiceCount > 1 ? t('common.invoices') : t('common.invoice')}
               </Typography>
             )}
             {storeSettings?.quotesON && quotesCount !== undefined && (
               <>
-                <Typography variant="body2" sx={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <Typography variant="body2" sx={ellipsisSx}>
                   {t('common.and')}
                 </Typography>
-                <Typography variant="body2" sx={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <Typography variant="body2" sx={ellipsisSx}>
                   {quotesCount} {quotesCount > 1 ? t('common.quotes') : t('common.quote')}
                 </Typography>
               </>

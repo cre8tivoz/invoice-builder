@@ -14,6 +14,7 @@ import {
   LANGUAGE_ITEMS_ARRAY
 } from '../../../state/constant';
 import { selectSettings } from '../../../state/pageSlice';
+import { settingsSectionSx } from '../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   showBack: boolean;
@@ -47,7 +48,7 @@ export const LanguageFormat: FC<Props> = ({ showBack, onLanguageFormat = () => {
     };
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+    <Box sx={settingsSectionSx}>
       <PageHeader title={t('settingsMenuItems.titles.languageFormat')} showBack={showBack} onBack={onBack} />
 
       <Grid container spacing={2}>

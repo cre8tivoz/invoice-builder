@@ -19,6 +19,7 @@ import { InvoiceItemTaxType, InvoiceTaxOptionType, InvoiceTaxType } from '@invoi
 import { useForm } from '../../../../shared/hooks/form/useForm';
 import type { TaxForm } from '../../../../shared/types/invoice';
 import { validators } from '../../../../shared/utils/validatorFunctions';
+import { dialogFieldSx } from '../../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   isOpen: boolean;
@@ -111,7 +112,7 @@ const TaxDropdownComponent: FC<Props> = ({ isOpen, data, onClose, onOpen, onClic
           }
         }}
       >
-        <Box sx={{ mb: 2 }}>
+        <Box sx={dialogFieldSx}>
           <PageHeader
             title={t('invoices.addTaxes')}
             showBack={false}

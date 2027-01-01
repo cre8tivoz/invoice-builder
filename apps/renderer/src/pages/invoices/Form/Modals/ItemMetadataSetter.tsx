@@ -28,6 +28,7 @@ import type { ItemForm } from '../../../../shared/types/invoice';
 import { validators } from '../../../../shared/utils/validatorFunctions';
 import { useAppDispatch, useAppSelector } from '../../../../state/configureStore';
 import { addToast, disableLoadingCursor, enableLoadingCursor, selectSettings } from '../../../../state/pageSlice';
+import { dialogContentSx } from '../../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   isOpen: boolean;
@@ -219,7 +220,7 @@ const ItemMetadataSetterComponent: FC<Props> = ({
           });
         }}
       />
-      <DialogContent sx={{ minWidth: '300px' }}>
+      <DialogContent sx={dialogContentSx}>
         <Grid container spacing={2}>
           <Grid size={{ xs: 12, md: 6 }}>
             <AmountInput

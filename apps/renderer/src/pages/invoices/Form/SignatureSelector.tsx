@@ -6,6 +6,7 @@ import { UploadImage } from '../../../shared/components/inputs/uploadImage/Uploa
 import type { SignatureForm } from '../../../shared/types/invoice';
 import { toDataUrl } from '../../../shared/utils/dataUrlFunctions';
 import { SignatureDropdown } from './Dropdowns/SignatureDropdown';
+import { fieldLabelSx, fieldRowColumnSx, noMarginSx } from '../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   data?: {
@@ -70,18 +71,7 @@ const SignatureSelectorComponent: FC<Props> = ({ data, onEdit }) => {
         onClick={() => {
           handleOnOpen(setIsDropdownOpenSignature);
         }}
-        sx={{
-          pt: 2,
-          pb: 2,
-          pl: 2,
-          pr: 2,
-          width: '100%',
-          borderRadius: 1,
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'start',
-          flexDirection: 'column'
-        }}
+        sx={fieldRowColumnSx}
       >
         <ListItemText
           primary={
@@ -97,17 +87,13 @@ const SignatureSelectorComponent: FC<Props> = ({ data, onEdit }) => {
                   <GestureIcon fontSize="small" />
                 </IconButton>
               </Tooltip>
-              <Typography
-                component="div"
-                variant="body1"
-                sx={{ fontWeight: 600, color: 'primary.main', overflow: 'hidden', textOverflow: 'ellipsis' }}
-              >
+              <Typography component="div" variant="body1" sx={fieldLabelSx}>
                 {t('common.signature').toUpperCase()}
               </Typography>
             </Box>
           }
           disableTypography
-          sx={{ m: 0 }}
+          sx={noMarginSx}
           slotProps={{ primary: { sx: { fontWeight: 500, m: 0 } } }}
         />
       </ListItemButton>

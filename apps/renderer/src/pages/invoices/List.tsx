@@ -1,4 +1,4 @@
-import { Box, Card, CardActionArea, CardContent, Chip, darken, lighten, Typography, useTheme } from '@mui/material';
+import { Box, Card, CardActionArea, CardContent, Chip, Typography, useTheme } from '@mui/material';
 import { memo, useCallback, useMemo, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CurrencyFormat } from '@invoice-builder/pdf/currencyFormat';
@@ -11,6 +11,15 @@ import { formatDate, getFormattedCurrency } from '@invoice-builder/pdf/formatFun
 import { getBalanceDue, getDaysLeft, getInvoiceTotal } from '@invoice-builder/pdf/invoiceFunctions';
 import { useAppSelector } from '../../state/configureStore';
 import { selectSettings } from '../../state/pageSlice';
+import {
+  columnStackSx,
+  listItemBackground,
+  archivedChipColours,
+  listItemTransition,
+  singleLineEllipsisSx,
+  smallSingleLineEllipsisSx,
+  spaceBetweenRowSx
+} from '../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   item: Invoice;
@@ -104,32 +113,15 @@ const InvoiceListItemComponent: FC<Props> = ({ item, isSelected, onEdit }) => {
         sx={{
           position: 'relative',
           boxShadow: 1,
-          bgcolor: isSelected
-            ? theme.palette.mode === Themes.dark
-              ? darken(theme.palette.primary.main, 0.9)
-              : lighten(theme.palette.primary.main, 0.9)
-            : theme.palette.background.paper,
-          transition: 'background-color 150ms ease',
+          bgcolor: listItemBackground(theme, Boolean(isSelected)),
+          transition: listItemTransition,
           overflow: 'unset'
         }}
       >
         <CardActionArea>
           <CardContent>
-            <Box
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 1
-              }}
-            >
-              <Box
-                sx={{
-                  display: 'flex',
-                  flexDirection: 'row',
-                  gap: 1,
-                  justifyContent: 'space-between'
-                }}
-              >
+            <Box sx={columnStackSx}>
+              <Box sx={spaceBetweenRowSx}>
                 <Chip
                   label={t(item.invoiceType === InvoiceType.invoice ? 'common.invoice' : 'common.quote').toUpperCase()}
                   variant="outlined"
@@ -139,17 +131,11 @@ const InvoiceListItemComponent: FC<Props> = ({ item, isSelected, onEdit }) => {
                     borderRadius: '5px',
                     pointerEvents: 'none',
                     color: item.isArchived
-                      ? theme.palette.mode === Themes.dark
-                        ? theme.palette.common.white
-                        : theme.palette.common.black
+                      ? archivedChipColours(theme).color
                       : theme.palette.mode === Themes.dark
                         ? theme.palette.common.black
                         : theme.palette.common.white,
-                    bgcolor: item.isArchived
-                      ? theme.palette.mode === Themes.dark
-                        ? theme.palette.grey[700]
-                        : theme.palette.grey[200]
-                      : getColor(),
+                    bgcolor: item.isArchived ? archivedChipColours(theme).bgcolor : getColor(),
                     '.MuiChip-icon': {
                       marginLeft: '4px'
                     }
@@ -160,24 +146,17 @@ const InvoiceListItemComponent: FC<Props> = ({ item, isSelected, onEdit }) => {
                   color={theme.palette.primary.main}
                   component="div"
                   variant="body1"
-                  sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                  sx={singleLineEllipsisSx}
                 >
                   {item.invoiceFullNumber}
                 </Typography>
               </Box>
-              <Box
-                sx={{
-                  display: 'flex',
-                  flexDirection: 'row',
-                  gap: 1,
-                  justifyContent: 'space-between'
-                }}
-              >
+              <Box sx={spaceBetweenRowSx}>
                 <Typography
                   color={theme.palette.text.secondary}
                   component="div"
                   variant="body1"
-                  sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                  sx={singleLineEllipsisSx}
                 >
                   {settings && formatDate(item.issuedAt, settings.dateFormat)}
                 </Typography>
@@ -196,34 +175,19 @@ const InvoiceListItemComponent: FC<Props> = ({ item, isSelected, onEdit }) => {
                     color={theme.palette.text.secondary}
                     component="div"
                     variant="body1"
-                    sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                    sx={singleLineEllipsisSx}
                   >
                     {item.status?.toUpperCase()}
                   </Typography>
                 </Box>
               </Box>
-              <Box
-                sx={{
-                  display: 'flex',
-                  flexDirection: 'row',
-                  gap: 1,
-                  justifyContent: 'space-between'
-                }}
-              >
-                <Typography
-                  component="div"
-                  variant="body1"
-                  sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
-                >
+              <Box sx={spaceBetweenRowSx}>
+                <Typography component="div" variant="body1" sx={singleLineEllipsisSx}>
                   {item.invoiceClientSnapshot?.clientName}
                 </Typography>
 
                 {settings && item.invoiceCurrencySnapshot && (
-                  <Typography
-                    component="div"
-                    variant="body1"
-                    sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
-                  >
+                  <Typography component="div" variant="body1" sx={singleLineEllipsisSx}>
                     {getFormattedCurrency({
                       amount: totalAmount,
                       amountFormat: settings.amountFormat,
@@ -245,7 +209,7 @@ const InvoiceListItemComponent: FC<Props> = ({ item, isSelected, onEdit }) => {
                         color={theme.palette.warning.main}
                         component="div"
                         variant="body2"
-                        sx={{ fontSize: 'small', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                        sx={smallSingleLineEllipsisSx}
                       >
                         {t('invoices.dueDate', {
                           days: overdueDaysLeft,
@@ -258,7 +222,7 @@ const InvoiceListItemComponent: FC<Props> = ({ item, isSelected, onEdit }) => {
                         color={theme.palette.error.main}
                         component="div"
                         variant="body2"
-                        sx={{ fontSize: 'small', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                        sx={smallSingleLineEllipsisSx}
                       >
                         {t('invoices.overdue', {
                           days: Math.abs(overdueDaysLeft)
@@ -270,7 +234,7 @@ const InvoiceListItemComponent: FC<Props> = ({ item, isSelected, onEdit }) => {
                         color={theme.palette.warning.main}
                         component="div"
                         variant="body2"
-                        sx={{ fontSize: 'small', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                        sx={smallSingleLineEllipsisSx}
                       >
                         {t('invoices.dueToday', {
                           date: formatDate(item.dueDate, settings.dateFormat)
@@ -285,7 +249,7 @@ const InvoiceListItemComponent: FC<Props> = ({ item, isSelected, onEdit }) => {
                     color={theme.palette.success.main}
                     component="div"
                     variant="body2"
-                    sx={{ fontSize: 'small', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                    sx={smallSingleLineEllipsisSx}
                   >
                     {t('invoices.markedAsPaid', {
                       date: formatDate(latestPaidAt, settings.dateFormat)
@@ -296,7 +260,7 @@ const InvoiceListItemComponent: FC<Props> = ({ item, isSelected, onEdit }) => {
                       color={theme.palette.info.main}
                       component="div"
                       variant="body2"
-                      sx={{ fontSize: 'small', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                      sx={smallSingleLineEllipsisSx}
                     >
                       {t('invoices.overpaid', {
                         amount: getFormattedCurrency({
@@ -319,7 +283,7 @@ const InvoiceListItemComponent: FC<Props> = ({ item, isSelected, onEdit }) => {
                     color={theme.palette.info.main}
                     component="div"
                     variant="body2"
-                    sx={{ fontSize: 'small', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                    sx={smallSingleLineEllipsisSx}
                   >
                     {t('invoices.partiallyPaid', {
                       amount: getFormattedCurrency({

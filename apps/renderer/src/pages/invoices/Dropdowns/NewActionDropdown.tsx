@@ -23,6 +23,13 @@ import type { Preset } from '@invoice-builder/contracts';
 import { filterAndSortArray } from '../../../shared/utils/filterSortFunctions';
 import { useAppDispatch } from '../../../state/configureStore';
 import { addToast, disableLoadingCursor, enableLoadingCursor } from '../../../state/pageSlice';
+import {
+  menuActionIconSx,
+  menuActionRowSx,
+  noMarginSx,
+  noPaddingSx,
+  semiboldEllipsisSx
+} from '../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   isOpen: boolean;
@@ -126,22 +133,18 @@ const NewActionDropdownComponent: FC<Props> = ({ isOpen, onClose, onOpen, onNew,
                 marginTop: 2
               }}
             >
-              <ListItem sx={{ p: 0 }}>
-                <ListItemIcon sx={{ minWidth: 'auto', mr: 1 }}>
+              <ListItem sx={noPaddingSx}>
+                <ListItemIcon sx={menuActionIconSx}>
                   <AddCircleOutline />
                 </ListItemIcon>
                 <ListItemText
                   primary={
-                    <Typography
-                      component="div"
-                      variant="body1"
-                      sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                    >
+                    <Typography component="div" variant="body1" sx={semiboldEllipsisSx}>
                       {t('common.createNew')}
                     </Typography>
                   }
                   disableTypography
-                  sx={{ m: 0 }}
+                  sx={noMarginSx}
                   slotProps={{ primary: { sx: { fontWeight: 600, m: 0 } } }}
                 />
               </ListItem>
@@ -151,31 +154,20 @@ const NewActionDropdownComponent: FC<Props> = ({ isOpen, onClose, onOpen, onNew,
                 <ListItemButton
                   key={`preset-${preset.id}`}
                   onClick={() => onNewFromPreset?.(preset)}
-                  sx={{
-                    width: '100%',
-                    borderRadius: 1,
-                    display: 'flex',
-                    justifyContent: 'start',
-                    alignItems: 'start',
-                    flexDirection: 'column'
-                  }}
+                  sx={menuActionRowSx}
                 >
-                  <ListItem sx={{ p: 0 }}>
-                    <ListItemIcon sx={{ minWidth: 'auto', mr: 1 }}>
+                  <ListItem sx={noPaddingSx}>
+                    <ListItemIcon sx={menuActionIconSx}>
                       <LibraryAddIcon />
                     </ListItemIcon>
                     <ListItemText
                       primary={
-                        <Typography
-                          component="div"
-                          variant="body1"
-                          sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                        >
+                        <Typography component="div" variant="body1" sx={semiboldEllipsisSx}>
                           {t('common.createNewFromPreset', { name: preset.name })}
                         </Typography>
                       }
                       disableTypography
-                      sx={{ m: 0 }}
+                      sx={noMarginSx}
                       slotProps={{ primary: { sx: { fontWeight: 600, m: 0 } } }}
                     />
                   </ListItem>

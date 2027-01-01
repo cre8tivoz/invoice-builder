@@ -1,0 +1,435 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`style tokens render identically > crud and settings > crud-clients-light-desktop 1`] = `
+{
+  "sha256": "9ba47b73fc59b6aac0fd33cbe4b5ba401cf593666e6e60aa50bb0f69b5295f17",
+  "surface": "crud-clients-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > crud and settings > settings-light-desktop 1`] = `
+{
+  "sha256": "2af099ce001ec3af1a6652c58cfc5948371806e8cfaa3cb3951a3abb5c21f9ca",
+  "surface": "settings-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > dialogs dark-desktop > language-dark-desktop 1`] = `
+{
+  "sha256": "d1be34023d33cf4941b8f54dc4454bbe8fc4ead34b3b154d9c5bf57768138f88",
+  "surface": "language-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > dialogs dark-desktop > moreactions-dark-desktop 1`] = `
+{
+  "sha256": "33791b18fb9c8595ebae211c53bedd37a1dae93037bd3b640d0903fd39a46934",
+  "surface": "moreactions-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > dialogs dark-desktop > newaction-dark-desktop 1`] = `
+{
+  "sha256": "73d780c25cafebaacf135be7761b0e699eef8daff9e5ce9f713e39c1facf97cb",
+  "surface": "newaction-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > dialogs dark-mobile > language-dark-mobile 1`] = `
+{
+  "sha256": "06dd153e17111d0a05c13f1adaa7af179f9122483a5f721728143d8eb6bc51c3",
+  "surface": "language-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > dialogs dark-mobile > moreactions-dark-mobile 1`] = `
+{
+  "sha256": "e53ec8526eaaed24adcf122d584175dd3e9c28cf0e34bc75a2cae07f7de71e61",
+  "surface": "moreactions-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > dialogs dark-mobile > newaction-dark-mobile 1`] = `
+{
+  "sha256": "543bdf114721f97ea5a488a16fbb3ff4c74cd20b148d8badc834ff86278286cc",
+  "surface": "newaction-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > dialogs light-desktop > language-light-desktop 1`] = `
+{
+  "sha256": "2b525376f63273dcd083416b4162448772b55a0705d3bcc41a2cf961f87730f9",
+  "surface": "language-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > dialogs light-desktop > moreactions-light-desktop 1`] = `
+{
+  "sha256": "9245ddd8535a3853983d61e82530e0c885ad9f95b4653e22711dbee2c509f293",
+  "surface": "moreactions-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > dialogs light-desktop > newaction-light-desktop 1`] = `
+{
+  "sha256": "ad6864c46b1f84ba39eb2723644d9b52313b95e217130c3c1d5deea522cf686f",
+  "surface": "newaction-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > dialogs light-mobile > language-light-mobile 1`] = `
+{
+  "sha256": "c5cd54550b719f8932f19291d28e9ce7247f0c26ef3b5c8a6569fb3f0540e45f",
+  "surface": "language-light-mobile",
+}
+`;
+
+exports[`style tokens render identically > dialogs light-mobile > moreactions-light-mobile 1`] = `
+{
+  "sha256": "94b7293ddcbaf7f25567954cf6f4168f7469c30700d50cec1174f80101ed5295",
+  "surface": "moreactions-light-mobile",
+}
+`;
+
+exports[`style tokens render identically > dialogs light-mobile > newaction-light-mobile 1`] = `
+{
+  "sha256": "dd084e21c4545d87db716b22904567cfaa700438111e032a2ab0143c41f6b69c",
+  "surface": "newaction-light-mobile",
+}
+`;
+
+exports[`style tokens render identically > generic dark-desktop > generic-plain-dark-desktop 1`] = `
+{
+  "sha256": "34b19655f919cdc3a9b87acc0daa4eaa6d8bd5878d4313894e3fb7a183d473b6",
+  "surface": "generic-plain-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > generic dark-desktop > generic-selected-dark-desktop 1`] = `
+{
+  "sha256": "737a6bc231c330d24b7c5493a0048270360da71dac4c1549e3a85c0bfbf22e76",
+  "surface": "generic-selected-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > generic dark-mobile > generic-plain-dark-mobile 1`] = `
+{
+  "sha256": "ce8fcf59049daf82f379061e3a312621f07cc98e7529386a46478b7b3d26025a",
+  "surface": "generic-plain-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > generic dark-mobile > generic-selected-dark-mobile 1`] = `
+{
+  "sha256": "34897fe8fff03f20957c4731d131f139c4e80f7aa99dc9749f642eee62b3b116",
+  "surface": "generic-selected-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > generic light-desktop > generic-plain-light-desktop 1`] = `
+{
+  "sha256": "250fec3fc2ef4a944d37706f262538a5ed0ebd95c6e25c1d7d07245d98fc0297",
+  "surface": "generic-plain-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > generic light-desktop > generic-selected-light-desktop 1`] = `
+{
+  "sha256": "2a3cbd56b87152214cf46b9bb7c7e8dc87be6b88d3bcd6cc5bdbf4b70df06521",
+  "surface": "generic-selected-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > generic light-mobile > generic-plain-light-mobile 1`] = `
+{
+  "sha256": "1da91a2dbe173e07d058b0e5261bba5b285d42fbf3011fec87dfdbcdc8f58243",
+  "surface": "generic-plain-light-mobile",
+}
+`;
+
+exports[`style tokens render identically > generic light-mobile > generic-selected-light-mobile 1`] = `
+{
+  "sha256": "3b8774b9b6205b954ddd95324db135748b9881ec186f0621fc56bbc4fb3bc4ec",
+  "surface": "generic-selected-light-mobile",
+}
+`;
+
+exports[`style tokens render identically > invoice list dark-desktop > invoicelist-archived-dark-desktop 1`] = `
+{
+  "sha256": "e19f825195a86d8b451e510e7a1eaaa2ab0871a27761a235fae94906d3e7f983",
+  "surface": "invoicelist-archived-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > invoice list dark-desktop > invoicelist-paid-dark-desktop 1`] = `
+{
+  "sha256": "fffd0e021a923d818e2b09a1a906160943974a07ffef444501fbe597c9ffbc0e",
+  "surface": "invoicelist-paid-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > invoice list dark-desktop > invoicelist-partial-dark-desktop 1`] = `
+{
+  "sha256": "e7f132709575ac7af7c9b5a2b0072632229d6ec041ac7c6a6b461a6ce8e3bb23",
+  "surface": "invoicelist-partial-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > invoice list dark-desktop > invoicelist-quote-dark-desktop 1`] = `
+{
+  "sha256": "98adf1d088a5744cb378c7ceb50f5bc78c87c38d1b36e8e94a3b6510902968a8",
+  "surface": "invoicelist-quote-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > invoice list dark-desktop > invoicelist-selected-dark-desktop 1`] = `
+{
+  "sha256": "b2f48aea12184c0690b353dde9deb618159277e9ec73acb9f34e45fb5a708208",
+  "surface": "invoicelist-selected-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > invoice list dark-desktop > invoicelist-unpaid-dark-desktop 1`] = `
+{
+  "sha256": "7b5ade926ef599c37dab01fa4ad2d39ee54e5c55b3ceea020131bfa9880fdae9",
+  "surface": "invoicelist-unpaid-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > invoice list dark-mobile > invoicelist-archived-dark-mobile 1`] = `
+{
+  "sha256": "cfcd5dd879b039d5063a87589ce4f35c0ed2252ddaba5d12a067c2aa1e1ab6fe",
+  "surface": "invoicelist-archived-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > invoice list dark-mobile > invoicelist-paid-dark-mobile 1`] = `
+{
+  "sha256": "bcc31171afc3eb98964ef194b96695826483140be1e4589fa3d4ea25af9fa261",
+  "surface": "invoicelist-paid-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > invoice list dark-mobile > invoicelist-partial-dark-mobile 1`] = `
+{
+  "sha256": "05bdca3485c116ee4e1112d4824fd805dbd22eb4db9714f59165ba76589c2a75",
+  "surface": "invoicelist-partial-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > invoice list dark-mobile > invoicelist-quote-dark-mobile 1`] = `
+{
+  "sha256": "6361fcbe6e950b1f8ee3a5aa4277bf7f6f5bcf5b35ce086e1d7ef5c02e655a86",
+  "surface": "invoicelist-quote-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > invoice list dark-mobile > invoicelist-selected-dark-mobile 1`] = `
+{
+  "sha256": "d3bc2e59062706e8a6f00e1facffaef182711bfaa0f9617554af1010e3a02521",
+  "surface": "invoicelist-selected-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > invoice list dark-mobile > invoicelist-unpaid-dark-mobile 1`] = `
+{
+  "sha256": "f877262856f3017b640fced2457d754f17dec5837f7695f2484da7a71efc965a",
+  "surface": "invoicelist-unpaid-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > invoice list light-desktop > invoicelist-archived-light-desktop 1`] = `
+{
+  "sha256": "c81d803c0f2388eefec083e2f9c69ab5e75fc25224d9629a5fdb1b5c44f5041c",
+  "surface": "invoicelist-archived-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > invoice list light-desktop > invoicelist-paid-light-desktop 1`] = `
+{
+  "sha256": "0b8c39db0e1131b9a1207b901657fc92eaaaf6c643826c87a18d4f005a64b79f",
+  "surface": "invoicelist-paid-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > invoice list light-desktop > invoicelist-partial-light-desktop 1`] = `
+{
+  "sha256": "b428e42917242ef8decf1556ce3187226f2f35f2a0e28e9a13c4d4513ba5c98d",
+  "surface": "invoicelist-partial-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > invoice list light-desktop > invoicelist-quote-light-desktop 1`] = `
+{
+  "sha256": "56f8e7ed4a33c338ba947a43888c341d0e2cc039524b3a7b0cd1eef14809a30b",
+  "surface": "invoicelist-quote-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > invoice list light-desktop > invoicelist-selected-light-desktop 1`] = `
+{
+  "sha256": "f384212c57b644ec0e22cf75184da4cfd11ce1487ee920d20382e992cb4a56ea",
+  "surface": "invoicelist-selected-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > invoice list light-desktop > invoicelist-unpaid-light-desktop 1`] = `
+{
+  "sha256": "2429b72d1a320820f22c737751ff4491d79ff242e8f265dda828854e9a821ea4",
+  "surface": "invoicelist-unpaid-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > invoice list light-mobile > invoicelist-archived-light-mobile 1`] = `
+{
+  "sha256": "e41b576456250ac9374f3f7e0267d560622e8483240f12713c5ce6d7f438e974",
+  "surface": "invoicelist-archived-light-mobile",
+}
+`;
+
+exports[`style tokens render identically > invoice list light-mobile > invoicelist-paid-light-mobile 1`] = `
+{
+  "sha256": "e4d6bd731af46c227fc76b37baffe400df367512f6dce5ff4a498c8848a7b842",
+  "surface": "invoicelist-paid-light-mobile",
+}
+`;
+
+exports[`style tokens render identically > invoice list light-mobile > invoicelist-partial-light-mobile 1`] = `
+{
+  "sha256": "cab25b5103ab16985b57d12564383c7fa78c36ad5b5366fbab05046a492dc9f6",
+  "surface": "invoicelist-partial-light-mobile",
+}
+`;
+
+exports[`style tokens render identically > invoice list light-mobile > invoicelist-quote-light-mobile 1`] = `
+{
+  "sha256": "49c09a6e8f86b099603a52e508091092389b85f24ff0af86205d3376d2ea477c",
+  "surface": "invoicelist-quote-light-mobile",
+}
+`;
+
+exports[`style tokens render identically > invoice list light-mobile > invoicelist-selected-light-mobile 1`] = `
+{
+  "sha256": "6963774f8f20fcc49e733f56d5ca5fd98b835d6b8e30c635ee698ecb9d67941b",
+  "surface": "invoicelist-selected-light-mobile",
+}
+`;
+
+exports[`style tokens render identically > invoice list light-mobile > invoicelist-unpaid-light-mobile 1`] = `
+{
+  "sha256": "f3f3f7c17ac28378ec5013be5161ae9388e5e2563de9f34e8e6128d9dc6e9943",
+  "surface": "invoicelist-unpaid-light-mobile",
+}
+`;
+
+exports[`style tokens render identically > selectors dark-desktop > attachments-dark-desktop 1`] = `
+{
+  "sha256": "2372a80849017c35106a27283b9466f6c6a84eabdf57fc6ad4cd4883f1a39ff7",
+  "surface": "attachments-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > selectors dark-desktop > invoiceinfo-dark-desktop 1`] = `
+{
+  "sha256": "22fc353b5c27177015c086140a60b81b651028f3d9f1970d13986574b3c2c1f4",
+  "surface": "invoiceinfo-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > selectors dark-desktop > notes-dark-desktop 1`] = `
+{
+  "sha256": "98a9471253bbb7f1fd1bb05d5758d7c48ba94ccf693568c211d357a93a83dd8d",
+  "surface": "notes-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > selectors dark-desktop > signature-dark-desktop 1`] = `
+{
+  "sha256": "92c3c55627a0d35898d47d82d73c45d49472b6b80d9c4fd8fdf30cb1f09b56fc",
+  "surface": "signature-dark-desktop",
+}
+`;
+
+exports[`style tokens render identically > selectors dark-mobile > attachments-dark-mobile 1`] = `
+{
+  "sha256": "c0573f92afeb7f452254917bced2f8beee9f6c666b05c3e5953d5a1f4551db5c",
+  "surface": "attachments-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > selectors dark-mobile > invoiceinfo-dark-mobile 1`] = `
+{
+  "sha256": "d4b05a8127bf035a954fb911773d4c81dc86ef638ff50198af057628a491d24b",
+  "surface": "invoiceinfo-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > selectors dark-mobile > notes-dark-mobile 1`] = `
+{
+  "sha256": "edbd82b92af12ada813bcf7ed7389dcfb16d4c96397f3f72962452b3e82c6aca",
+  "surface": "notes-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > selectors dark-mobile > signature-dark-mobile 1`] = `
+{
+  "sha256": "fb8780802d89fd7f53f0f865d51f63b668f64c8defd8a015e7af977cf37920e6",
+  "surface": "signature-dark-mobile",
+}
+`;
+
+exports[`style tokens render identically > selectors light-desktop > attachments-light-desktop 1`] = `
+{
+  "sha256": "6ad6197df14dc8e7beaf31d9b30c7c6f521a80b096d8f8575fc8ca6a2d2e232a",
+  "surface": "attachments-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > selectors light-desktop > invoiceinfo-light-desktop 1`] = `
+{
+  "sha256": "6ded872f08487f0eac5b164b42e745c9c24c38df8c1526ba45c7308a57da3144",
+  "surface": "invoiceinfo-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > selectors light-desktop > notes-light-desktop 1`] = `
+{
+  "sha256": "a995b0296ab49461d60a0f0b17fe1fca37cf58a93b0cfc3b3ad7b98be211b313",
+  "surface": "notes-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > selectors light-desktop > signature-light-desktop 1`] = `
+{
+  "sha256": "7ca0d5606d6d1eba2c371e48e2bbe2c222e98a0790360b6f5423bf8258e0a7eb",
+  "surface": "signature-light-desktop",
+}
+`;
+
+exports[`style tokens render identically > selectors light-mobile > attachments-light-mobile 1`] = `
+{
+  "sha256": "345c0f11dbd711ffc19a9b48748fd3502740bf4d57862d9129d7f1b68e9fe897",
+  "surface": "attachments-light-mobile",
+}
+`;
+
+exports[`style tokens render identically > selectors light-mobile > invoiceinfo-light-mobile 1`] = `
+{
+  "sha256": "d1997a02f34e2e76b7e99895706519859cef6e3a317771dd5b4207c110a34923",
+  "surface": "invoiceinfo-light-mobile",
+}
+`;
+
+exports[`style tokens render identically > selectors light-mobile > notes-light-mobile 1`] = `
+{
+  "sha256": "087f788dbda148d17cfe5d27f6feddcf103afac45bb0d7af27cfcce4ac0be5e8",
+  "surface": "notes-light-mobile",
+}
+`;
+
+exports[`style tokens render identically > selectors light-mobile > signature-light-mobile 1`] = `
+{
+  "sha256": "d55e5ae3f1d155e385f0769a5c63bae30df1696361aadff468d52a8957dd7025",
+  "surface": "signature-light-mobile",
+}
+`;

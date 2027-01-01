@@ -2,6 +2,7 @@ import AddIcon from '@mui/icons-material/Add';
 import { Box, ListItemButton, ListItemText, Typography, useTheme } from '@mui/material';
 import { memo, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
+import { fieldRowColumnSx, noMarginSx } from '../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   onEdit: () => void;
@@ -12,21 +13,7 @@ const ItemSelectorComponent: FC<Props> = ({ onEdit }) => {
 
   return (
     <Box sx={{ width: 'fit-content' }}>
-      <ListItemButton
-        onClick={onEdit}
-        sx={{
-          pt: 2,
-          pb: 2,
-          pl: 2,
-          pr: 2,
-          width: '100%',
-          borderRadius: 1,
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'start',
-          flexDirection: 'column'
-        }}
-      >
+      <ListItemButton onClick={onEdit} sx={fieldRowColumnSx}>
         <ListItemText
           primary={
             <>
@@ -49,7 +36,7 @@ const ItemSelectorComponent: FC<Props> = ({ onEdit }) => {
             </>
           }
           disableTypography
-          sx={{ m: 0 }}
+          sx={noMarginSx}
           slotProps={{ primary: { sx: { fontWeight: 500, m: 0 } } }}
         />
       </ListItemButton>

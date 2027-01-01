@@ -3,6 +3,7 @@ import { memo, useEffect, useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ModalAppBar } from '../../../../shared/components/layout/modalAppBar/ModalAppBar';
 import { validators } from '../../../../shared/utils/validatorFunctions';
+import { dialogContentSx } from '../../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   isOpen: boolean;
@@ -33,7 +34,7 @@ const ProfileNameSetterComponent: FC<Props> = ({ isOpen, onCancel = () => {}, on
           onSave(data as string);
         }}
       />
-      <DialogContent sx={{ minWidth: '300px' }}>
+      <DialogContent sx={dialogContentSx}>
         <TextField
           required={true}
           label={t('common.name')}

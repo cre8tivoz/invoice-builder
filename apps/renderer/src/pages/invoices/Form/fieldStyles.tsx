@@ -1,6 +1,7 @@
 import { Typography } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material/styles';
 import type { FC, ReactNode } from 'react';
+import { fieldLabelSx } from '../../../shared/components/layout/theme/styleTokens';
 
 /**
  * Shared styling for the invoice form's selector rows. These values were
@@ -22,11 +23,7 @@ interface FieldLabelProps {
 
 /** The uppercase field label used by the form's selector rows. */
 export const FieldLabel: FC<FieldLabelProps> = ({ children, isRequired = true }) => (
-  <Typography
-    component="div"
-    variant="body1"
-    sx={{ fontWeight: 600, color: 'primary.main', overflow: 'hidden', textOverflow: 'ellipsis' }}
-  >
+  <Typography component="div" variant="body1" sx={fieldLabelSx}>
     {children} {isRequired ? '*' : ''}
   </Typography>
 );
