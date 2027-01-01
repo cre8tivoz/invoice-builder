@@ -2,6 +2,7 @@ import { Box } from '@mui/material';
 import type { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router-dom';
+import { FirstInvoiceChecklist } from './FirstInvoiceChecklist';
 import { Sidebar } from './Sidebar';
 import { Updater } from './Updater';
 
@@ -31,6 +32,7 @@ export const AppLayout: FC = () => {
           tabIndex={-1}
           sx={{ flexGrow: 1, p: 2, overflow: 'auto', ':focus': { outline: 'none' } }}
         >
+          <FirstInvoiceChecklist />
           <Outlet />
         </Box>
       </Box>

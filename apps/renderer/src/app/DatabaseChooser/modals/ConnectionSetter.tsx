@@ -10,11 +10,12 @@ import type { PostgresConfig } from '@invoice-builder/contracts';
 import { validators } from '../../../shared/utils/validatorFunctions';
 import { useAppDispatch } from '../../../state/configureStore';
 import { addToast, disableLoadingCursor, enableLoadingCursor } from '../../../state/pageSlice';
+import { SampleDataOption } from '../SampleDataOption';
 
 interface Props {
   isOpen: boolean;
   onCancel?: () => void;
-  onSave?: (config: PostgresConfig) => void;
+  onSave?: (config: PostgresConfig, loadSampleData: boolean) => void;
 }
 export const ConnectionSetter: FC<Props> = ({ isOpen, onCancel = () => {}, onSave = () => {} }) => {
   const { t } = useTranslation();
@@ -36,6 +37,7 @@ export const ConnectionSetter: FC<Props> = ({ isOpen, onCancel = () => {}, onSav
   const dispatch = useAppDispatch();
   const [testConnection, { isLoading: isTestingMutation }] = useTestConnectionMutation();
   const [isTestingRequest, setIsTestingRequest] = useState(false);
+  const [loadSampleData, setLoadSampleData] = useState(false);
   const isTesting = isTestingMutation || isTestingRequest;
 
   useEffect(() => {
@@ -110,7 +112,7 @@ export const ConnectionSetter: FC<Props> = ({ isOpen, onCancel = () => {}, onSav
           );
         }}
         onSave={data => {
-          onSave(data as PostgresConfig);
+          onSave(data as PostgresConfig, loadSampleData);
         }}
       />
       <DialogContent sx={{ minWidth: '300px' }}>
@@ -194,6 +196,7 @@ export const ConnectionSetter: FC<Props> = ({ isOpen, onCancel = () => {}, onSav
             />
           </Grid>
         </Grid>
+        <SampleDataOption checked={loadSampleData} onChange={setLoadSampleData} />
       </DialogContent>
     </Dialog>
   );

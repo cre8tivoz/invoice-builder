@@ -1,6 +1,7 @@
 import type { Request } from 'express';
 import fs from 'fs';
 import path from 'path';
+import { loadSampleData } from '@invoice-builder/core/db/sampleData';
 import { initInitialData, initSchema, openPostgreSql, openSqlLite } from '@invoice-builder/core/db/setup';
 import type { PostgresConfig } from '@invoice-builder/contracts';
 import { DatabaseType } from '@invoice-builder/contracts';
@@ -124,6 +125,7 @@ export const setupDB = (opts: {
   databaseKey: string;
   sessionId?: string;
   workspaceId?: string;
+  loadSampleData?: boolean;
 }): Promise<void> => {
   const task = dbSetupQueue.then(() => performSetup(opts));
   // Swallow the error here so a failed setup doesn't block the next queued call;
@@ -140,6 +142,7 @@ const performSetup = async (opts: {
   databaseKey: string;
   sessionId?: string;
   workspaceId?: string;
+  loadSampleData?: boolean;
 }): Promise<void> => {
   const { sqliteConfig, createIfMissing = true, dbType, postgresConfig, databaseKey, sessionId, workspaceId } = opts;
   const resolvedKey = normalizeDatabaseKey(databaseKey);
@@ -170,6 +173,10 @@ const performSetup = async (opts: {
     const migrationResult = await runMigrations(newDb);
     if (migrationResult && !migrationResult.success) {
       throw new Error(migrationResult.message ?? 'error.failedMigration');
+    }
+
+    if (createIfMissing && opts.loadSampleData === true) {
+      await loadSampleData(newDb);
     }
 
     if (sessionId) {

@@ -348,7 +348,12 @@
     "serverDesc": "Connects to a PostgreSQL database on a server you control.",
     "title": "Open or start a database",
     "titleServer": "Set up connection and create a database",
-    "titleWeb": "Where should your invoices live?"
+    "titleWeb": "Where should your invoices live?",
+    "loadSampleData": "Load sample data",
+    "loadSampleDataHelp": "Adds a playful example business, clients, invoices and quotes so you can explore reports and layouts. You can delete them later.",
+    "sampleDataTitle": "Create database",
+    "sampleDataPrompt": "Choose whether to start with sample data or an empty database.",
+    "createDatabase": "Create"
   },
   "error": {
     "connectionFailed": "Connection failed",
@@ -835,5 +840,15 @@
       "noInvoicesText": "Units who do not have invoices"
     },
     "noItem": "Selected a unit to view details."
+  },
+  "onboarding": {
+    "checklistTitle": "Your first invoice",
+    "checklistIntro": "Three short steps to raise your first invoice.",
+    "stepBusiness": "Add your business details",
+    "stepClient": "Add a client",
+    "stepInvoice": "Create and save your first invoice",
+    "stepDone": "Done",
+    "stepTodo": "Not done yet",
+    "go": "Go"
   }
 }

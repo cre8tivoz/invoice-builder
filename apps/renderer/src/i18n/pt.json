@@ -348,7 +348,12 @@
     "serverDesc": "Conecta a um banco PostgreSQL em um servidor que você controla.",
     "title": "Abrir ou criar um banco de dados",
     "titleServer": "Configurar conexão e criar um banco de dados",
-    "titleWeb": "Onde guardar suas faturas?"
+    "titleWeb": "Onde guardar suas faturas?",
+    "loadSampleData": "Carregar dados de exemplo",
+    "loadSampleDataHelp": "Adiciona uma empresa, clientes, faturas e orçamentos de exemplo para explorar já os relatórios e os layouts. Pode eliminá-los mais tarde.",
+    "sampleDataTitle": "Criar base de dados",
+    "sampleDataPrompt": "Escolha se quer começar com dados de exemplo ou com uma base de dados vazia.",
+    "createDatabase": "Criar"
   },
   "error": {
     "connectionFailed": "Falha na conexão",
@@ -835,5 +840,15 @@
       "noInvoicesText": "Unidades que não têm faturas"
     },
     "noItem": "Selecione uma unidade para ver os detalhes."
+  },
+  "onboarding": {
+    "checklistTitle": "A sua primeira fatura",
+    "checklistIntro": "Três passos curtos para emitir a sua primeira fatura.",
+    "stepBusiness": "Adicione os dados da sua empresa",
+    "stepClient": "Adicione um cliente",
+    "stepInvoice": "Crie e guarde a sua primeira fatura",
+    "stepDone": "Concluído",
+    "stepTodo": "Ainda por fazer",
+    "go": "Ir"
   }
 }

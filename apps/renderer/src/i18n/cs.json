@@ -348,7 +348,12 @@
     "serverDesc": "Připojí se k databázi PostgreSQL na serveru, který spravujete.",
     "title": "Otevřít nebo vytvořit databázi",
     "titleServer": "Nastavit připojení a vytvořit databázi",
-    "titleWeb": "Kam má faktury ukládat?"
+    "titleWeb": "Kam má faktury ukládat?",
+    "loadSampleData": "Načíst ukázková data",
+    "loadSampleDataHelp": "Přidá hravou ukázkovou firmu, klienty, faktury a nabídky, abyste si mohli hned prohlédnout přehledy a rozvržení. Později je můžete smazat.",
+    "sampleDataTitle": "Vytvořit databázi",
+    "sampleDataPrompt": "Vyberte, zda začít s ukázkovými daty, nebo s prázdnou databází.",
+    "createDatabase": "Vytvořit"
   },
   "error": {
     "connectionFailed": "Připojení selhalo",
@@ -834,5 +839,15 @@
       "noInvoicesText": "Jednotky, které nemají faktury"
     },
     "noItem": "Vyberte jednotku pro zobrazení podrobností."
+  },
+  "onboarding": {
+    "checklistTitle": "Vaše první faktura",
+    "checklistIntro": "Tři krátké kroky k vystavení první faktury.",
+    "stepBusiness": "Přidejte údaje o své firmě",
+    "stepClient": "Přidejte klienta",
+    "stepInvoice": "Vytvořte a uložte první fakturu",
+    "stepDone": "Hotovo",
+    "stepTodo": "Zatím nehotovo",
+    "go": "Přejít"
   }
 }

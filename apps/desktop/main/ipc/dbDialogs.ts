@@ -47,7 +47,13 @@ export const initDBDialogsHandlers = (dbName: string) => {
     IpcChannel.initializeDb,
     async (
       event,
-      opts: { fullPath?: string; dbType: DatabaseType; mode?: DBInitType; postgresConfig?: PostgresConfig }
+      opts: {
+        fullPath?: string;
+        dbType: DatabaseType;
+        mode?: DBInitType;
+        postgresConfig?: PostgresConfig;
+        loadSampleData?: boolean;
+      }
     ) => {
       try {
         const createIfMissing = opts.mode === DBInitType.create || typeof opts.mode === 'undefined';
@@ -57,7 +63,8 @@ export const initDBDialogsHandlers = (dbName: string) => {
           dbType: opts.dbType,
           createIfMissing,
           windowId: event.sender.id,
-          postgresConfig: opts.postgresConfig
+          postgresConfig: opts.postgresConfig,
+          loadSampleData: opts.loadSampleData === true
         });
         return { success: true };
       } catch (error) {

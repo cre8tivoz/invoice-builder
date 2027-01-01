@@ -3,17 +3,19 @@ import { useEffect, useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ModalAppBar } from '../../../shared/components/layout/modalAppBar/ModalAppBar';
 import { validators } from '../../../shared/utils/validatorFunctions';
+import { SampleDataOption } from '../SampleDataOption';
 
 interface Props {
   isOpen: boolean;
   onCancel?: () => void;
-  onSave?: (name: string) => void;
+  onSave?: (name: string, loadSampleData: boolean) => void;
 }
 export const NameSetter: FC<Props> = ({ isOpen, onCancel = () => {}, onSave = () => {} }) => {
   const { t } = useTranslation();
   const [isFormValid, setIsFormValid] = useState(true);
   const [name, setName] = useState<string>('');
   const [nameError, setNameErrors] = useState(false);
+  const [loadSampleData, setLoadSampleData] = useState(false);
 
   useEffect(() => {
     const valid = name.trim() !== '' && !nameError;
@@ -30,7 +32,7 @@ export const NameSetter: FC<Props> = ({ isOpen, onCancel = () => {}, onSave = ()
         formData={name}
         onClose={onCancel}
         onSave={data => {
-          onSave(data as string);
+          onSave(data as string, loadSampleData);
         }}
       />
       <DialogContent sx={{ minWidth: '300px' }}>
@@ -49,6 +51,7 @@ export const NameSetter: FC<Props> = ({ isOpen, onCancel = () => {}, onSave = ()
             }
           }}
         />
+        <SampleDataOption checked={loadSampleData} onChange={setLoadSampleData} />
       </DialogContent>
     </Dialog>
   );

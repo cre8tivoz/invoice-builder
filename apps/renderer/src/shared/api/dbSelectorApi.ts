@@ -14,6 +14,7 @@ export interface InitializeDatabaseArgs {
   mode?: DBInitType;
   dbType: DatabaseType;
   postgresConfig?: PostgresConfig;
+  loadSampleData?: boolean;
 }
 
 type DBSelectorBaseQueryArgs =

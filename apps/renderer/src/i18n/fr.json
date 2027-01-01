@@ -348,7 +348,12 @@
     "serverDesc": "Se connecte à une base PostgreSQL sur un serveur que vous gérez.",
     "title": "Ouvrir ou créer une base de données",
     "titleServer": "Configurer la connexion et créer une base de données",
-    "titleWeb": "Où ranger vos factures ?"
+    "titleWeb": "Où ranger vos factures ?",
+    "loadSampleData": "Charger des données d’exemple",
+    "loadSampleDataHelp": "Ajoute une entreprise, des clients, des factures et des devis d’exemple pour explorer tout de suite les rapports et les mises en page. Vous pourrez les supprimer plus tard.",
+    "sampleDataTitle": "Créer la base de données",
+    "sampleDataPrompt": "Choisissez de commencer avec des données d’exemple ou avec une base de données vide.",
+    "createDatabase": "Créer"
   },
   "error": {
     "connectionFailed": "Connexion échouée",
@@ -835,5 +840,15 @@
       "noInvoicesText": "Unités n’ayant pas de factures"
     },
     "noItem": "Sélectionnez une unité pour afficher les détails."
+  },
+  "onboarding": {
+    "checklistTitle": "Votre première facture",
+    "checklistIntro": "Trois petites étapes pour établir votre première facture.",
+    "stepBusiness": "Ajoutez les informations de votre entreprise",
+    "stepClient": "Ajoutez un client",
+    "stepInvoice": "Créez et enregistrez votre première facture",
+    "stepDone": "Terminé",
+    "stepTodo": "Pas encore fait",
+    "go": "Aller"
   }
 }

@@ -1,4 +1,5 @@
 import type { IpcMainInvokeEvent } from 'electron';
+import { loadSampleData } from '@invoice-builder/core/db/sampleData';
 import { initInitialData, initSchema, openPostgreSql, openSqlLite } from '@invoice-builder/core/db/setup';
 import type { PostgresConfig } from '@invoice-builder/contracts';
 import { DatabaseType } from '@invoice-builder/contracts';
@@ -22,6 +23,7 @@ const setupDB = async (opts: {
   postgresConfig?: PostgresConfig;
   sqliteConfig?: SqLiteConfig;
   windowId: number;
+  loadSampleData?: boolean;
 }) => {
   const { sqliteConfig, createIfMissing = true, windowId, dbType, postgresConfig } = opts;
   const currentDatabase = databases.get(windowId);
@@ -51,6 +53,10 @@ const setupDB = async (opts: {
   const migrationResult = await runMigrations(database);
   if (migrationResult && !migrationResult.success) {
     throw new Error(migrationResult.message ?? 'error.failedMigration');
+  }
+
+  if (createIfMissing && opts.loadSampleData === true) {
+    await loadSampleData(database);
   }
 
   databases.set(windowId, database);

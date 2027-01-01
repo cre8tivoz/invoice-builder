@@ -78,7 +78,8 @@ export const initDatabaseController = (app: Express) => {
         postgresConfig: postgresConfig,
         databaseKey,
         sessionId: sessionToken,
-        workspaceId: selectedWorkspaceId
+        workspaceId: selectedWorkspaceId,
+        loadSampleData: req.body?.loadSampleData === true
       });
       res.cookie(sessionCookieName, sessionToken, {
         httpOnly: true,
