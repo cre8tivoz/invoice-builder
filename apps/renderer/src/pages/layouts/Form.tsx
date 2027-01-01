@@ -1,5 +1,5 @@
 import Editor, { loader } from '@monaco-editor/react';
-import { Button, FormControlLabel, Grid, Stack, Switch, Tab, Tabs, Typography, useTheme } from '@mui/material';
+import { Box, Button, FormControlLabel, Grid, Stack, Switch, Tab, Tabs, Typography, useTheme } from '@mui/material';
 import * as monaco from 'monaco-editor';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,7 @@ import '../../shared/utils/monacoEnvironment';
 import { LayoutBuilder } from './LayoutBuilder';
 import { upgradeLayoutToV2 } from '../../shared/utils/visualBuilderV2';
 import { LayoutBuilderPreview } from './LayoutBuilderPreview';
+import { LayoutEditorPreviewPane } from './LayoutEditorPreviewPane';
 
 loader.config({ monaco });
 
@@ -51,6 +52,9 @@ export const Form = ({
   const initialFormRef = useRef<LayoutFormData | undefined>(undefined);
   const schemaInputRef = useRef<HTMLInputElement>(null);
   const editorContainerRef = useRef<HTMLDivElement>(null);
+  // The JSON editor's own column: it changes width when the inline preview is
+  // shown or hidden, without the header or the window changing size.
+  const editorColumnRef = useRef<HTMLDivElement>(null);
   const [tab, setTab] = useState<'visual' | 'json'>('visual');
   const [uploadErrors, setUploadErrors] = useState<string[]>([]);
   const [builderValid, setBuilderValid] = useState(true);
@@ -107,6 +111,7 @@ export const Form = ({
     const layoutEditor = () => editor.layout();
     const resizeObserver = new ResizeObserver(layoutEditor);
     resizeObserver.observe(container);
+    if (editorColumnRef.current) resizeObserver.observe(editorColumnRef.current);
     window.addEventListener('resize', layoutEditor);
     const frame = requestAnimationFrame(layoutEditor);
     return () => {
@@ -159,47 +164,68 @@ export const Form = ({
           </Typography>
         </Grid>
       ))}
-      {tab === 'visual' ? (
-        <Grid size={12}>
-          <LayoutBuilder
-            schema={form.schema}
-            onSchemaChange={schema => update('schema', schema)}
-            onValidityChange={setBuilderValid}
-            t={t}
+      <Grid size={12}>
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: { xs: 'column', lg: 'row' },
+            gap: 2,
+            alignItems: 'flex-start'
+          }}
+        >
+          <Grid container spacing={2} sx={{ flex: '1 1 0', minWidth: 0, width: '100%' }}>
+            {tab === 'visual' ? (
+              <Grid size={12}>
+                <LayoutBuilder
+                  schema={form.schema}
+                  onSchemaChange={schema => update('schema', schema)}
+                  onValidityChange={setBuilderValid}
+                  t={t}
+                />
+              </Grid>
+            ) : (
+              <Grid size={12}>
+                <Editor
+                  wrapperProps={{ ref: editorColumnRef }}
+                  onMount={setEditor}
+                  height="600px"
+                  defaultLanguage="json"
+                  theme={theme.palette.mode === 'dark' ? 'vs-dark' : 'vs'}
+                  value={form.schema}
+                  onChange={value => update('schema', value ?? '')}
+                  options={{
+                    automaticLayout: false,
+                    fontSize: 14,
+                    minimap: { enabled: false },
+                    readOnly: true,
+                    readOnlyMessage: { value: t('layouts.readOnlySchema') },
+                    scrollBeyondLastLine: false,
+                    tabSize: 2
+                  }}
+                />
+                {hasSchemaInput &&
+                  schemaResult.errors.map(error => (
+                    <Typography
+                      key={`${error.path}-${error.message}`}
+                      color="error"
+                      variant="caption"
+                      sx={{ display: 'block' }}
+                    >
+                      {error.path}: {t(error.message, error.params)}
+                    </Typography>
+                  ))}
+              </Grid>
+            )}
+          </Grid>
+          <LayoutEditorPreviewPane
+            schema={
+              hasSchemaInput && schemaResult.errors.length === 0
+                ? (schemaResult.schema as LayoutSchemaAny | undefined)
+                : undefined
+            }
           />
-        </Grid>
-      ) : (
-        <Grid size={12}>
-          <Editor
-            onMount={setEditor}
-            height="600px"
-            defaultLanguage="json"
-            theme={theme.palette.mode === 'dark' ? 'vs-dark' : 'vs'}
-            value={form.schema}
-            onChange={value => update('schema', value ?? '')}
-            options={{
-              automaticLayout: false,
-              fontSize: 14,
-              minimap: { enabled: false },
-              readOnly: true,
-              readOnlyMessage: { value: t('layouts.readOnlySchema') },
-              scrollBeyondLastLine: false,
-              tabSize: 2
-            }}
-          />
-          {hasSchemaInput &&
-            schemaResult.errors.map(error => (
-              <Typography
-                key={`${error.path}-${error.message}`}
-                color="error"
-                variant="caption"
-                sx={{ display: 'block' }}
-              >
-                {error.path}: {t(error.message, error.params)}
-              </Typography>
-            ))}
-        </Grid>
-      )}
+        </Box>
+      </Grid>
       <Grid size={12}>
         <FormControlLabel
           control={<Switch checked={form.isArchived} onChange={event => update('isArchived', event.target.checked)} />}
