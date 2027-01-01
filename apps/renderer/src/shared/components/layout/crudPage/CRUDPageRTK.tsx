@@ -39,6 +39,7 @@ import { BottomFilterSheet } from '../../modals/bottomFilterSheet/BottomFilterSh
 import { Confirmation } from '../../modals/confirmation';
 import { Content } from '../content/Content';
 import { PageAppBar } from '../pageAppBar/PageAppBar';
+import { centredRowSx, cornerFabSx, flexGrowSx, fullHeightPageSx, sectionTitleSx } from '../theme/styleTokens';
 
 type SortOption<T> = CustomOption<keyof T, T>;
 
@@ -547,18 +548,11 @@ export const CRUDPageRTK = <T, TAdd, TUpdate>(props: Props<T, TAdd, TUpdate>) =>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, height: '100%', overflow: 'auto' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           {leftTitle && (
-            <Typography
-              variant="h5"
-              noWrap
-              component="div"
-              sx={{
-                color: theme.palette.secondary.main
-              }}
-            >
+            <Typography variant="h5" noWrap component="div" sx={sectionTitleSx}>
               {leftTitle}
             </Typography>
           )}
-          <Box sx={{ flexGrow: 1 }} />
+          <Box sx={flexGrowSx} />
           {showExcelButtons() && (
             <ImportExportButton
               onExport={onExportToExcel}
@@ -606,14 +600,7 @@ export const CRUDPageRTK = <T, TAdd, TUpdate>(props: Props<T, TAdd, TUpdate>) =>
             />
           </Box>
           {persistentFilters.length > 0 && (
-            <Box
-              sx={{
-                display: 'flex',
-                flexDirection: 'row',
-                gap: 1,
-                alignItems: 'center'
-              }}
-            >
+            <Box sx={centredRowSx}>
               {activeFilters.map(filterItem => {
                 return (
                   <Chip
@@ -653,7 +640,7 @@ export const CRUDPageRTK = <T, TAdd, TUpdate>(props: Props<T, TAdd, TUpdate>) =>
 
         {paginatedItems.map(item => renderListItem(item, selectedItem, onEdit, onDelete))}
 
-        <Box sx={{ flexGrow: 1 }} />
+        <Box sx={flexGrowSx} />
 
         {filteredItems.length > itemsPerPage && (
           <Stack sx={{ spacing: 2, alignItems: 'center' }}>
@@ -683,12 +670,7 @@ export const CRUDPageRTK = <T, TAdd, TUpdate>(props: Props<T, TAdd, TUpdate>) =>
                 onAdd();
               }
             }}
-            sx={{
-              position: 'absolute',
-              bottom: 20,
-              right: 20,
-              zIndex: 1000
-            }}
+            sx={cornerFabSx}
           >
             <AddIcon />
           </Fab>
@@ -706,12 +688,7 @@ export const CRUDPageRTK = <T, TAdd, TUpdate>(props: Props<T, TAdd, TUpdate>) =>
         text={t('common.confirmDelete')}
       />
 
-      <Grid
-        container
-        component="div"
-        spacing={2}
-        sx={{ height: '100%', justifyContent: 'center', alignItems: 'stretch' }}
-      >
+      <Grid container component="div" spacing={2} sx={fullHeightPageSx}>
         {!showRightSide && leftColumn}
         {showRightSide && (
           <>

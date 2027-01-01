@@ -23,6 +23,13 @@ import { InvoiceType } from '@invoice-builder/contracts';
 
 import { useAppSelector } from '../../../../state/configureStore';
 import { selectSettings } from '../../../../state/pageSlice';
+import {
+  menuActionIconSx,
+  menuActionRowSx,
+  noMarginSx,
+  noPaddingSx,
+  semiboldEllipsisSx
+} from '../../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   isOpen: boolean;
@@ -97,97 +104,55 @@ const MoreActionDropdownComponent: FC<Props> = ({
           />
           <Box>
             {showMakeInvoice && (
-              <ListItemButton
-                onClick={onMakeInvoice}
-                sx={{
-                  width: '100%',
-                  borderRadius: 1,
-                  display: 'flex',
-                  justifyContent: 'start',
-                  alignItems: 'start',
-                  flexDirection: 'column'
-                }}
-              >
-                <ListItem sx={{ p: 0 }}>
-                  <ListItemIcon sx={{ minWidth: 'auto', mr: 1 }}>
+              <ListItemButton onClick={onMakeInvoice} sx={menuActionRowSx}>
+                <ListItem sx={noPaddingSx}>
+                  <ListItemIcon sx={menuActionIconSx}>
                     <AddCircleIcon />
                   </ListItemIcon>
                   <ListItemText
                     primary={
-                      <Typography
-                        component="div"
-                        variant="body1"
-                        sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                      >
+                      <Typography component="div" variant="body1" sx={semiboldEllipsisSx}>
                         {t('common.makeInvoice')}
                       </Typography>
                     }
                     disableTypography
-                    sx={{ m: 0 }}
+                    sx={noMarginSx}
                     slotProps={{ primary: { sx: { fontWeight: 600, m: 0 } } }}
                   />
                 </ListItem>
               </ListItemButton>
             )}
-            <ListItemButton
-              onClick={onExportPDF}
-              sx={{
-                width: '100%',
-                borderRadius: 1,
-                display: 'flex',
-                justifyContent: 'start',
-                alignItems: 'start',
-                flexDirection: 'column'
-              }}
-            >
-              <ListItem sx={{ p: 0 }}>
-                <ListItemIcon sx={{ minWidth: 'auto', mr: 1 }}>
+            <ListItemButton onClick={onExportPDF} sx={menuActionRowSx}>
+              <ListItem sx={noPaddingSx}>
+                <ListItemIcon sx={menuActionIconSx}>
                   <PictureAsPdfIcon color="error" />
                 </ListItemIcon>
                 <ListItemText
                   primary={
-                    <Typography
-                      component="div"
-                      variant="body1"
-                      sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                    >
+                    <Typography component="div" variant="body1" sx={semiboldEllipsisSx}>
                       {t('common.exportPDF')}
                     </Typography>
                   }
                   disableTypography
-                  sx={{ m: 0 }}
+                  sx={noMarginSx}
                   slotProps={{ primary: { sx: { fontWeight: 600, m: 0 } } }}
                 />
               </ListItem>
             </ListItemButton>
             {storeSettings?.receiptPrintingOn && type === InvoiceType.invoice && (
-              <ListItemButton
-                onClick={onPrintReceipt}
-                sx={{
-                  width: '100%',
-                  borderRadius: 1,
-                  display: 'flex',
-                  justifyContent: 'start',
-                  alignItems: 'start',
-                  flexDirection: 'column'
-                }}
-              >
-                <ListItem sx={{ p: 0 }}>
-                  <ListItemIcon sx={{ minWidth: 'auto', mr: 1 }}>
+              <ListItemButton onClick={onPrintReceipt} sx={menuActionRowSx}>
+                <ListItem sx={noPaddingSx}>
+                  <ListItemIcon sx={menuActionIconSx}>
                     <PrintIcon color="primary" />
                   </ListItemIcon>
                   <ListItemText
                     primary={
-                      <Typography
-                        component="div"
-                        variant="body1"
-                        sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                      >
+                      <Typography component="div" variant="body1" sx={semiboldEllipsisSx}>
                         {t('common.printReceipt')}
                       </Typography>
                     }
                     disableTypography
-                    sx={{ m: 0 }}
+                    sx={noMarginSx}
                     slotProps={{ primary: { sx: { fontWeight: 600, m: 0 } } }}
                   />
                 </ListItem>
@@ -197,34 +162,19 @@ const MoreActionDropdownComponent: FC<Props> = ({
               <>
                 <Tooltip title={t('common.tooltipPDFXML')}>
                   <Box>
-                    <ListItemButton
-                      onClick={onExportPDFUBL}
-                      disabled={!isPDFReady}
-                      sx={{
-                        width: '100%',
-                        borderRadius: 1,
-                        display: 'flex',
-                        justifyContent: 'start',
-                        alignItems: 'start',
-                        flexDirection: 'column'
-                      }}
-                    >
-                      <ListItem sx={{ p: 0 }}>
-                        <ListItemIcon sx={{ minWidth: 'auto', mr: 1 }}>
+                    <ListItemButton onClick={onExportPDFUBL} disabled={!isPDFReady} sx={menuActionRowSx}>
+                      <ListItem sx={noPaddingSx}>
+                        <ListItemIcon sx={menuActionIconSx}>
                           <PictureAsPdfIcon color="error" />
                         </ListItemIcon>
                         <ListItemText
                           primary={
-                            <Typography
-                              component="div"
-                              variant="body1"
-                              sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                            >
+                            <Typography component="div" variant="body1" sx={semiboldEllipsisSx}>
                               {t('common.exportPDFEmbeddedUBL')}
                             </Typography>
                           }
                           disableTypography
-                          sx={{ m: 0 }}
+                          sx={noMarginSx}
                           slotProps={{ primary: { sx: { fontWeight: 600, m: 0 } } }}
                         />
                       </ListItem>
@@ -233,34 +183,19 @@ const MoreActionDropdownComponent: FC<Props> = ({
                 </Tooltip>
                 <Tooltip title={t('common.tooltipXML')}>
                   <Box>
-                    <ListItemButton
-                      onClick={onExportUBLXML}
-                      disabled={!isPDFReady}
-                      sx={{
-                        width: '100%',
-                        borderRadius: 1,
-                        display: 'flex',
-                        justifyContent: 'start',
-                        alignItems: 'start',
-                        flexDirection: 'column'
-                      }}
-                    >
-                      <ListItem sx={{ p: 0 }}>
-                        <ListItemIcon sx={{ minWidth: 'auto', mr: 1 }}>
+                    <ListItemButton onClick={onExportUBLXML} disabled={!isPDFReady} sx={menuActionRowSx}>
+                      <ListItem sx={noPaddingSx}>
+                        <ListItemIcon sx={menuActionIconSx}>
                           <CodeIcon color="primary" />
                         </ListItemIcon>
                         <ListItemText
                           primary={
-                            <Typography
-                              component="div"
-                              variant="body1"
-                              sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                            >
+                            <Typography component="div" variant="body1" sx={semiboldEllipsisSx}>
                               {t('common.exportUBLXML')}
                             </Typography>
                           }
                           disableTypography
-                          sx={{ m: 0 }}
+                          sx={noMarginSx}
                           slotProps={{ primary: { sx: { fontWeight: 600, m: 0 } } }}
                         />
                       </ListItem>
@@ -273,34 +208,19 @@ const MoreActionDropdownComponent: FC<Props> = ({
               <>
                 <Tooltip title={t('common.tooltipXML')}>
                   <Box>
-                    <ListItemButton
-                      onClick={onExportXRechnungXML}
-                      disabled={!isPDFReady}
-                      sx={{
-                        width: '100%',
-                        borderRadius: 1,
-                        display: 'flex',
-                        justifyContent: 'start',
-                        alignItems: 'start',
-                        flexDirection: 'column'
-                      }}
-                    >
-                      <ListItem sx={{ p: 0 }}>
-                        <ListItemIcon sx={{ minWidth: 'auto', mr: 1 }}>
+                    <ListItemButton onClick={onExportXRechnungXML} disabled={!isPDFReady} sx={menuActionRowSx}>
+                      <ListItem sx={noPaddingSx}>
+                        <ListItemIcon sx={menuActionIconSx}>
                           <CodeIcon color="primary" />
                         </ListItemIcon>
                         <ListItemText
                           primary={
-                            <Typography
-                              component="div"
-                              variant="body1"
-                              sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                            >
+                            <Typography component="div" variant="body1" sx={semiboldEllipsisSx}>
                               {t('common.exportXRechnungXML')}
                             </Typography>
                           }
                           disableTypography
-                          sx={{ m: 0 }}
+                          sx={noMarginSx}
                           slotProps={{ primary: { sx: { fontWeight: 600, m: 0 } } }}
                         />
                       </ListItem>
@@ -310,66 +230,38 @@ const MoreActionDropdownComponent: FC<Props> = ({
               </>
             )}
             {showDuplicate && (
-              <ListItemButton
-                onClick={onDuplicate}
-                sx={{
-                  width: '100%',
-                  borderRadius: 1,
-                  display: 'flex',
-                  justifyContent: 'start',
-                  alignItems: 'start',
-                  flexDirection: 'column'
-                }}
-              >
-                <ListItem sx={{ p: 0 }}>
-                  <ListItemIcon sx={{ minWidth: 'auto', mr: 1 }}>
+              <ListItemButton onClick={onDuplicate} sx={menuActionRowSx}>
+                <ListItem sx={noPaddingSx}>
+                  <ListItemIcon sx={menuActionIconSx}>
                     <FileCopyIcon color="primary" />
                   </ListItemIcon>
                   <ListItemText
                     primary={
-                      <Typography
-                        component="div"
-                        variant="body1"
-                        sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                      >
+                      <Typography component="div" variant="body1" sx={semiboldEllipsisSx}>
                         {t('common.duplicate')}
                       </Typography>
                     }
                     disableTypography
-                    sx={{ m: 0 }}
+                    sx={noMarginSx}
                     slotProps={{ primary: { sx: { fontWeight: 600, m: 0 } } }}
                   />
                 </ListItem>
               </ListItemButton>
             )}
             {showDelete && (
-              <ListItemButton
-                onClick={onDelete}
-                sx={{
-                  width: '100%',
-                  borderRadius: 1,
-                  display: 'flex',
-                  justifyContent: 'start',
-                  alignItems: 'start',
-                  flexDirection: 'column'
-                }}
-              >
-                <ListItem sx={{ p: 0 }}>
-                  <ListItemIcon sx={{ minWidth: 'auto', mr: 1 }}>
+              <ListItemButton onClick={onDelete} sx={menuActionRowSx}>
+                <ListItem sx={noPaddingSx}>
+                  <ListItemIcon sx={menuActionIconSx}>
                     <DeleteIcon color="error" />
                   </ListItemIcon>
                   <ListItemText
                     primary={
-                      <Typography
-                        component="div"
-                        variant="body1"
-                        sx={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                      >
+                      <Typography component="div" variant="body1" sx={semiboldEllipsisSx}>
                         {t('ariaLabel.delete')}
                       </Typography>
                     }
                     disableTypography
-                    sx={{ m: 0 }}
+                    sx={noMarginSx}
                     slotProps={{ primary: { sx: { fontWeight: 600, m: 0 } } }}
                   />
                 </ListItem>

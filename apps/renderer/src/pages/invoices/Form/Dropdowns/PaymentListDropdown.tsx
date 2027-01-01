@@ -23,6 +23,12 @@ import { formatDate } from '@invoice-builder/pdf/formatFunctions';
 import { getPaidData } from '@invoice-builder/pdf/invoiceFunctions';
 import { useAppSelector } from '../../../../state/configureStore';
 import { selectSettings } from '../../../../state/pageSlice';
+import {
+  cornerFabSx,
+  dialogFieldSx,
+  mediumEllipsisSx,
+  noMarginSx
+} from '../../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   isOpen: boolean;
@@ -85,7 +91,7 @@ const PaymentListDropdownComponent: FC<Props> = ({
           }
         }}
       >
-        <Box sx={{ mb: 2 }}>
+        <Box sx={dialogFieldSx}>
           <PageHeader
             title={t('invoices.payments')}
             showBack={false}
@@ -181,24 +187,18 @@ const PaymentListDropdownComponent: FC<Props> = ({
                   }
                   secondary={
                     <>
-                      <Typography
-                        variant="body2"
-                        sx={{ fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                      >
+                      <Typography variant="body2" sx={mediumEllipsisSx}>
                         {paymentMethod}
                       </Typography>
                       {notes && (
-                        <Typography
-                          variant="body2"
-                          sx={{ fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                        >
+                        <Typography variant="body2" sx={mediumEllipsisSx}>
                           {notes}
                         </Typography>
                       )}
                     </>
                   }
                   disableTypography
-                  sx={{ m: 0 }}
+                  sx={noMarginSx}
                   slotProps={{ primary: { sx: { fontWeight: 500, m: 0 } } }}
                 />
                 <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'end' }}>
@@ -221,17 +221,7 @@ const PaymentListDropdownComponent: FC<Props> = ({
             );
           })}
           <Tooltip title={t('ariaLabel.add')}>
-            <Fab
-              color="primary"
-              aria-label={t('ariaLabel.add')}
-              onClick={onAdd}
-              sx={{
-                position: 'absolute',
-                bottom: 20,
-                right: 20,
-                zIndex: 1000
-              }}
-            >
+            <Fab color="primary" aria-label={t('ariaLabel.add')} onClick={onAdd} sx={cornerFabSx}>
               <AddIcon />
             </Fab>
           </Tooltip>

@@ -20,7 +20,7 @@ import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
 import ShareIcon from '@mui/icons-material/Share';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
 import UploadFileIcon from '@mui/icons-material/UploadFile';
-import { Box, Card, CardContent, Grid, Typography, useTheme } from '@mui/material';
+import { Box, Card, CardContent, Grid, Typography } from '@mui/material';
 import { useContext, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getApi, isWebMode } from '../../../shared/api/restApi';
@@ -30,6 +30,7 @@ import { MenuItemSettings } from '../../../shared/enums/menuItemSettings';
 import { Themes } from '../../../shared/enums/themes';
 import { useAppDispatch, useAppSelector } from '../../../state/configureStore';
 import { selectSettings, selectUpdateMessage, setUpdateMessage } from '../../../state/pageSlice';
+import { sectionTitleSx } from '../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   onSelected?: (key: MenuItemSettings | undefined) => void;
@@ -61,7 +62,6 @@ export const Menu: FC<Props> = ({
 }) => {
   const { mode, toggleMode } = useContext(ThemeContext);
   const { t } = useTranslation();
-  const theme = useTheme();
   const storeSettings = useAppSelector(selectSettings);
   const updateMessage = useAppSelector(selectUpdateMessage);
   const dispatch = useAppDispatch();
@@ -333,14 +333,7 @@ export const Menu: FC<Props> = ({
     <>
       <Grid size={{ xs: 12, md: 4 }} component="div" sx={{ position: 'relative', height: '100%', overflow: 'auto' }}>
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 2 }}>
-          <Typography
-            variant="h5"
-            noWrap
-            component="div"
-            sx={{
-              color: theme.palette.secondary.main
-            }}
-          >
+          <Typography variant="h5" noWrap component="div" sx={sectionTitleSx}>
             {t('menuItems.settings')}
           </Typography>
           <Card>

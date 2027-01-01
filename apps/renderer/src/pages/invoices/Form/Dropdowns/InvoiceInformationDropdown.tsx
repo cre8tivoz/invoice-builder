@@ -12,6 +12,7 @@ import type { InvoiceInfo } from '../../../../shared/types/invoice';
 import { validators } from '../../../../shared/utils/validatorFunctions';
 import { useAppDispatch, useAppSelector } from '../../../../state/configureStore';
 import { addToast, disableLoadingCursor, enableLoadingCursor, selectSettings } from '../../../../state/pageSlice';
+import { dialogFieldSx } from '../../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   isOpen: boolean;
@@ -145,7 +146,7 @@ const InvoiceInformationDropdownComponent: FC<Props> = ({ isOpen, onClose, onOpe
           }
         }}
       >
-        <Box sx={{ mb: 2 }}>
+        <Box sx={dialogFieldSx}>
           <PageHeader
             title={
               information.invoiceType === InvoiceType.quotation ? t('invoices.quoteInfo') : t('invoices.invoiceInfo')

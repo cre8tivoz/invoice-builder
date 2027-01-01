@@ -11,6 +11,7 @@ import { generateClientShortName } from '../../../../shared/utils/clientFunction
 import { validators } from '../../../../shared/utils/validatorFunctions';
 import { useAppDispatch } from '../../../../state/configureStore';
 import { addToast } from '../../../../state/pageSlice';
+import { dialogContentSx } from '../../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   isOpen: boolean;
@@ -106,7 +107,7 @@ const ClientQuickAddModalComponent: FC<Props> = ({ isOpen, onCancel = () => {}, 
         onClose={handleCancel}
         onSave={handleSave}
       />
-      <DialogContent sx={{ minWidth: '300px' }}>
+      <DialogContent sx={dialogContentSx}>
         <Grid container spacing={2}>
           <Grid size={{ xs: 12 }}>
             <TextField

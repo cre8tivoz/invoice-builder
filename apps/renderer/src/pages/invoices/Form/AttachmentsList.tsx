@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { UploadImage } from '../../../shared/components/inputs/uploadImage/UploadImage';
 import type { AttachmentForm } from '../../../shared/types/invoice';
 import { toDataUrl, toUint8Array } from '../../../shared/utils/dataUrlFunctions';
+import { fieldLabelSx, noMarginSx } from '../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   invoiceForm?: InvoiceFromData;
@@ -79,17 +80,13 @@ const AttachmentsListComponent: FC<Props> = ({ invoiceForm, onAttach, onClear })
                 <PhotoLibraryIcon fontSize="small" />
               </IconButton>
             </Tooltip>
-            <Typography
-              component="div"
-              variant="body1"
-              sx={{ fontWeight: 600, color: 'primary.main', overflow: 'hidden', textOverflow: 'ellipsis' }}
-            >
+            <Typography component="div" variant="body1" sx={fieldLabelSx}>
               {t('invoices.attachments').toUpperCase()}
             </Typography>
           </Box>
         }
         disableTypography
-        sx={{ m: 0 }}
+        sx={noMarginSx}
         slotProps={{ primary: { sx: { fontWeight: 500, m: 0 } } }}
       />
       <Box

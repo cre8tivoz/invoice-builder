@@ -6,6 +6,7 @@ import { PageHeader } from '../../../../shared/components/layout/pageHeader/Page
 import { validators } from '../../../../shared/utils/validatorFunctions';
 import { useAppSelector } from '../../../../state/configureStore';
 import { selectSettings } from '../../../../state/pageSlice';
+import { dialogFieldSx } from '../../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   isOpen: boolean;
@@ -56,7 +57,7 @@ const ShippingFeesDropdownComponent: FC<Props> = ({ isOpen, currShippingFee, onC
           }
         }}
       >
-        <Box sx={{ mb: 2 }}>
+        <Box sx={dialogFieldSx}>
           <PageHeader
             title={t('invoices.shippingFee')}
             showBack={false}

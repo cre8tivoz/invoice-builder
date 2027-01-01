@@ -5,6 +5,12 @@ import { Box, IconButton, ListItemButton, ListItemText, Tooltip, Typography } fr
 import { memo, useCallback, useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NoteDropdown } from './Dropdowns/NoteDropdown';
+import {
+  fieldLabelSx,
+  fieldRowColumnSx,
+  mediumEllipsisSx,
+  noMarginSx
+} from '../../../shared/components/layout/theme/styleTokens';
 
 enum NoteFormType {
   customer,
@@ -80,18 +86,7 @@ const NotesSelectorComponent: FC<Props> = ({
             });
             handleOnOpen(setIsDropdownOpenNotes);
           }}
-          sx={{
-            pt: 2,
-            pb: 2,
-            pl: 2,
-            pr: 2,
-            width: '100%',
-            borderRadius: 1,
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'start',
-            flexDirection: 'column'
-          }}
+          sx={fieldRowColumnSx}
         >
           <Box
             sx={{
@@ -117,31 +112,18 @@ const NotesSelectorComponent: FC<Props> = ({
                       {note.icon}
                     </IconButton>
                   </Tooltip>
-                  <Typography
-                    component="div"
-                    variant="body1"
-                    sx={{
-                      fontWeight: 600,
-                      color: 'primary.main',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis'
-                    }}
-                  >
+                  <Typography component="div" variant="body1" sx={fieldLabelSx}>
                     {note.label.toUpperCase()}
                   </Typography>
                 </Box>
               }
               secondary={
-                <Typography
-                  component="div"
-                  variant="body2"
-                  sx={{ fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                >
+                <Typography component="div" variant="body2" sx={mediumEllipsisSx}>
                   {note.value}
                 </Typography>
               }
               disableTypography
-              sx={{ m: 0 }}
+              sx={noMarginSx}
               slotProps={{ primary: { sx: { fontWeight: 500, m: 0 } } }}
             />
           </Box>

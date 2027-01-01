@@ -6,6 +6,7 @@ import { InvoiceType } from '@invoice-builder/contracts';
 import { formatDate } from '@invoice-builder/pdf/formatFunctions';
 import { useAppSelector } from '../../../state/configureStore';
 import { selectSettings } from '../../../state/pageSlice';
+import { fieldLabelSx, fieldRowColumnSx, mediumEllipsisSx } from '../../../shared/components/layout/theme/styleTokens';
 
 interface Props {
   type: InvoiceType;
@@ -19,28 +20,10 @@ const InvoiceInformationSelectorComponent: FC<Props> = ({ type, invoiceForm, onE
 
   return (
     <Box sx={{ width: 'fit-content' }}>
-      <ListItemButton
-        onClick={onEdit}
-        sx={{
-          pt: 2,
-          pb: 2,
-          pl: 2,
-          pr: 2,
-          width: '100%',
-          borderRadius: 1,
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'start',
-          flexDirection: 'column'
-        }}
-      >
+      <ListItemButton onClick={onEdit} sx={fieldRowColumnSx}>
         <ListItemText
           primary={
-            <Typography
-              component="div"
-              variant="body1"
-              sx={{ fontWeight: 600, color: 'primary.main', overflow: 'hidden', textOverflow: 'ellipsis' }}
-            >
+            <Typography component="div" variant="body1" sx={fieldLabelSx}>
               {type === InvoiceType.quotation
                 ? t('invoices.quoteInfo').toUpperCase()
                 : t('invoices.invoiceInfo').toUpperCase()}{' '}
@@ -49,39 +32,23 @@ const InvoiceInformationSelectorComponent: FC<Props> = ({ type, invoiceForm, onE
           }
           secondary={
             <>
-              <Typography
-                component="div"
-                variant="body2"
-                sx={{ fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis' }}
-              >
+              <Typography component="div" variant="body2" sx={mediumEllipsisSx}>
                 {invoiceForm?.invoicePrefix}
                 {invoiceForm?.invoiceNumber}
                 {invoiceForm?.invoiceSuffix}
               </Typography>
               {storeSettings && invoiceForm?.issuedAt && (
-                <Typography
-                  component="div"
-                  variant="body2"
-                  sx={{ fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                >
+                <Typography component="div" variant="body2" sx={mediumEllipsisSx}>
                   {t('invoices.issuedAt', { date: formatDate(invoiceForm.issuedAt, storeSettings.dateFormat) })}
                 </Typography>
               )}
               {storeSettings && invoiceForm?.dueDate && (
-                <Typography
-                  component="div"
-                  variant="body2"
-                  sx={{ fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                >
+                <Typography component="div" variant="body2" sx={mediumEllipsisSx}>
                   {t('invoices.dueDateAt', { date: formatDate(invoiceForm.dueDate, storeSettings.dateFormat) })}
                 </Typography>
               )}
               {invoiceForm?.orderNumber?.trim() && (
-                <Typography
-                  component="div"
-                  variant="body2"
-                  sx={{ fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                >
+                <Typography component="div" variant="body2" sx={mediumEllipsisSx}>
                   {t('invoices.orderNumberAt', { orderNumber: invoiceForm.orderNumber.trim() })}
                 </Typography>
               )}
