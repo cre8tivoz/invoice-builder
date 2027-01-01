@@ -156,7 +156,7 @@ exports[`style tokens render identically > generic light-mobile > generic-select
 
 exports[`style tokens render identically > invoice list dark-desktop > invoicelist-archived-dark-desktop 1`] = `
 {
-  "sha256": "e19f825195a86d8b451e510e7a1eaaa2ab0871a27761a235fae94906d3e7f983",
+  "sha256": "298ea6beed62a0d58e68c10e66e4a32eea0961a83392b2f5956b6e9fa8445389",
   "surface": "invoicelist-archived-dark-desktop",
 }
 `;
@@ -170,7 +170,7 @@ exports[`style tokens render identically > invoice list dark-desktop > invoiceli
 
 exports[`style tokens render identically > invoice list dark-desktop > invoicelist-partial-dark-desktop 1`] = `
 {
-  "sha256": "e7f132709575ac7af7c9b5a2b0072632229d6ec041ac7c6a6b461a6ce8e3bb23",
+  "sha256": "c7c7336e82029213ee784a0cbfb1887b5a6f7b63a1de67cc69552564714307b4",
   "surface": "invoicelist-partial-dark-desktop",
 }
 `;
@@ -184,21 +184,21 @@ exports[`style tokens render identically > invoice list dark-desktop > invoiceli
 
 exports[`style tokens render identically > invoice list dark-desktop > invoicelist-selected-dark-desktop 1`] = `
 {
-  "sha256": "b2f48aea12184c0690b353dde9deb618159277e9ec73acb9f34e45fb5a708208",
+  "sha256": "265fef6854d05dfe596c41de09d06cf221b547513d98062518532ee603353944",
   "surface": "invoicelist-selected-dark-desktop",
 }
 `;
 
 exports[`style tokens render identically > invoice list dark-desktop > invoicelist-unpaid-dark-desktop 1`] = `
 {
-  "sha256": "7b5ade926ef599c37dab01fa4ad2d39ee54e5c55b3ceea020131bfa9880fdae9",
+  "sha256": "766bb2e4d0430f199ee3adad5e9a322c8ee5dc42cb577b8133f86e39ae413ab3",
   "surface": "invoicelist-unpaid-dark-desktop",
 }
 `;
 
 exports[`style tokens render identically > invoice list dark-mobile > invoicelist-archived-dark-mobile 1`] = `
 {
-  "sha256": "cfcd5dd879b039d5063a87589ce4f35c0ed2252ddaba5d12a067c2aa1e1ab6fe",
+  "sha256": "d185d9b09882d117810d1ffd8446fe4aa7eb0695ac8354c1e6551c4dfb899922",
   "surface": "invoicelist-archived-dark-mobile",
 }
 `;
@@ -212,7 +212,7 @@ exports[`style tokens render identically > invoice list dark-mobile > invoicelis
 
 exports[`style tokens render identically > invoice list dark-mobile > invoicelist-partial-dark-mobile 1`] = `
 {
-  "sha256": "05bdca3485c116ee4e1112d4824fd805dbd22eb4db9714f59165ba76589c2a75",
+  "sha256": "90a82cdf51041c754b351946605eda1c822294a453e5b384a767542b01e7500b",
   "surface": "invoicelist-partial-dark-mobile",
 }
 `;
@@ -226,21 +226,21 @@ exports[`style tokens render identically > invoice list dark-mobile > invoicelis
 
 exports[`style tokens render identically > invoice list dark-mobile > invoicelist-selected-dark-mobile 1`] = `
 {
-  "sha256": "d3bc2e59062706e8a6f00e1facffaef182711bfaa0f9617554af1010e3a02521",
+  "sha256": "83aa8f808f419f2531ff091ab16f67a9e83ef4c5f25d83e194e817b1f6f18067",
   "surface": "invoicelist-selected-dark-mobile",
 }
 `;
 
 exports[`style tokens render identically > invoice list dark-mobile > invoicelist-unpaid-dark-mobile 1`] = `
 {
-  "sha256": "f877262856f3017b640fced2457d754f17dec5837f7695f2484da7a71efc965a",
+  "sha256": "6dccddef7478d5ad961dff916cedcfb29ee627aec9a76d2941ad317e5b0cd542",
   "surface": "invoicelist-unpaid-dark-mobile",
 }
 `;
 
 exports[`style tokens render identically > invoice list light-desktop > invoicelist-archived-light-desktop 1`] = `
 {
-  "sha256": "c81d803c0f2388eefec083e2f9c69ab5e75fc25224d9629a5fdb1b5c44f5041c",
+  "sha256": "5e41ae198b0a3f56e2d5a3283540c197e55bf367c88c89a3c04f9c86ae7c9e14",
   "surface": "invoicelist-archived-light-desktop",
 }
 `;
@@ -254,7 +254,7 @@ exports[`style tokens render identically > invoice list light-desktop > invoicel
 
 exports[`style tokens render identically > invoice list light-desktop > invoicelist-partial-light-desktop 1`] = `
 {
-  "sha256": "b428e42917242ef8decf1556ce3187226f2f35f2a0e28e9a13c4d4513ba5c98d",
+  "sha256": "7f987383275cee865d3b99aee27ef9c7ea6ebaa94c47db6b3711f22ed92b8ae2",
   "surface": "invoicelist-partial-light-desktop",
 }
 `;
@@ -268,21 +268,21 @@ exports[`style tokens render identically > invoice list light-desktop > invoicel
 
 exports[`style tokens render identically > invoice list light-desktop > invoicelist-selected-light-desktop 1`] = `
 {
-  "sha256": "f384212c57b644ec0e22cf75184da4cfd11ce1487ee920d20382e992cb4a56ea",
+  "sha256": "a7c66f94118ddd0ca4eb52ddbd827599c5af0cf140859ad23126b150c995c417",
   "surface": "invoicelist-selected-light-desktop",
 }
 `;
 
 exports[`style tokens render identically > invoice list light-desktop > invoicelist-unpaid-light-desktop 1`] = `
 {
-  "sha256": "2429b72d1a320820f22c737751ff4491d79ff242e8f265dda828854e9a821ea4",
+  "sha256": "864440848385a3690531d815e644f509f73af1977d73f497ed797c65b03724c9",
   "surface": "invoicelist-unpaid-light-desktop",
 }
 `;
 
 exports[`style tokens render identically > invoice list light-mobile > invoicelist-archived-light-mobile 1`] = `
 {
-  "sha256": "e41b576456250ac9374f3f7e0267d560622e8483240f12713c5ce6d7f438e974",
+  "sha256": "4707a111157d39775c15dd657630e483318dcf25dbb0cba5d9e998d2b45c073b",
   "surface": "invoicelist-archived-light-mobile",
 }
 `;
@@ -296,7 +296,7 @@ exports[`style tokens render identically > invoice list light-mobile > invoiceli
 
 exports[`style tokens render identically > invoice list light-mobile > invoicelist-partial-light-mobile 1`] = `
 {
-  "sha256": "cab25b5103ab16985b57d12564383c7fa78c36ad5b5366fbab05046a492dc9f6",
+  "sha256": "3b7d30dc2307f35b327b17b19d0c721a0e130dcd39345121404a06ddf11e0ff4",
   "surface": "invoicelist-partial-light-mobile",
 }
 `;
@@ -310,14 +310,14 @@ exports[`style tokens render identically > invoice list light-mobile > invoiceli
 
 exports[`style tokens render identically > invoice list light-mobile > invoicelist-selected-light-mobile 1`] = `
 {
-  "sha256": "6963774f8f20fcc49e733f56d5ca5fd98b835d6b8e30c635ee698ecb9d67941b",
+  "sha256": "e4f6c8bdd02165e7fc43e23e10fb1ec21ba7afcd211726893102aee27723152c",
   "surface": "invoicelist-selected-light-mobile",
 }
 `;
 
 exports[`style tokens render identically > invoice list light-mobile > invoicelist-unpaid-light-mobile 1`] = `
 {
-  "sha256": "f3f3f7c17ac28378ec5013be5161ae9388e5e2563de9f34e8e6128d9dc6e9943",
+  "sha256": "6b375d91fead963fa2a45da327c02ff4b943d2807ac6c10ec5263eb3bf378727",
   "surface": "invoicelist-unpaid-light-mobile",
 }
 `;

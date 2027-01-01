@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { describe, beforeAll, it, expect, vi } from 'vitest';
+import { describe, beforeAll, afterAll, it, expect, vi } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { I18nextProvider } from 'react-i18next';
@@ -28,6 +28,15 @@ vi.mock('react-signature-canvas', () => ({ default: () => <div data-testid="sign
 vi.mock('../../../../../shared/api/restApi', () => ({ getApi: vi.fn(), isWebMode: () => true }));
 
 let desktop = true;
+// The invoice list shows how many days are left until the due date, counted from
+// today, so pin the clock to keep the recorded digests the same on any day.
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 5, 12));
+});
+afterAll(() => {
+  vi.useRealTimers();
+});
 beforeAll(() => {
   window.matchMedia = vi.fn().mockImplementation((query: string) => ({
     matches: query.includes('min-width') ? desktop : !desktop,
