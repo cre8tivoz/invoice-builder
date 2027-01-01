@@ -52,6 +52,9 @@ export const Form = ({
   const initialFormRef = useRef<LayoutFormData | undefined>(undefined);
   const schemaInputRef = useRef<HTMLInputElement>(null);
   const editorContainerRef = useRef<HTMLDivElement>(null);
+  // The JSON editor's own column: it changes width when the inline preview is
+  // shown or hidden, without the header or the window changing size.
+  const editorColumnRef = useRef<HTMLDivElement>(null);
   const [tab, setTab] = useState<'visual' | 'json'>('visual');
   const [uploadErrors, setUploadErrors] = useState<string[]>([]);
   const [builderValid, setBuilderValid] = useState(true);
@@ -108,6 +111,7 @@ export const Form = ({
     const layoutEditor = () => editor.layout();
     const resizeObserver = new ResizeObserver(layoutEditor);
     resizeObserver.observe(container);
+    if (editorColumnRef.current) resizeObserver.observe(editorColumnRef.current);
     window.addEventListener('resize', layoutEditor);
     const frame = requestAnimationFrame(layoutEditor);
     return () => {
@@ -182,6 +186,7 @@ export const Form = ({
             ) : (
               <Grid size={12}>
                 <Editor
+                  wrapperProps={{ ref: editorColumnRef }}
                   onMount={setEditor}
                   height="600px"
                   defaultLanguage="json"
