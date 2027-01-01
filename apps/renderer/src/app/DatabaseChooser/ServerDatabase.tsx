@@ -11,7 +11,7 @@ import {
   Typography,
   useTheme
 } from '@mui/material';
-import { useCallback, useEffect, useState, type FC } from 'react';
+import { useCallback, useEffect, useRef, useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../i18n';
 import { useInitializeDatabaseMutation } from '../../shared/api/dbSelectorApi';
@@ -32,7 +32,8 @@ export const ServerDatabase: FC<Props> = ({ onDatabaseRead }) => {
   const { t } = useTranslation();
 
   const [connection, setConnection] = useState<PostgresConfig | undefined>(undefined);
-  const [loadSampleData, setLoadSampleData] = useState(false);
+  // Set only when a connection is submitted from the connection dialog with the opt-in ticked.
+  const sampleDataForSubmittedConnection = useRef(false);
   const [isDBConnectionModalOpen, setIsDBConnectionModalOpen] = useState(false);
   const [isDBPasswordModalOpen, setIsDBPasswordModalOpen] = useState(false);
   const handleSetupConnection = async () => {
@@ -55,20 +56,21 @@ export const ServerDatabase: FC<Props> = ({ onDatabaseRead }) => {
   );
 
   const startInitialization = useCallback(
-    (config: PostgresConfig) => {
+    (config: PostgresConfig, withSampleData = false) => {
       setIsInitializing(true);
       void initializeDB({
         mode: DBInitType.create,
         postgresConfig: config,
         dbType: DatabaseType.postgre,
-        loadSampleData
+        // Only the connection just submitted with the opt-in ticked may load sample data.
+        loadSampleData: withSampleData
       })
         .unwrap()
         .then(() => onDatabaseRead?.())
         .catch(reportError)
         .finally(() => setIsInitializing(false));
     },
-    [initializeDB, onDatabaseRead, reportError, loadSampleData]
+    [initializeDB, onDatabaseRead, reportError]
   );
 
   useEffect(() => {
@@ -104,7 +106,7 @@ export const ServerDatabase: FC<Props> = ({ onDatabaseRead }) => {
   };
 
   const handleOpenSaved = useCallback(
-    async (config: PostgresConfig) => {
+    async (config: PostgresConfig, withSampleData = false) => {
       // Guard against duplicate/overlapping init calls (e.g. rapid double-clicks) which
       // can race with the backend's shared database connection and intermittently
       // fail with "database not initialized".
@@ -113,13 +115,18 @@ export const ServerDatabase: FC<Props> = ({ onDatabaseRead }) => {
       void password;
       const newList = Array.from(new Set([rest, ...savedDbs]));
       saveDbList(newList);
-      startInitialization(config);
+      // Saved connections pass false, so opening one never loads sample data.
+      startInitialization(config, withSampleData);
     },
     [savedDbs, saveDbList, isInitializing, startInitialization]
   );
 
   useEffect(() => {
-    if (connection?.password) handleOpenSaved(connection);
+    if (connection?.password) {
+      const withSampleData = sampleDataForSubmittedConnection.current;
+      sampleDataForSubmittedConnection.current = false;
+      handleOpenSaved(connection, withSampleData);
+    }
     if (connection && !connection.password) setIsDBPasswordModalOpen(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [connection]);
@@ -155,7 +162,7 @@ export const ServerDatabase: FC<Props> = ({ onDatabaseRead }) => {
             isOpen={isDBConnectionModalOpen}
             onCancel={() => setIsDBConnectionModalOpen(false)}
             onSave={(connection: PostgresConfig, withSampleData: boolean) => {
-              setLoadSampleData(withSampleData);
+              sampleDataForSubmittedConnection.current = withSampleData;
               setConnection(connection);
               setIsDBConnectionModalOpen(false);
             }}
@@ -239,6 +246,7 @@ export const ServerDatabase: FC<Props> = ({ onDatabaseRead }) => {
                   disabled={isInitializing}
                   onClick={() => {
                     if (isInitializing) return;
+                    sampleDataForSubmittedConnection.current = false;
                     setConnection(item);
                   }}
                   sx={{
