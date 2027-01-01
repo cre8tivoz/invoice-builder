@@ -32,6 +32,7 @@ export const ServerDatabase: FC<Props> = ({ onDatabaseRead }) => {
   const { t } = useTranslation();
 
   const [connection, setConnection] = useState<PostgresConfig | undefined>(undefined);
+  const [loadSampleData, setLoadSampleData] = useState(false);
   const [isDBConnectionModalOpen, setIsDBConnectionModalOpen] = useState(false);
   const [isDBPasswordModalOpen, setIsDBPasswordModalOpen] = useState(false);
   const handleSetupConnection = async () => {
@@ -59,14 +60,15 @@ export const ServerDatabase: FC<Props> = ({ onDatabaseRead }) => {
       void initializeDB({
         mode: DBInitType.create,
         postgresConfig: config,
-        dbType: DatabaseType.postgre
+        dbType: DatabaseType.postgre,
+        loadSampleData
       })
         .unwrap()
         .then(() => onDatabaseRead?.())
         .catch(reportError)
         .finally(() => setIsInitializing(false));
     },
-    [initializeDB, onDatabaseRead, reportError]
+    [initializeDB, onDatabaseRead, reportError, loadSampleData]
   );
 
   useEffect(() => {
@@ -152,7 +154,8 @@ export const ServerDatabase: FC<Props> = ({ onDatabaseRead }) => {
           <ConnectionSetter
             isOpen={isDBConnectionModalOpen}
             onCancel={() => setIsDBConnectionModalOpen(false)}
-            onSave={(connection: PostgresConfig) => {
+            onSave={(connection: PostgresConfig, withSampleData: boolean) => {
+              setLoadSampleData(withSampleData);
               setConnection(connection);
               setIsDBConnectionModalOpen(false);
             }}

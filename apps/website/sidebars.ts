@@ -30,6 +30,7 @@ const sidebars: SidebarsConfig = {
         'guides/items',
         'guides/style-profiles',
         'guides/layouts',
+        'guides/layout-presets',
         'guides/quotes',
         'guides/invoices',
         'guides/reports',

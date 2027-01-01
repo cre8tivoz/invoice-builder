@@ -141,7 +141,12 @@ describe('database chooser options', () => {
       await user.click(screen.getByRole('button', { name: i18n.t('databaseChooser.createNew') }));
       expect(mocks.selectExecute).toHaveBeenCalledTimes(1);
       act(() => mocks.selectOptions!.onDone({ data: { filePath: 'C:\\data\\new.db' } }));
+      // Desktop asks about sample data before creating the file; continue without it.
+      await user.click(await screen.findByRole('button', { name: i18n.t('databaseChooser.createDatabase') }));
       await waitFor(() => expect(mocks.initExecute).toHaveBeenCalledTimes(2));
+      expect(mocks.initExecute).toHaveBeenLastCalledWith(
+        expect.objectContaining({ fullPath: 'C:\\data\\new.db', loadSampleData: false })
+      );
 
       const openExisting = screen.getByRole('button', { name: i18n.t('databaseChooser.openExisting') });
       act(() => mocks.initOptions!.onDone({ success: true }));

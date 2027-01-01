@@ -44,6 +44,7 @@ export interface ElectronAPI {
     dbType: DatabaseType;
     fullPath?: string;
     mode?: DBInitType;
+    loadSampleData?: boolean;
   }) => Promise<Response<unknown>>;
   getDatabaseList: () => Promise<Response<string[]>>;
   testConnection: (data: PostgresConfig) => Promise<Response<unknown>>;

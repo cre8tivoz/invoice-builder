@@ -348,7 +348,12 @@
     "serverDesc": "Prisijungia prie PostgreSQL duomenų bazės serveryje, kurį valdote.",
     "title": "Atidaryti arba sukurti duomenų bazę",
     "titleServer": "Sukurkite ryšį ir duomenų bazę",
-    "titleWeb": "Kur laikyti sąskaitas?"
+    "titleWeb": "Kur laikyti sąskaitas?",
+    "loadSampleData": "Įkelti pavyzdinius duomenis",
+    "loadSampleDataHelp": "Prideda žaismingą pavyzdinę įmonę, klientus, sąskaitas ir pasiūlymus, kad galėtumėte iškart išbandyti ataskaitas ir išdėstymus. Vėliau juos galėsite ištrinti.",
+    "sampleDataTitle": "Sukurti duomenų bazę",
+    "sampleDataPrompt": "Pasirinkite, ar pradėti su pavyzdiniais duomenimis, ar su tuščia duomenų baze.",
+    "createDatabase": "Sukurti"
   },
   "error": {
     "connectionFailed": "Nepavyko prisijungti",
@@ -835,5 +840,15 @@
       "noInvoicesText": "Vienetai be sąskaitų"
     },
     "noItem": "Pasirinkite vienetą, kad pamatytumėte detales."
+  },
+  "onboarding": {
+    "checklistTitle": "Jūsų pirmoji sąskaita",
+    "checklistIntro": "Trys trumpi žingsniai iki pirmosios sąskaitos.",
+    "stepBusiness": "Pridėkite savo įmonės duomenis",
+    "stepClient": "Pridėkite klientą",
+    "stepInvoice": "Sukurkite ir išsaugokite pirmąją sąskaitą",
+    "stepDone": "Atlikta",
+    "stepTodo": "Dar neatlikta",
+    "go": "Eiti"
   }
 }

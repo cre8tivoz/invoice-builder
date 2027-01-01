@@ -348,7 +348,12 @@
     "serverDesc": "Verbindet sich mit einer PostgreSQL-Datenbank auf einem Server, den Sie verwalten.",
     "title": "Datenbank öffnen oder neu anlegen",
     "titleServer": "Verbindung einrichten und Datenbank erstellen",
-    "titleWeb": "Wo sollen Ihre Rechnungen liegen?"
+    "titleWeb": "Wo sollen Ihre Rechnungen liegen?",
+    "loadSampleData": "Beispieldaten laden",
+    "loadSampleDataHelp": "Fügt ein verspieltes Beispielunternehmen, Kunden, Rechnungen und Angebote hinzu, damit Sie Berichte und Layouts sofort ausprobieren können. Sie können sie später löschen.",
+    "sampleDataTitle": "Datenbank erstellen",
+    "sampleDataPrompt": "Wählen Sie, ob Sie mit Beispieldaten oder mit einer leeren Datenbank beginnen möchten.",
+    "createDatabase": "Erstellen"
   },
   "error": {
     "connectionFailed": "Verbindung fehlgeschlagen",
@@ -835,5 +840,15 @@
       "noInvoicesText": "Einheiten ohne Rechnungen"
     },
     "noItem": "Einheit auswählen, um Details anzuzeigen."
+  },
+  "onboarding": {
+    "checklistTitle": "Ihre erste Rechnung",
+    "checklistIntro": "Drei kurze Schritte zu Ihrer ersten Rechnung.",
+    "stepBusiness": "Unternehmensdaten hinzufügen",
+    "stepClient": "Kunden hinzufügen",
+    "stepInvoice": "Erste Rechnung erstellen und speichern",
+    "stepDone": "Erledigt",
+    "stepTodo": "Noch nicht erledigt",
+    "go": "Los"
   }
 }

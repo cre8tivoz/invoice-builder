@@ -339,18 +339,21 @@ export const webApi = () => {
       dbType,
       fullPath,
       mode,
-      postgresConfig
+      postgresConfig,
+      loadSampleData
     }: {
       postgresConfig?: PostgresConfig;
       dbType: DatabaseType;
       fullPath?: string;
       mode?: DBInitType;
+      loadSampleData?: boolean;
     }) => {
       const response = await apiPost<{ success: boolean; message?: string }>('/api/databases', {
         dbType,
         fullPath,
         mode,
         postgresConfig,
+        loadSampleData,
         databaseKey: getDatabaseKey(),
         workspaceId: getWorkspaceId()
       });

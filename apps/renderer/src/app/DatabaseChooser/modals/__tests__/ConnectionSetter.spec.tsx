@@ -99,14 +99,17 @@ describe('ConnectionSetter', () => {
     await waitFor(() => expect(save).toBeEnabled());
     await user.click(save);
 
-    expect(onSave).toHaveBeenCalledWith({
-      host: 'db.example.test',
-      port: 5433,
-      user: 'accountant',
-      password: 'secret',
-      database: 'invoices',
-      ssl: true
-    });
+    expect(onSave).toHaveBeenCalledWith(
+      {
+        host: 'db.example.test',
+        port: 5433,
+        user: 'accountant',
+        password: 'secret',
+        database: 'invoices',
+        ssl: true
+      },
+      false
+    );
   });
 
   it('validates every required text field and supports default handlers', async () => {

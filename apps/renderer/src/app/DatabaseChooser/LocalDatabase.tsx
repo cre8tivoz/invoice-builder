@@ -26,6 +26,7 @@ import { DatabaseType, DBInitType } from '@invoice-builder/contracts';
 import { useAppDispatch } from '../../state/configureStore';
 import { addToast, disableLoadingCursor, enableLoadingCursor } from '../../state/pageSlice';
 import { NameSetter } from './modals/NameSetter';
+import { SampleDataPrompt } from './modals/SampleDataPrompt';
 
 interface Props {
   onDatabaseRead?: () => void;
@@ -39,6 +40,8 @@ export const LocalDatabase: FC<Props> = ({ onDatabaseRead }) => {
   const [selectionMode, setSelectionMode] = useState<DBInitType | undefined>(undefined);
   const [isInitializing, setIsInitializing] = useState(false);
   const [isDBSetterModalOpen, setIsDBSetterModalOpen] = useState(false);
+  const [loadSampleData, setLoadSampleData] = useState(false);
+  const [pendingDesktopPath, setPendingDesktopPath] = useState<string | null>(null);
   const [getDBList, { isFetching: isListing }] = useLazyGetDatabaseListQuery();
   const [selectDB, { isLoading: isSelecting }] = useSelectDatabaseMutation();
   const [openDB, { isLoading: isOpening }] = useOpenDatabaseMutation();
@@ -57,9 +60,14 @@ export const LocalDatabase: FC<Props> = ({ onDatabaseRead }) => {
   );
 
   const startInitialization = useCallback(
-    (fullPath: string, mode: DBInitType) => {
+    (fullPath: string, mode: DBInitType, withSampleData = false) => {
       setIsInitializing(true);
-      void initializeDB({ fullPath, mode, dbType: DatabaseType.sqlite })
+      void initializeDB({
+        fullPath,
+        mode,
+        dbType: DatabaseType.sqlite,
+        loadSampleData: mode === DBInitType.create && withSampleData
+      })
         .unwrap()
         .then(() => onDatabaseRead?.())
         .catch(error => {
@@ -101,9 +109,8 @@ export const LocalDatabase: FC<Props> = ({ onDatabaseRead }) => {
         .unwrap()
         .then(result => {
           if (result && !result.canceled && result.filePath) {
-            setSelectionMode(DBInitType.create);
-            saveDbList(Array.from(new Set([result.filePath, ...savedDbs])));
-            setSelectedPath(result.filePath);
+            // Ask about sample data before the new file is created.
+            setPendingDesktopPath(result.filePath);
           }
         })
         .catch(reportError);
@@ -131,8 +138,8 @@ export const LocalDatabase: FC<Props> = ({ onDatabaseRead }) => {
   const getFileName = (fullPath: string) => fullPath.split(/[/\\]/).pop() ?? fullPath;
 
   useEffect(() => {
-    if (selectedPath && selectionMode) startInitialization(selectedPath, selectionMode);
-  }, [selectedPath, selectionMode, startInitialization]);
+    if (selectedPath && selectionMode) startInitialization(selectedPath, selectionMode, loadSampleData);
+  }, [selectedPath, selectionMode, loadSampleData, startInitialization]);
 
   useEffect(() => {
     try {
@@ -172,7 +179,8 @@ export const LocalDatabase: FC<Props> = ({ onDatabaseRead }) => {
           <NameSetter
             isOpen={isDBSetterModalOpen}
             onCancel={() => setIsDBSetterModalOpen(false)}
-            onSave={name => {
+            onSave={(name, withSampleData) => {
+              setLoadSampleData(withSampleData);
               setSelectionMode(DBInitType.create);
               saveDbList(Array.from(new Set([`${name}.db`, ...savedDbs])));
               setSelectedPath(`${name}.db`);
@@ -180,6 +188,21 @@ export const LocalDatabase: FC<Props> = ({ onDatabaseRead }) => {
             }}
           />
         </>
+      )}
+
+      {pendingDesktopPath && (
+        <SampleDataPrompt
+          isOpen={Boolean(pendingDesktopPath)}
+          onCancel={() => setPendingDesktopPath(null)}
+          onConfirm={withSampleData => {
+            const filePath = pendingDesktopPath;
+            setPendingDesktopPath(null);
+            setLoadSampleData(withSampleData);
+            setSelectionMode(DBInitType.create);
+            saveDbList(Array.from(new Set([filePath, ...savedDbs])));
+            setSelectedPath(filePath);
+          }}
+        />
       )}
 
       <Typography variant="h5" noWrap component="div" sx={{ color: theme.palette.secondary.main }}>
